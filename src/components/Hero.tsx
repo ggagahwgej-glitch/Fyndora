@@ -19,7 +19,7 @@ interface HeroProps {
   onExploreClick?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ totalProducts = 24, onExploreClick }) => {
+export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick }) => {
   return (
     <section className="relative w-full pt-8 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
       {/* Background Subtle Gradient Blobs */}

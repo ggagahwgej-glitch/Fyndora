@@ -45,7 +45,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
     if (slug === 'under-499') {
       return products.filter((p) => p.active && p.numericPrice <= 499).length;
     }
-    return products.filter((p) => p.active && p.collection === slug).length || 3;
+    return products.filter((p) => p.active && p.collection === slug).length;
   };
 
   const handleCollectionClick = (slug: string) => {
@@ -102,7 +102,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
                 </div>
 
                 <div className="mt-5 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs font-semibold text-brand-dark group-hover:text-lavender-600">
-                  <span>{count > 0 ? `${count} handpicked finds` : 'Explore collection'}</span>
+                  <span>{count === 1 ? '1 handpicked find' : count > 1 ? `${count} handpicked finds` : 'Explore collection'}</span>
                   <div className="w-7 h-7 rounded-full bg-brand-bg group-hover:bg-lavender-600 group-hover:text-white flex items-center justify-center transition-colors">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>

@@ -117,7 +117,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                     {getIcon(cat.iconName)}
                   </div>
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-bg text-brand-subtext">
-                    {count} finds
+                    {count === 1 ? '1 find' : `${count} finds`}
                   </span>
                 </div>
 
