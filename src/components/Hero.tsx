@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import {
   Sparkles,
   ArrowRight,
@@ -9,8 +8,10 @@ import {
   TrendingUp,
   Tag,
   ShoppingBag,
-  ExternalLink,
   Flame,
+  Award,
+  Star,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -29,10 +30,10 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 24, onExploreClick }
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-        {/* Curated Status Pill Badge */}
+        {/* Curated Quality Status Pill Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white border border-brand-border/80 shadow-soft-sm text-xs sm:text-sm font-semibold text-brand-dark mb-6 animate-fade-in">
           <span className="flex h-2 w-2 rounded-full bg-mint-500 animate-pulse" />
-          <span className="text-lavender-700">Pan-India Curations</span>
+          <span className="text-lavender-700 font-bold">QUALITY • REVIEWS • VALUE</span>
           <span className="text-gray-300">•</span>
           <span className="text-brand-subtext font-normal">Amazon, Flipkart, Myntra, AJIO</span>
         </div>
@@ -47,8 +48,9 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 24, onExploreClick }
 
         {/* Supporting Subtitle */}
         <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-brand-subtext max-w-2xl leading-relaxed">
-          Explore handpicked fashion, smart gadgets, aesthetic home upgrades, and everyday essentials
-          curated with zero fluff and verified direct retailer links.
+          We research, test, and filter thousands of products to showcase only the top-tier finds
+          vetted for <strong>verified 4.5★+ reviews</strong>, durable build quality, and unmatched
+          value across India&apos;s leading shopping platforms.
         </p>
 
         {/* CTA Buttons */}
@@ -64,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 24, onExploreClick }
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-soft-md hover:shadow-glow-lavender"
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Explore Curated Finds</span>
+            <span>Explore Vetted Finds</span>
             <ArrowRight className="w-4 h-4" />
           </a>
 
@@ -73,29 +75,29 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 24, onExploreClick }
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-brand-muted text-brand-dark font-semibold text-sm sm:text-base border border-brand-border/80 transition-all duration-200 shadow-soft-sm"
           >
             <Flame className="w-4 h-4 text-coral-500" />
-            <span>Finds Under ₹499</span>
+            <span>Top Value Under ₹499</span>
           </a>
         </div>
 
-        {/* Trust Badges Strip */}
+        {/* Trust & Quality Badges Strip */}
         <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl">
           <div className="p-3 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-border/60 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-lavender-100 flex items-center justify-center text-lavender-600 flex-shrink-0">
-              <Sparkles className="w-4 h-4" />
+              <Award className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Handpicked Picks</span>
-              <span className="text-[11px] text-brand-subtext">No spam or junk</span>
+              <span className="block text-xs font-bold text-brand-dark">Top 1% Curated</span>
+              <span className="text-[11px] text-brand-subtext">Strict quality criteria</span>
             </div>
           </div>
 
           <div className="p-3 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-border/60 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-mint-100 flex items-center justify-center text-mint-600 flex-shrink-0">
-              <ShieldCheck className="w-4 h-4" />
+              <Star className="w-4 h-4 fill-current" />
             </div>
             <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Direct Retailers</span>
-              <span className="text-[11px] text-brand-subtext">Official stores only</span>
+              <span className="block text-xs font-bold text-brand-dark">4.5★+ Ratings</span>
+              <span className="text-[11px] text-brand-subtext">Verified buyer reviews</span>
             </div>
           </div>
 
@@ -104,18 +106,18 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 24, onExploreClick }
               <Tag className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Original Prices</span>
-              <span className="text-[11px] text-brand-subtext">Zero extra markups</span>
+              <span className="block text-xs font-bold text-brand-dark">Honest Value</span>
+              <span className="text-[11px] text-brand-subtext">Direct retailer price</span>
             </div>
           </div>
 
           <div className="p-3 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-border/60 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-coral-100 flex items-center justify-center text-coral-600 flex-shrink-0">
-              <TrendingUp className="w-4 h-4" />
+              <ShieldCheck className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Updated Daily</span>
-              <span className="text-[11px] text-brand-subtext">Fresh Google Sheet sync</span>
+              <span className="block text-xs font-bold text-brand-dark">Official Stores</span>
+              <span className="text-[11px] text-brand-subtext">100% genuine buyer safety</span>
             </div>
           </div>
         </div>

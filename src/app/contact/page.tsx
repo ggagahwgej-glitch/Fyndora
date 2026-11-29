@@ -41,7 +41,7 @@ export default function ContactPage() {
               Home
             </Link>
             <span>/</span>
-            <span className="text-brand-dark font-semibold">Contact &amp; Partnerships</span>
+            <span className="text-brand-dark font-semibold">Contact Editorial Team</span>
           </nav>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -52,10 +52,10 @@ export default function ContactPage() {
                   Get in Touch
                 </span>
                 <h1 className="text-2xl font-extrabold text-white tracking-tight">
-                  Contact Fyndora
+                  Contact FYNDORA
                 </h1>
                 <p className="mt-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
-                  Have a product recommendation, affiliate partnership inquiry, or feedback? We&apos;d love
+                  Have a product recommendation, quality review inquiry, or consumer feedback? We&apos;d love
                   to hear from you.
                 </p>
 

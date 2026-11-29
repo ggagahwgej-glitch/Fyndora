@@ -191,7 +191,7 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                   </a>
 
                   <p className="text-[11px] text-center text-gray-400">
-                    {siteConfig.disclaimers.affiliateNote}
+                    {siteConfig.disclaimers.qualityNote}
                   </p>
                 </div>
               </div>

@@ -250,9 +250,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </button>
               </div>
 
-              {/* Transparency Notice */}
+              {/* Quality & Value Notice */}
               <p className="text-[11px] text-center text-gray-400">
-                {siteConfig.disclaimers.affiliateNote}
+                {siteConfig.disclaimers.qualityNote}
               </p>
             </div>
           </div>

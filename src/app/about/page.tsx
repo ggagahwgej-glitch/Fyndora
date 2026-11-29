@@ -1,14 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, Heart, ShieldCheck, ShoppingBag, Eye, Award } from 'lucide-react';
+import { Sparkles, Heart, ShieldCheck, ShoppingBag, Eye, Award, Star, SearchCheck, CheckCircle2 } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { siteConfig } from '@/config/siteConfig';
 
 export const metadata = {
-  title: 'About Fyndora | Pan-India Shopping Discovery Platform',
+  title: 'About FYNDORA | Quality • Reviews • Value',
   description:
-    'Learn how Fyndora curates the best fashion, gadgets, home decor, and lifestyle finds from India’s top e-commerce retailers.',
+    'Learn how FYNDORA researches, evaluates, and selects only the highest-rated fashion, electronics, home decor, and lifestyle products across India’s leading shopping platforms.',
 };
 
 export default function AboutPage() {
@@ -23,81 +23,109 @@ export default function AboutPage() {
               Home
             </Link>
             <span>/</span>
-            <span className="text-brand-dark font-semibold">About Us</span>
+            <span className="text-brand-dark font-semibold">About FYNDORA Standards</span>
           </nav>
 
           <article className="p-6 sm:p-10 rounded-4xl bg-white border border-brand-border/80 shadow-soft-sm">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700 mb-3">
-              <Sparkles className="w-4 h-4" />
-              <span>Our Story &amp; Philosophy</span>
+              <Award className="w-4 h-4" />
+              <span>Independent Consumer Research</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
-              Curated Finds, Handpicked for Indian Shoppers
+              Only What&apos;s Truly Worth Your Money.
             </h1>
 
             <p className="mt-4 text-base text-brand-charcoal leading-relaxed font-medium">
-              Shopping on Indian e-commerce sites has become overwhelming. Millions of cloned items,
-              fake reviews, and confusing discounts make it difficult to find quality products.
-              That&apos;s why we built <strong>Fyndora</strong>.
+              E-commerce platforms in India are packed with millions of cloned items, sponsored noise,
+              and manipulated star ratings. Finding authentic build quality and durable products has
+              never been harder. <strong>FYNDORA</strong> was founded to solve this problem.
             </p>
 
             <div className="mt-8 space-y-6 text-sm text-brand-charcoal leading-relaxed">
               <section>
-                <h2 className="text-lg font-bold text-brand-dark mb-2">Our Mission</h2>
+                <h2 className="text-lg font-bold text-brand-dark mb-2">Our Mission: Quality • Reviews • Value</h2>
                 <p>
-                  To cut through online noise and present a hand-selected catalog of fashion, tech,
-                  home aesthetics, and everyday essentials that offer real quality and genuine value
-                  for money.
+                  We independently research, test, and filter thousands of products across India&apos;s top
+                  e-commerce retailers (Amazon India, Flipkart, Myntra, AJIO, Nykaa, and Tata CLiQ). We
+                  feature only the <strong>top 1%</strong> of products that satisfy strict benchmarks for
+                  durable construction, genuine customer satisfaction, and optimal price-to-performance
+                  ratio.
                 </p>
               </section>
 
               <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
                 <div className="p-4 rounded-2xl bg-brand-bg border border-brand-border text-center">
                   <div className="w-10 h-10 rounded-xl bg-lavender-100 text-lavender-600 flex items-center justify-center mx-auto mb-2">
-                    <Eye className="w-5 h-5" />
+                    <SearchCheck className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-brand-dark text-sm">Human Curation</h3>
+                  <h3 className="font-bold text-brand-dark text-sm">Verified Review Analysis</h3>
                   <p className="text-xs text-brand-subtext mt-1">
-                    No automated junk. Every item is reviewed by curators.
+                    We eliminate fake reviews and analyze long-term customer satisfaction.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-brand-bg border border-brand-border text-center">
                   <div className="w-10 h-10 rounded-xl bg-mint-100 text-mint-600 flex items-center justify-center mx-auto mb-2">
-                    <ShieldCheck className="w-5 h-5" />
+                    <Award className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-brand-dark text-sm">Verified Links</h3>
+                  <h3 className="font-bold text-brand-dark text-sm">Build &amp; Material Quality</h3>
                   <p className="text-xs text-brand-subtext mt-1">
-                    Direct redirection to official Amazon, Flipkart &amp; Myntra stores.
+                    Focus on organic cotton/linen, reliable electronics, and ergonomic design.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-brand-bg border border-brand-border text-center">
                   <div className="w-10 h-10 rounded-xl bg-coral-100 text-coral-600 flex items-center justify-center mx-auto mb-2">
-                    <Award className="w-5 h-5" />
+                    <ShieldCheck className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-brand-dark text-sm">Real Value</h3>
+                  <h3 className="font-bold text-brand-dark text-sm">Official Retailer Safety</h3>
                   <p className="text-xs text-brand-subtext mt-1">
-                    Curations categorized by realistic budgets like Under ₹499.
+                    Direct redirection to official stores with standard buyer return protection.
                   </p>
                 </div>
               </section>
 
               <section>
-                <h2 className="text-lg font-bold text-brand-dark mb-2">Our Editorial Standards</h2>
-                <p>
-                  We never promote low-quality knockoffs or fabricate discounts. Our curators
-                  prioritize natural fabrics (cotton, linen), ergonomic design, reliable warranties,
-                  and verified positive buyer feedback.
-                </p>
+                <h2 className="text-lg font-bold text-brand-dark mb-2">The FYNDORA 4-Point Filter</h2>
+                <div className="space-y-3 mt-3">
+                  <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg border border-brand-border/60">
+                    <CheckCircle2 className="w-4 h-4 text-mint-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-brand-dark block text-xs">1. Minimum 4.2★+ Verified Buyer Threshold:</strong>
+                      <span className="text-xs text-brand-subtext">Every item must have a proven track record of genuine buyer approval over time.</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg border border-brand-border/60">
+                    <CheckCircle2 className="w-4 h-4 text-mint-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-brand-dark block text-xs">2. Real Price-to-Performance Ratio:</strong>
+                      <span className="text-xs text-brand-subtext">We ensure the product offers real utility and competitive pricing compared to alternatives.</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg border border-brand-border/60">
+                    <CheckCircle2 className="w-4 h-4 text-mint-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-brand-dark block text-xs">3. Material Integrity &amp; Durability:</strong>
+                      <span className="text-xs text-brand-subtext">We prioritize natural materials, certified components, and reputable brand manufacturers.</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg border border-brand-border/60">
+                    <CheckCircle2 className="w-4 h-4 text-mint-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-brand-dark block text-xs">4. Zero Markups &amp; Genuine Retailer Links:</strong>
+                      <span className="text-xs text-brand-subtext">You pay the exact official price on the retailer&apos;s site with standard invoice and delivery.</span>
+                    </div>
+                  </div>
+                </div>
               </section>
 
-              <section className="pt-4 border-t border-brand-border">
-                <p className="text-xs text-gray-500">
-                  Fyndora is based out of Guwahati, Assam, and curates products for shoppers across all
-                  Indian states and union territories.
-                </p>
+              <section className="pt-4 border-t border-brand-border flex items-center justify-between text-xs text-gray-500">
+                <p>FYNDORA • Independent Consumer Research &amp; Curation</p>
+                <p>Pan-India Coverage</p>
               </section>
             </div>
           </article>

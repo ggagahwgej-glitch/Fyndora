@@ -9,13 +9,9 @@ import {
   X,
   Sparkles,
   RefreshCw,
-  FileSpreadsheet,
-  HelpCircle,
-  ExternalLink,
-  ShieldCheck,
   ShoppingBag,
+  Award,
 } from 'lucide-react';
-import { siteConfig } from '@/config/siteConfig';
 import { Logo } from '@/components/Logo';
 
 interface HeaderProps {
@@ -68,7 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <div className="flex items-center gap-2.5 text-xs sm:text-sm">
                 <Search className="w-4 h-4 text-brand-subtext group-hover:text-lavender-600 transition-colors" />
-                <span>Search fashion, gadgets, home decor...</span>
+                <span>Search top-rated fashion, gadgets, home decor...</span>
               </div>
               <kbd className="hidden lg:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-brand-muted text-[10px] font-semibold text-gray-400">
                 ⌘K
@@ -78,6 +74,28 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Right Navigation & Action Icons */}
           <div className="flex items-center gap-1.5 sm:gap-2.5">
+            {/* Direct Nav Links */}
+            <nav className="hidden lg:flex items-center gap-1 mr-2 text-xs font-bold text-brand-dark">
+              <Link
+                href="/#catalog"
+                className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
+              >
+                Top Rated Catalog
+              </Link>
+              <Link
+                href="/#collections"
+                className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
+              >
+                Best Value Edits
+              </Link>
+              <Link
+                href="/about"
+                className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
+              >
+                About Our Standards
+              </Link>
+            </nav>
+
             {/* Mobile Search Button */}
             <button
               type="button"
@@ -88,25 +106,15 @@ export const Header: React.FC<HeaderProps> = ({
               <Search className="w-4 h-4" />
             </button>
 
-            {/* Google Sheets Guide / Admin Link */}
-            <Link
-              href="/guide"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-xs font-semibold text-brand-dark transition-colors shadow-soft-sm"
-              title="Google Sheets Connection Guide & Template"
-            >
-              <FileSpreadsheet className="w-4 h-4 text-mint-600" />
-              <span>Sheet Admin</span>
-            </Link>
-
-            {/* Refresh Sheet Data Button */}
+            {/* Refresh Sheet Data Button (Subtle sync) */}
             {onRefreshData && (
               <button
                 type="button"
                 onClick={onRefreshData}
                 disabled={isRefreshing}
-                aria-label="Refresh product catalog from Google Sheets"
+                aria-label="Refresh latest verified prices"
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm transition-all"
-                title="Sync latest products from Google Sheets"
+                title="Sync latest verified picks and prices"
               >
                 <RefreshCw
                   className={`w-4 h-4 text-lavender-600 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -151,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
-              <span>Explore Discoveries</span>
+              <span>Explore Verified Discoveries</span>
               <ShoppingBag className="w-4 h-4 text-lavender-600" />
             </Link>
 
@@ -160,34 +168,17 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
-              <span>Curated Collections</span>
+              <span>Best Value Collections</span>
               <Sparkles className="w-4 h-4 text-coral-500" />
-            </Link>
-
-            <Link
-              href="/guide"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
-            >
-              <span>Google Sheets Admin Guide</span>
-              <FileSpreadsheet className="w-4 h-4 text-mint-600" />
-            </Link>
-
-            <Link
-              href="/affiliate-disclosure"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
-            >
-              <span>Affiliate Disclosure</span>
-              <ShieldCheck className="w-4 h-4 text-skyAccent-600" />
             </Link>
 
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted"
+              className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
-              About Us
+              <span>About Our Quality Standards</span>
+              <Award className="w-4 h-4 text-mint-600" />
             </Link>
 
             <Link
@@ -195,7 +186,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted"
             >
-              Contact &amp; Partnerships
+              Contact Editorial Team
             </Link>
           </nav>
         </div>

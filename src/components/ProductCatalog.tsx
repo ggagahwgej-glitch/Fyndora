@@ -180,7 +180,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
 
           <div className="hidden sm:flex items-center gap-2 text-xs text-brand-subtext font-medium bg-brand-muted/70 px-3.5 py-2 rounded-2xl border border-brand-border">
             <ShieldCheck className="w-4 h-4 text-mint-600" />
-            <span>Updated Daily via Google Sheets</span>
+            <span>4.5★+ Rated &amp; Verified Picks</span>
           </div>
         </div>
 

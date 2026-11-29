@@ -176,9 +176,9 @@ export const Logo: React.FC<LogoProps> = ({
 
           {showTagline && (
             <span
-              className={`hidden sm:inline-block text-[9.5px] sm:text-[10px] font-bold ${taglineColorClass} tracking-wider uppercase leading-tight`}
+              className={`hidden sm:inline-block text-[9.5px] sm:text-[10px] font-extrabold ${taglineColorClass} tracking-wider uppercase leading-tight`}
             >
-              Curated Shopping Discovery
+              QUALITY • REVIEWS • VALUE
             </span>
           )}
         </div>

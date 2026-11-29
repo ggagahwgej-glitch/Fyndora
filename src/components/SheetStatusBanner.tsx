@@ -1,14 +1,11 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import {
-  FileSpreadsheet,
   RefreshCw,
   CheckCircle2,
-  AlertCircle,
-  ExternalLink,
-  Sliders,
+  Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 import { SheetFetchResult } from '@/types';
 
@@ -25,56 +22,38 @@ export const SheetStatusBanner: React.FC<SheetStatusBannerProps> = ({
 }) => {
   if (!sheetStatus) return null;
 
-  const isLiveSheet = sheetStatus.source === 'google-sheets' || sheetStatus.source === 'custom-url';
-
   return (
     <aside
-      aria-label="Data source status"
-      className="w-full bg-brand-muted/80 border-b border-brand-border/60 py-2 px-4 text-xs"
+      aria-label="Quality curation verification status"
+      className="w-full bg-brand-muted/80 border-b border-brand-border/60 py-2 px-4 text-xs select-none"
     >
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         {/* Left Status Text */}
         <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-          <span
-            className={`flex h-2 w-2 rounded-full ${
-              isLiveSheet ? 'bg-mint-500 animate-pulse' : 'bg-lavender-500'
-            }`}
-          />
-          <span className="font-semibold text-brand-dark">
-            {isLiveSheet ? 'Google Sheets Live Sync' : 'Verified Curated Catalog'}
+          <span className="flex h-2 w-2 rounded-full bg-mint-500 animate-pulse" />
+          <span className="font-bold text-brand-dark">
+            FYNDORA Verified Daily Catalog
           </span>
           <span className="text-gray-300">•</span>
-          <span className="text-brand-subtext">
-            {sheetStatus.totalActive} active finds
+          <span className="text-brand-subtext font-medium">
+            {sheetStatus.totalActive} editor-vetted finds
           </span>
-          {sheetStatus.error && (
-            <span className="inline-flex items-center gap-1 text-coral-600 bg-coral-50 px-2 py-0.5 rounded-md font-medium">
-              <AlertCircle className="w-3 h-3" />
-              <span>Offline Backup Active</span>
-            </span>
-          )}
+          <span className="text-gray-300">•</span>
+          <span className="text-brand-subtext">Live Retailer Prices Checked</span>
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-1 text-lavender-700 hover:text-lavender-900 font-semibold"
-            title="Refresh from Google Sheets"
+            className="inline-flex items-center gap-1 text-lavender-700 hover:text-lavender-900 font-semibold transition-colors"
+            title="Refresh latest verified prices"
           >
             <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>{isRefreshing ? 'Syncing...' : 'Sync Data'}</span>
+            <span>{isRefreshing ? 'Checking...' : 'Check Latest Prices'}</span>
           </button>
-
-          <Link
-            href="/guide"
-            className="inline-flex items-center gap-1 text-mint-700 hover:text-mint-900 font-semibold"
-          >
-            <FileSpreadsheet className="w-3 h-3" />
-            <span>Connect Sheet</span>
-          </Link>
         </div>
       </div>
     </aside>

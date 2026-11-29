@@ -61,18 +61,6 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
     }
   }, []);
 
-  // Listen for custom sheet URL in localStorage if user configured one via Guide page
-  useEffect(() => {
-    try {
-      const customSheetUrl = localStorage.getItem('fyndora_custom_sheet_url');
-      if (customSheetUrl) {
-        handleRefreshSheetData(customSheetUrl);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
   const handleToggleWishlist = (product: Product) => {
     setWishlistIds((prev) => {
       const exists = prev.includes(product.id);
@@ -107,15 +95,10 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
     }
   };
 
-  const handleRefreshSheetData = async (customUrl?: string) => {
+  const handleRefreshSheetData = async () => {
     setIsRefreshing(true);
     try {
-      const url = customUrl || localStorage.getItem('fyndora_custom_sheet_url') || '';
-      const endpoint = url
-        ? `/api/products?refresh=true&sheetUrl=${encodeURIComponent(url)}`
-        : `/api/products?refresh=true`;
-
-      const res = await fetch(endpoint);
+      const res = await fetch('/api/products?refresh=true');
       if (res.ok) {
         const data: SheetFetchResult = await res.json();
         if (data && data.products && data.products.length > 0) {
@@ -156,7 +139,7 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
         isRefreshing={isRefreshing}
       />
 
-      {/* Google Sheets Status Banner */}
+      {/* Verification Status Banner */}
       <SheetStatusBanner
         sheetStatus={sheetStatus}
         onRefresh={() => handleRefreshSheetData()}
@@ -199,7 +182,7 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
           initialCollectionFilter={selectedCollectionFilter}
         />
 
-        {/* Trust & Transparency Section */}
+        {/* Trust & Quality Evaluation Section */}
         <TrustBadges />
       </main>
 

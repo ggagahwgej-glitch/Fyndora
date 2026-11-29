@@ -7,9 +7,9 @@ import {
   ShieldCheck,
   Send,
   Heart,
-  ExternalLink,
   Check,
-  FileSpreadsheet,
+  Award,
+  Star,
 } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
 import { Logo } from '@/components/Logo';
@@ -39,12 +39,13 @@ export const Footer: React.FC = () => {
               </div>
 
               <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
-                India&apos;s modern shopping discovery platform. We scour Amazon India, Flipkart, Myntra,
-                and top retailers daily to handpick products genuinely worth your hard-earned money.
+                India&apos;s trusted consumer curation platform. We evaluate customer reviews, build
+                materials, and honest value-for-money across top Indian retailers to showcase only the
+                very best products.
               </p>
             </div>
 
-            {/* Newsletter / Deal Alerts Box */}
+            {/* Newsletter / Quality Drops Box */}
             <div className="mt-6">
               <span className="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">
                 Join 15,000+ Curated Finds Subscribers
@@ -69,7 +70,7 @@ export const Footer: React.FC = () => {
               {subscribed && (
                 <p className="mt-2 text-xs text-mint-400 flex items-center gap-1 font-medium">
                   <Check className="w-3.5 h-3.5" />
-                  <span>You are subscribed to weekly curated drops!</span>
+                  <span>You are subscribed to weekly verified quality drops!</span>
                 </p>
               )}
             </div>
@@ -119,7 +120,7 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Col 4: Curated Edits & Admin */}
+          {/* Col 4: Curated Edits */}
           <div>
             <h4 className="text-xs font-bold text-gray-200 uppercase tracking-wider mb-4">
               Curated Edits
@@ -127,7 +128,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-gray-400">
               <li>
                 <Link href="/#collections" className="hover:text-white transition-colors">
-                  Best Finds Under ₹499
+                  Top Value Under ₹499
                 </Link>
               </li>
               <li>
@@ -145,13 +146,9 @@ export const Footer: React.FC = () => {
                   Thoughtful Gift Ideas
                 </Link>
               </li>
-              <li className="pt-2">
-                <Link
-                  href="/guide"
-                  className="inline-flex items-center gap-1.5 text-mint-400 hover:text-mint-300 font-semibold transition-colors"
-                >
-                  <FileSpreadsheet className="w-3.5 h-3.5" />
-                  <span>Google Sheets Setup Guide</span>
+              <li>
+                <Link href="/#collections" className="hover:text-white transition-colors">
+                  Trending Fashion Picks
                 </Link>
               </li>
             </ul>
@@ -160,22 +157,17 @@ export const Footer: React.FC = () => {
           {/* Col 5: Trust, Legal & Social */}
           <div>
             <h4 className="text-xs font-bold text-gray-200 uppercase tracking-wider mb-4">
-              Trust &amp; Legal
+              Trust &amp; Brand
             </h4>
             <ul className="space-y-2.5 text-xs text-gray-400">
               <li>
-                <Link href="/affiliate-disclosure" className="hover:text-white transition-colors">
-                  Affiliate Disclosure
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About Fyndora
+                  About FYNDORA Standards
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact &amp; Support
+                  Contact Editorial Team
                 </Link>
               </li>
               <li>
@@ -193,7 +185,7 @@ export const Footer: React.FC = () => {
             {/* Social Channels */}
             <div className="mt-5">
               <span className="block text-[11px] font-semibold text-gray-400 mb-2 uppercase tracking-wider">
-                Follow Deals Channels
+                Follow Updates
               </span>
               <div className="flex items-center gap-2 flex-wrap text-xs text-gray-300">
                 <a
@@ -225,18 +217,18 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Affiliate Disclosure Notice Box */}
+        {/* Quality & Value Notice Box */}
         <div className="mt-8 p-4 rounded-2xl bg-gray-900/80 border border-gray-800/80 text-xs text-gray-400 leading-relaxed flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-mint-400 flex-shrink-0 mt-0.5" />
+            <Award className="w-4 h-4 text-mint-400 flex-shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-gray-200 block mb-0.5">
-                Affiliate &amp; Price Transparency:
+                Quality &amp; Price Transparency:
               </span>
               <p>
-                {siteConfig.disclaimers.affiliateNote} {siteConfig.disclaimers.banner} All trademarks,
-                logos, and brand names belong to their respective retailer owners (Amazon India,
-                Flipkart, Myntra, AJIO, etc.).
+                {siteConfig.disclaimers.qualityNote} {siteConfig.disclaimers.banner} All trademarks,
+                brand names, and retailer logos (Amazon India, Flipkart, Myntra, AJIO, etc.) belong to
+                their respective corporate owners.
               </p>
             </div>
           </div>
@@ -244,9 +236,9 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Copyright & Location */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
-          <p>© {new Date().getFullYear()} Fyndora. All rights reserved. Pan-India Curations.</p>
+          <p>© {new Date().getFullYear()} FYNDORA. Quality • Reviews • Value. Pan-India Curations.</p>
           <p className="flex items-center gap-1">
-            <span>Handpicked with</span>
+            <span>Researched with</span>
             <Heart className="w-3.5 h-3.5 text-coral-500 fill-current" />
             <span>for Indian Shoppers</span>
           </p>

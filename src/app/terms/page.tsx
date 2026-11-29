@@ -5,8 +5,8 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
 export const metadata = {
-  title: 'Terms and Conditions | Fyndora',
-  description: 'Fyndora’s terms and conditions of use for website visitors.',
+  title: 'Terms and Conditions | FYNDORA',
+  description: 'FYNDORA’s terms and conditions of use for website visitors.',
 };
 
 export default function TermsPage() {
@@ -27,7 +27,7 @@ export default function TermsPage() {
           <article className="p-6 sm:p-10 rounded-4xl bg-white border border-brand-border/80 shadow-soft-sm text-sm text-brand-charcoal space-y-6 leading-relaxed">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700 mb-2">
               <ShieldCheck className="w-4 h-4" />
-              <span>Legal Agreement</span>
+              <span>User Agreement</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
@@ -38,25 +38,26 @@ export default function TermsPage() {
             <section>
               <h2 className="text-base font-bold text-brand-dark mb-1.5">1. Website Purpose</h2>
               <p>
-                Fyndora is an affiliate product discovery website. We provide editorial curation and
-                referral links. We do not sell, manufacture, inventory, or ship products.
+                FYNDORA provides independent consumer product research, curation, and verified retailer
+                redirection. We do not sell, manufacture, warehouse, or directly ship products.
               </p>
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-brand-dark mb-1.5">2. External Transactions</h2>
+              <h2 className="text-base font-bold text-brand-dark mb-1.5">2. External Retailer Transactions</h2>
               <p>
-                All purchases, payments, shipping, returns, and refunds are governed strictly by the
-                respective merchant&apos;s terms (Amazon India, Flipkart, Myntra, etc.). Fyndora holds no
-                liability for dispute resolution regarding third-party orders.
+                All purchases, payments, shipping, delivery timelines, returns, and refunds are handled
+                and guaranteed directly by the destination retailer (Amazon India, Flipkart, Myntra,
+                AJIO, etc.) in accordance with their official consumer policies.
               </p>
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-brand-dark mb-1.5">3. Price Accuracy</h2>
+              <h2 className="text-base font-bold text-brand-dark mb-1.5">3. Price &amp; Stock Availability</h2>
               <p>
-                While we strive to keep prices up to date via our Google Sheets catalog, prices and
-                promotional deals may change without notice on the retailer&apos;s website.
+                While we continuously verify and update pricing, live prices and stock availability
+                fluctuate on retailer websites. Always verify the final checkout price on the official
+                store page before completing payment.
               </p>
             </section>
           </article>

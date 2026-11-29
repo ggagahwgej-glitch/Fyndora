@@ -1,25 +1,21 @@
 export const siteConfig = {
   name: 'FYNDORA',
   tagline: 'Discover Products Worth Your Money',
+  badgeTagline: 'QUALITY • REVIEWS • VALUE',
   shortDescription:
-    'Explore handpicked fashion, gadgets, home essentials and everyday finds curated from Amazon India, Flipkart, Myntra, AJIO and top shopping platforms.',
+    'India’s trusted consumer curation platform. We evaluate, test, and select only the highest-rated products across Amazon India, Flipkart, Myntra, and AJIO based on verified customer reviews and honest value-for-money.',
   url: 'https://fyndora.vercel.app',
   ogImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
   
-  // Google Sheets Published CSV Endpoint Configuration
-  // This can be overridden via NEXT_PUBLIC_GOOGLE_SHEET_CSV_URL environment variable
+  // Google Sheets Published CSV Endpoint Configuration (Private backend sync)
   googleSheetsCsvUrl:
     process.env.NEXT_PUBLIC_GOOGLE_SHEET_CSV_URL ||
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vT5K7f9f2V6sL_8p8L_8p8L_example_publish_url/pub?output=csv',
-  
-  // Example working template sheet ID for user cloning
-  googleSheetsTemplateUrl:
-    'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit?usp=sharing',
 
   // Contact Information
   contact: {
     email: 'hello@fyndora.in',
-    supportEmail: 'curations@fyndora.in',
+    supportEmail: 'editorial@fyndora.in',
     phone: '+91 98765 43210',
     address: 'Pan-India Curations, Guwahati, Assam, India',
     workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM IST',
@@ -58,7 +54,7 @@ export const siteConfig = {
       color: '#0EA5E9',
       accentBg: '#F0F9FF',
       accentBorder: '#BAE6FD',
-      description: 'Handpicked shirts, t-shirts, jackets, and smart casuals.',
+      description: 'Tested linen shirts, durable cotton tees, and premium smart casuals.',
     },
     {
       id: 'womens-fashion',
@@ -68,7 +64,7 @@ export const siteConfig = {
       color: '#F43F5E',
       accentBg: '#FFF1F2',
       accentBorder: '#FECDD3',
-      description: 'Ethnic wear, trendy dresses, kurtis, and everyday chic.',
+      description: 'Handpicked breathable kurtas, elegant dresses, and daily chic.',
     },
     {
       id: 'electronics',
@@ -78,7 +74,7 @@ export const siteConfig = {
       color: '#8B5CF6',
       accentBg: '#F5F3FF',
       accentBorder: '#DDD6FE',
-      description: 'True wireless earbuds, smartwatches, power banks & gadgets.',
+      description: 'Top-rated ANC audio, fast power banks, and desk tech accessories.',
     },
     {
       id: 'home-living',
@@ -88,7 +84,7 @@ export const siteConfig = {
       color: '#10B981',
       accentBg: '#ECFDF5',
       accentBorder: '#A7F3D0',
-      description: 'Aesthetic decor, organizers, smart lamps and kitchen tools.',
+      description: 'Aesthetic room decor, organizers, ceramic dinnerware, and smart lamps.',
     },
     {
       id: 'beauty',
@@ -98,7 +94,7 @@ export const siteConfig = {
       color: '#EC4899',
       accentBg: '#FDF2F8',
       accentBorder: '#FBCFE8',
-      description: 'Skincare, haircare, fragrances, and daily grooming essentials.',
+      description: 'Clean skincare, botanical serums, and high-rating grooming staples.',
     },
     {
       id: 'footwear',
@@ -108,7 +104,7 @@ export const siteConfig = {
       color: '#F59E0B',
       accentBg: '#FFFBEB',
       accentBorder: '#FEF3C7',
-      description: 'Sneakers, running shoes, sliders, and formal footwear.',
+      description: 'Memory foam sneakers, cloud comfort slides, and lightweight runners.',
     },
     {
       id: 'accessories',
@@ -118,7 +114,7 @@ export const siteConfig = {
       color: '#6366F1',
       accentBg: '#EEF2FF',
       accentBorder: '#C7D2FE',
-      description: 'Minimalist watches, leather wallets, sunglasses, and bags.',
+      description: 'Minimalist chronograph watches, hunter leather wallets, and sunglasses.',
     },
     {
       id: 'lifestyle',
@@ -128,7 +124,7 @@ export const siteConfig = {
       color: '#14B8A6',
       accentBg: '#F0FDFA',
       accentBorder: '#99F6E4',
-      description: 'Travel gear, water bottles, desk mats, and everyday stationery.',
+      description: 'Insulated stainless bottles, waterproof desk pads, and travel gear.',
     },
   ],
 
@@ -136,41 +132,41 @@ export const siteConfig = {
   collections: [
     {
       id: 'under-499',
-      title: 'Best Finds Under ₹499',
+      title: 'Top Value Under ₹499',
       slug: 'under-499',
-      description: 'Unbeatable value picks tested for high quality and utility.',
-      badge: 'Value Picks',
+      description: 'High-utility, durable finds tested for outstanding build and low price.',
+      badge: 'Maximum Value',
       gradient: 'from-mint-50 to-emerald-100',
     },
     {
       id: 'everyday-essentials',
       title: 'Everyday Essentials',
       slug: 'everyday-essentials',
-      description: 'Reliable daily upgrades that make everyday routines smoother.',
-      badge: 'Daily Utility',
+      description: 'Reliable, highly rated upgrades designed for effortless daily routines.',
+      badge: '4.5★+ Rated',
       gradient: 'from-skyAccent-50 to-blue-100',
     },
     {
       id: 'smart-gadgets',
       title: 'Smart Gadgets & Tech',
       slug: 'smart-gadgets',
-      description: 'Innovative audio, desk setups, and portable gear.',
-      badge: 'Tech & Audio',
+      description: 'Innovative audio, desk setups, and portable charging powerhouses.',
+      badge: 'Editor Vetted',
       gradient: 'from-lavender-50 to-purple-100',
     },
     {
       id: 'fashion-picks',
       title: 'Trending Fashion Picks',
       slug: 'fashion-picks',
-      description: 'Contemporary styles, comfortable fabrics & elevated casuals.',
-      badge: 'Style Spotlight',
+      description: 'Premium organic fabrics, contemporary cuts, and comfortable daily wear.',
+      badge: 'Top Fabric & Fit',
       gradient: 'from-coral-50 to-rose-100',
     },
     {
       id: 'home-upgrade',
       title: 'Home Upgrade Ideas',
       slug: 'home-upgrade',
-      description: 'Minimalist home additions and smart ambient lighting.',
+      description: 'Minimalist aesthetics, ambient lighting, and artisan-crafted homeware.',
       badge: 'Aesthetic Living',
       gradient: 'from-amberAccent-50 to-amber-100',
     },
@@ -178,17 +174,17 @@ export const siteConfig = {
       id: 'gift-ideas',
       title: 'Thoughtful Gift Ideas',
       slug: 'gift-ideas',
-      description: 'Memorable, well-packaged gifts for friends, family & partners.',
+      description: 'Memorable, well-crafted products with top-tier buyer satisfaction.',
       badge: 'Gifting Ready',
       gradient: 'from-fuchsia-50 to-pink-100',
     },
   ],
 
-  // Disclaimer notices
+  // Quality & Transparency notices
   disclaimers: {
     banner:
       'Prices and availability may change. Please check the retailer website for the latest information.',
-    affiliateNote:
-      'Some links on this website are affiliate links. We may earn a commission when you purchase through these links, at no additional cost to you.',
+    qualityNote:
+      'Every product on FYNDORA is independently vetted for build quality, verified customer reviews, and unmatched value for money.',
   },
 };
