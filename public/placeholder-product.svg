@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3FF" />
+      <stop offset="50%" stop-color="#EDE9FE" />
+      <stop offset="100%" stop-color="#F0F9FF" />
+    </linearGradient>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)" />
+  <g transform="translate(200, 200)">
+    <rect x="20" y="50" width="160" height="130" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4" />
+    <path d="M50 50 C50 10, 150 10, 150 50" fill="none" stroke="url(#iconGrad)" stroke-width="8" stroke-linecap="round" />
+    <circle cx="100" cy="115" r="28" fill="#F3E8FF" />
+    <path d="M90 115 L98 123 L112 108" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="300" y="400" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#6B7280" text-anchor="middle">Fyndora Verified Curation</text>
+  <text x="300" y="428" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#9CA3AF" text-anchor="middle">Image preview loading or unavailable</text>
+</svg>
