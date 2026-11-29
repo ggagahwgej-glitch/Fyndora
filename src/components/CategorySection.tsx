@@ -13,6 +13,7 @@ import {
   Compass,
   ArrowRight,
   Layers,
+  Activity,
 } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
 import { Product } from '@/types';
@@ -52,6 +53,8 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
         return <Footprints className="w-5 h-5" />;
       case 'Watch':
         return <Watch className="w-5 h-5" />;
+      case 'Activity':
+        return <Activity className="w-5 h-5" />;
       case 'Compass':
       default:
         return <Compass className="w-5 h-5" />;

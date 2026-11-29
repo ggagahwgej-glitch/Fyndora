@@ -183,10 +183,10 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                   <a
                     href={product.link}
                     target="_blank"
-                    rel="nofollow sponsored noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-base transition-all duration-200 shadow-soft-md hover:shadow-glow-lavender"
                   >
-                    <span>Buy on {product.retailer || 'Retailer Website'}</span>
+                    <span>Buy on {product.retailer || 'Store'}</span>
                     <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
                   </a>
 

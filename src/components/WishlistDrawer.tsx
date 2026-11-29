@@ -128,7 +128,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                     <a
                       href={product.link}
                       target="_blank"
-                      rel="nofollow sponsored noopener noreferrer"
+                      rel="nofollow noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-brand-dark hover:bg-lavender-600 px-2.5 py-1 rounded-xl transition-colors"
                     >

@@ -160,7 +160,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   <a
                     href={product.link}
                     target="_blank"
-                    rel="nofollow sponsored noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="mt-1 text-[11px] font-semibold text-lavender-600 hover:text-lavender-800 flex items-center gap-0.5"
                   >

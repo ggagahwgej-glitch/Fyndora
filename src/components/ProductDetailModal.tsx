@@ -203,14 +203,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             {/* Action Bar */}
             <div className="mt-6 pt-5 border-t border-brand-border flex flex-col gap-3">
-              {/* Main Affiliate CTA */}
+              {/* Main CTA */}
               <a
                 href={product.link}
                 target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-base transition-all duration-200 shadow-soft-md hover:shadow-glow-lavender"
               >
-                <span>Buy on {product.retailer || 'Retailer Website'}</span>
+                <span>Buy on {product.retailer || 'Store'}</span>
                 <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
               </a>
 

@@ -154,14 +154,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         </div>
 
-        {/* Buy Now Button - Direct external affiliate redirection in new tab */}
+        {/* Buy Now Button - Direct external store redirection in new tab */}
         <a
           href={product.link}
           target="_blank"
-          rel="nofollow sponsored noopener noreferrer"
+          rel="nofollow noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-soft-sm hover:shadow-glow-lavender"
-          aria-label={`Buy ${product.name} on ${product.retailer || 'retailer'}`}
+          aria-label={`Buy ${product.name} on ${product.retailer || 'store'}`}
         >
           <span>Buy Now</span>
           <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />

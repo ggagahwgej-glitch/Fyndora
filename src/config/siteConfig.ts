@@ -47,6 +47,26 @@ export const siteConfig = {
   // Standard Categories
   defaultCategories: [
     {
+      id: 'wellness-recovery',
+      name: 'Wellness & Recovery',
+      slug: 'wellness-recovery',
+      iconName: 'Activity',
+      color: '#0D9488',
+      accentBg: '#F0FDFA',
+      accentBorder: '#99F6E4',
+      description: 'Tested deep percussion massagers, therapeutic recovery tools & body care.',
+    },
+    {
+      id: 'electronics',
+      name: 'Electronics & Tech',
+      slug: 'electronics',
+      iconName: 'Smartphone',
+      color: '#8B5CF6',
+      accentBg: '#F5F3FF',
+      accentBorder: '#DDD6FE',
+      description: 'Top-rated ANC audio, fast power banks, and desk tech accessories.',
+    },
+    {
       id: 'mens-fashion',
       name: "Men's Fashion",
       slug: 'mens-fashion',
@@ -67,16 +87,6 @@ export const siteConfig = {
       description: 'Handpicked breathable kurtas, elegant dresses, and daily chic.',
     },
     {
-      id: 'electronics',
-      name: 'Electronics',
-      slug: 'electronics',
-      iconName: 'Smartphone',
-      color: '#8B5CF6',
-      accentBg: '#F5F3FF',
-      accentBorder: '#DDD6FE',
-      description: 'Top-rated ANC audio, fast power banks, and desk tech accessories.',
-    },
-    {
       id: 'home-living',
       name: 'Home & Living',
       slug: 'home-living',
@@ -88,7 +98,7 @@ export const siteConfig = {
     },
     {
       id: 'beauty',
-      name: 'Beauty',
+      name: 'Beauty & Grooming',
       slug: 'beauty',
       iconName: 'HeartHandshake',
       color: '#EC4899',
@@ -115,16 +125,6 @@ export const siteConfig = {
       accentBg: '#EEF2FF',
       accentBorder: '#C7D2FE',
       description: 'Minimalist chronograph watches, hunter leather wallets, and sunglasses.',
-    },
-    {
-      id: 'lifestyle',
-      name: 'Lifestyle',
-      slug: 'lifestyle',
-      iconName: 'Compass',
-      color: '#14B8A6',
-      accentBg: '#F0FDFA',
-      accentBorder: '#99F6E4',
-      description: 'Insulated stainless bottles, waterproof desk pads, and travel gear.',
     },
   ],
 

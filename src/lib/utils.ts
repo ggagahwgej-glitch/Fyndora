@@ -61,18 +61,19 @@ export function formatPriceDisplay(price: string | number): string {
 }
 
 /**
- * Parses comma-separated image URLs safely
+ * Parses comma-separated image URLs/paths safely
  */
 export function parseImageUrls(imagesRaw: string | undefined | null): string[] {
   if (!imagesRaw || typeof imagesRaw !== 'string') {
     return ['/placeholder-product.svg'];
   }
 
-  // Handle both comma-separated and newline-separated image URLs
+  // Handle both comma-separated and newline-separated image URLs or local paths
   const splitUrls = imagesRaw
     .split(/,|\n/)
     .map((img) => img.trim().replace(/^["']|["']$/g, ''))
-    .filter((img) => img.length > 0 && /^https?:\/\//i.test(img));
+    .filter((img) => img.length > 0 && (/^https?:\/\//i.test(img) || img.startsWith('/') || img.startsWith('.') || img.includes('/')))
+    .map((img) => (img.startsWith('http') || img.startsWith('/') ? img : `/${img}`));
 
   if (splitUrls.length === 0) {
     return ['/placeholder-product.svg'];
