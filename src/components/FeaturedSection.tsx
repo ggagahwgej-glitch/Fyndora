@@ -8,11 +8,19 @@ import { ProductDetailModal } from './ProductDetailModal';
 
 interface FeaturedSectionProps {
   products: Product[];
+  wishlistIds?: string[];
+  onToggleWishlist?: (product: Product) => void;
+  onQuickView?: (product: Product) => void;
 }
 
-export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ products }) => {
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [wishlist, setWishlist] = useState<string[]>([]);
+export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
+  products,
+  wishlistIds,
+  onToggleWishlist,
+  onQuickView,
+}) => {
+  const [internalSelectedProduct, setInternalSelectedProduct] = useState<Product | null>(null);
+  const [internalWishlist, setInternalWishlist] = useState<string[]>([]);
 
   // Filter featured products or take first 4 active items
   const featured = products.filter((p) => p.active && p.featured).slice(0, 4);
@@ -20,8 +28,14 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ products }) =>
 
   if (displayItems.length === 0) return null;
 
+  const activeWishlist = wishlistIds !== undefined ? wishlistIds : internalWishlist;
+
   const handleToggleWishlist = (product: Product) => {
-    setWishlist((prev) => {
+    if (onToggleWishlist) {
+      onToggleWishlist(product);
+      return;
+    }
+    setInternalWishlist((prev) => {
       const exists = prev.includes(product.id);
       const updated = exists ? prev.filter((id) => id !== product.id) : [...prev, product.id];
       try {
@@ -31,6 +45,14 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ products }) =>
       }
       return updated;
     });
+  };
+
+  const handleQuickView = (product: Product) => {
+    if (onQuickView) {
+      onQuickView(product);
+    } else {
+      setInternalSelectedProduct(product);
+    }
   };
 
   return (
@@ -65,21 +87,23 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ products }) =>
             <ProductCard
               key={product.id}
               product={product}
-              onQuickView={(p) => setSelectedProduct(p)}
-              isWishlisted={wishlist.includes(product.id)}
+              onQuickView={handleQuickView}
+              isWishlisted={activeWishlist.includes(product.id)}
               onToggleWishlist={handleToggleWishlist}
             />
           ))}
         </div>
       </div>
 
-      <ProductDetailModal
-        product={selectedProduct}
-        isOpen={Boolean(selectedProduct)}
-        onClose={() => setSelectedProduct(null)}
-        isWishlisted={selectedProduct ? wishlist.includes(selectedProduct.id) : false}
-        onToggleWishlist={handleToggleWishlist}
-      />
+      {!onQuickView && (
+        <ProductDetailModal
+          product={internalSelectedProduct}
+          isOpen={Boolean(internalSelectedProduct)}
+          onClose={() => setInternalSelectedProduct(null)}
+          isWishlisted={internalSelectedProduct ? activeWishlist.includes(internalSelectedProduct.id) : false}
+          onToggleWishlist={handleToggleWishlist}
+        />
+      )}
     </section>
   );
 };

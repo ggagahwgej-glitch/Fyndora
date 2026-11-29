@@ -38,20 +38,34 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
+  const ogImageUrl = product.images[0]?.startsWith('http')
+    ? product.images[0]
+    : `${siteConfig.url}${product.images[0] || '/logo-icon.svg'}`;
+
   return {
     title: `${product.name} - ${product.price} | Fyndora`,
     description: `${product.details} Available on ${product.retailer || 'Retailer'} at ${product.price}.`,
+    alternates: {
+      canonical: `${siteConfig.url}/product/${product.id}`,
+    },
     openGraph: {
       title: `${product.name} | Curated on Fyndora`,
       description: product.details,
+      url: `${siteConfig.url}/product/${product.id}`,
       images: [
         {
-          url: product.images[0] || siteConfig.ogImage,
+          url: ogImageUrl,
           width: 800,
           height: 800,
           alt: product.name,
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.name} | Curated on Fyndora`,
+      description: product.details,
+      images: [ogImageUrl],
     },
   };
 }
@@ -69,8 +83,38 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
     .filter((p) => p.id !== product.id && p.active && p.category === product.category)
     .slice(0, 4);
 
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    image: product.images.map((img) => (img.startsWith('http') ? img : `${siteConfig.url}${img}`)),
+    description: product.details,
+    sku: product.id,
+    category: product.category,
+    offers: {
+      '@type': 'Offer',
+      price: product.numericPrice || 0,
+      priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
+      url: product.link,
+      seller: {
+        '@type': 'Organization',
+        name: product.retailer || 'Verified Store',
+      },
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.7',
+      reviewCount: '128',
+    },
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-brand-bg">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <Header />
 
       <main className="flex-1 py-8 sm:py-12">

@@ -44,12 +44,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const data = await fetchProductsData();
     const productRoutes: MetadataRoute.Sitemap = data.products
       .filter((p) => p.active)
-      .map((p) => ({
-        url: `${baseUrl}/product/${p.id}`,
-        lastModified: new Date(p.updated_at || Date.now()),
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      }));
+      .map((p) => {
+        const parsedDate = p.updated_at && !isNaN(Date.parse(p.updated_at)) ? new Date(p.updated_at) : new Date();
+        return {
+          url: `${baseUrl}/product/${p.id}`,
+          lastModified: parsedDate,
+          changeFrequency: 'weekly',
+          priority: 0.8,
+        };
+      });
 
     return [...staticRoutes, ...productRoutes];
   } catch {

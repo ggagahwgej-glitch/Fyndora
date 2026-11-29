@@ -61,6 +61,18 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
     }
   }, []);
 
+  // Global Keyboard listener for Cmd+K / Ctrl+K
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const handleToggleWishlist = (product: Product) => {
     setWishlistIds((prev) => {
       const exists = prev.includes(product.id);
@@ -164,7 +176,12 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
         />
 
         {/* Trending & Featured Finds */}
-        <FeaturedSection products={products} />
+        <FeaturedSection
+          products={products}
+          wishlistIds={wishlistIds}
+          onToggleWishlist={handleToggleWishlist}
+          onQuickView={(p) => setSelectedProduct(p)}
+        />
 
         {/* Curated Discovery Collections */}
         <CollectionsSection
@@ -180,6 +197,9 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
           initialRetailers={retailers}
           initialCategoryFilter={selectedCategoryFilter}
           initialCollectionFilter={selectedCollectionFilter}
+          wishlistIds={wishlistIds}
+          onToggleWishlist={handleToggleWishlist}
+          onQuickView={(p) => setSelectedProduct(p)}
         />
 
         {/* Trust & Quality Evaluation Section */}

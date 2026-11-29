@@ -15,6 +15,9 @@ interface ProductCatalogProps {
   initialCollectionFilter?: string;
   sectionTitle?: string;
   sectionSubtitle?: string;
+  wishlistIds?: string[];
+  onToggleWishlist?: (product: Product) => void;
+  onQuickView?: (product: Product) => void;
 }
 
 export const ProductCatalog: React.FC<ProductCatalogProps> = ({
@@ -25,10 +28,13 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   initialCollectionFilter = '',
   sectionTitle = 'All Curated Discoveries',
   sectionSubtitle = 'Browse our complete library of verified fashion, tech, home, and lifestyle finds.',
+  wishlistIds,
+  onToggleWishlist,
+  onQuickView,
 }) => {
   const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [internalSelectedProduct, setInternalSelectedProduct] = useState<Product | null>(null);
+  const [internalWishlist, setInternalWishlist] = useState<string[]>([]);
 
   // Filter state
   const [filters, setFilters] = useState<FilterState>({
@@ -41,20 +47,28 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
     selectedCollection: initialCollectionFilter || undefined,
   });
 
-  // Load wishlist from localStorage on mount
+  // Load wishlist from localStorage on mount if not controlled
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('fyndora_wishlist');
-      if (saved) {
-        setWishlist(JSON.parse(saved));
+    if (wishlistIds === undefined) {
+      try {
+        const saved = localStorage.getItem('fyndora_wishlist');
+        if (saved) {
+          setInternalWishlist(JSON.parse(saved));
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
     }
-  }, []);
+  }, [wishlistIds]);
+
+  const activeWishlist = wishlistIds !== undefined ? wishlistIds : internalWishlist;
 
   const handleToggleWishlist = (product: Product) => {
-    setWishlist((prev) => {
+    if (onToggleWishlist) {
+      onToggleWishlist(product);
+      return;
+    }
+    setInternalWishlist((prev) => {
       const exists = prev.includes(product.id);
       const updated = exists ? prev.filter((id) => id !== product.id) : [...prev, product.id];
       try {
@@ -64,6 +78,14 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
       }
       return updated;
     });
+  };
+
+  const handleQuickView = (product: Product) => {
+    if (onQuickView) {
+      onQuickView(product);
+    } else {
+      setInternalSelectedProduct(product);
+    }
   };
 
   const handleUpdateFilters = (updated: Partial<FilterState>) => {
@@ -88,10 +110,10 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
       // Must be active
       if (!p.active) return false;
 
-      // Category filter
+      // Category filter (trimmed and case-insensitive)
       if (
         filters.selectedCategory &&
-        p.category.toLowerCase() !== filters.selectedCategory.toLowerCase()
+        p.category.trim().toLowerCase() !== filters.selectedCategory.trim().toLowerCase()
       ) {
         return false;
       }
@@ -99,7 +121,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
       // Retailer filter
       if (
         filters.selectedRetailer &&
-        (p.retailer || '').toLowerCase() !== filters.selectedRetailer.toLowerCase()
+        (p.retailer || '').trim().toLowerCase() !== filters.selectedRetailer.trim().toLowerCase()
       ) {
         return false;
       }
@@ -202,8 +224,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               <ProductCard
                 key={product.id}
                 product={product}
-                onQuickView={(p) => setSelectedProduct(p)}
-                isWishlisted={wishlist.includes(product.id)}
+                onQuickView={handleQuickView}
+                isWishlisted={activeWishlist.includes(product.id)}
                 onToggleWishlist={handleToggleWishlist}
               />
             ))}
@@ -232,13 +254,15 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
       </div>
 
       {/* Product Detail Modal */}
-      <ProductDetailModal
-        product={selectedProduct}
-        isOpen={Boolean(selectedProduct)}
-        onClose={() => setSelectedProduct(null)}
-        isWishlisted={selectedProduct ? wishlist.includes(selectedProduct.id) : false}
-        onToggleWishlist={handleToggleWishlist}
-      />
+      {!onQuickView && (
+        <ProductDetailModal
+          product={internalSelectedProduct}
+          isOpen={Boolean(internalSelectedProduct)}
+          onClose={() => setInternalSelectedProduct(null)}
+          isWishlisted={internalSelectedProduct ? activeWishlist.includes(internalSelectedProduct.id) : false}
+          onToggleWishlist={handleToggleWishlist}
+        />
+      )}
     </section>
   );
 };
