@@ -82,16 +82,19 @@ export function parseImageUrls(imagesRaw: string | undefined | null): string[] {
 }
 
 /**
- * Parses boolean field from Google Sheets (e.g., TRUE, true, 1, yes, active)
+ * Parses boolean field from Google Sheets (e.g., TRUE, true, 1, yes, active, or blank)
+ * If left blank/empty or TRUE, the product is published (active: true).
+ * Only when explicitly FALSE (or 0, no, inactive, off, hide) is it hidden.
  */
 export function parseBooleanField(value: string | boolean | undefined | null, defaultValue = true): boolean {
-  if (value === undefined || value === null || value === '') return defaultValue;
+  if (value === undefined || value === null) return true;
   if (typeof value === 'boolean') return value;
   
   const str = String(value).trim().toLowerCase();
-  if (['false', '0', 'no', 'inactive', 'off', 'hide'].includes(str)) return false;
+  if (str === '') return true; // Blank / empty cell is active by default
+  if (['false', '0', 'no', 'inactive', 'off', 'hide'].includes(str)) return false; // ONLY FALSE hides
   if (['true', '1', 'yes', 'active', 'on', 'show'].includes(str)) return true;
-  return defaultValue;
+  return true; // Any other value is treated as active
 }
 
 /**

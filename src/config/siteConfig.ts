@@ -10,7 +10,7 @@ export const siteConfig = {
   // Google Sheets Published CSV Endpoint Configuration (Private backend sync)
   googleSheetsCsvUrl:
     process.env.NEXT_PUBLIC_GOOGLE_SHEET_CSV_URL ||
-    'https://docs.google.com/spreadsheets/d/e/2PACX-1vT5K7f9f2V6sL_8p8L_8p8L_example_publish_url/pub?output=csv',
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vQnWwdT1G06EtjSUL24RjfVvO4K0lDMtuIN8JIWQYeaZZbWcCwnrpZIQsxWsfRwHYxIaXbdKiVwp3Q3/pub?output=csv',
 
   // Contact Information
   contact: {
