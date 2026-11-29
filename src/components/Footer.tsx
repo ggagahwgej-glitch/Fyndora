@@ -12,6 +12,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
+import { Logo } from '@/components/Logo';
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -33,14 +34,9 @@ export const Footer: React.FC = () => {
           {/* Col 1 & 2: Brand Story & Newsletter */}
           <div className="lg:col-span-2 flex flex-col justify-between">
             <div>
-              <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group">
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-lavender-500 via-coral-500 to-skyAccent-500 flex items-center justify-center text-white shadow-soft-md">
-                  <Sparkles className="w-5 h-5 fill-current" />
-                </div>
-                <span className="text-2xl font-black text-white tracking-tight">
-                  {siteConfig.name}
-                </span>
-              </Link>
+              <div className="mb-4">
+                <Logo variant="white" size="lg" />
+              </div>
 
               <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
                 India&apos;s modern shopping discovery platform. We scour Amazon India, Flipkart, Myntra,

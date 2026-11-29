@@ -16,6 +16,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
+import { Logo } from '@/components/Logo';
 
 interface HeaderProps {
   onOpenSearch?: () => void;
@@ -55,26 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           {/* Left: Brand Logo & Tagline */}
           <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-500 rounded-xl"
-              aria-label="Fyndora Home"
-            >
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-lavender-600 via-coral-500 to-skyAccent-500 flex items-center justify-center text-white shadow-soft-md group-hover:scale-105 transition-transform">
-                <Sparkles className="w-5 h-5 fill-current" />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xl sm:text-2xl font-black text-brand-dark tracking-tight">
-                    {siteConfig.name}
-                  </span>
-                  <span className="w-2 h-2 rounded-full bg-mint-500 animate-pulse" />
-                </div>
-                <span className="hidden sm:inline-block text-[10px] font-semibold text-brand-subtext tracking-wider uppercase">
-                  Curated Shopping Discovery
-                </span>
-              </div>
-            </Link>
+            <Logo size="md" />
           </div>
 
           {/* Center Search Bar Trigger (Desktop) */}

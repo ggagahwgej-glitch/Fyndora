@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: 'Fyndora',
+  name: 'FYNDORA',
   tagline: 'Discover Products Worth Your Money',
   shortDescription:
     'Explore handpicked fashion, gadgets, home essentials and everyday finds curated from Amazon India, Flipkart, Myntra, AJIO and top shopping platforms.',

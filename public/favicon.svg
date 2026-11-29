@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="favGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E676" />
+      <stop offset="100%" stop-color="#00A844" />
+    </linearGradient>
+    <linearGradient id="favYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58" />
+      <stop offset="100%" stop-color="#AEEA00" />
+    </linearGradient>
+    <linearGradient id="favRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252" />
+      <stop offset="100%" stop-color="#D50000" />
+    </linearGradient>
+    <linearGradient id="favOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F" />
+      <stop offset="100%" stop-color="#FF6D00" />
+    </linearGradient>
+    <linearGradient id="favPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#4A148C" />
+    </linearGradient>
+    <linearGradient id="favPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081" />
+      <stop offset="100%" stop-color="#C2185B" />
+    </linearGradient>
+    <linearGradient id="favBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    <linearGradient id="favCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Top-Left -->
+  <path d="M 84 256 C 84 160.95 160.95 84 256 84 L 256 160 C 202.98 160 160 202.98 160 256 Z" fill="url(#favGreen)" />
+  <path d="M 148 256 C 148 196.35 196.35 148 256 148 L 256 216 C 233.91 216 216 233.91 216 256 Z" fill="url(#favYellow)" />
+
+  <!-- Top-Right -->
+  <path d="M 256 84 C 351.05 84 428 160.95 428 256 L 352 256 C 352 202.98 309.02 160 256 160 Z" fill="url(#favRed)" />
+  <path d="M 256 148 C 315.65 148 364 196.35 364 256 L 296 256 C 296 233.91 278.09 216 256 216 Z" fill="url(#favOrange)" />
+
+  <!-- Bottom-Right -->
+  <path d="M 428 256 C 428 351.05 351.05 428 256 428 L 256 352 C 309.02 352 352 309.02 352 256 Z" fill="url(#favPurple)" />
+  <path d="M 364 256 C 364 315.65 315.65 364 256 364 L 256 296 C 278.09 296 296 278.09 296 256 Z" fill="url(#favPink)" />
+
+  <!-- Bottom-Left -->
+  <path d="M 256 428 C 160.95 428 84 351.05 84 256 L 160 256 C 160 309.02 202.98 352 256 352 Z" fill="url(#favBlue)" />
+  <path d="M 256 364 C 196.35 364 148 315.65 148 256 L 216 256 C 216 278.09 233.91 296 256 296 Z" fill="url(#favCyan)" />
+
+  <!-- Central White Cutout -->
+  <rect x="204" y="204" width="104" height="104" rx="4" fill="#FFFFFF" />
+</svg>
