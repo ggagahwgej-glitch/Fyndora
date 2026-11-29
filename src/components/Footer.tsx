@@ -3,13 +3,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  Sparkles,
-  ShieldCheck,
   Send,
   Heart,
   Check,
-  Award,
-  Star,
 } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
 import { Logo } from '@/components/Logo';
@@ -217,27 +213,16 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Quality & Value Notice Box */}
-        <div className="mt-8 p-4 rounded-2xl bg-gray-900/80 border border-gray-800/80 text-xs text-gray-400 leading-relaxed flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-2.5">
-            <Award className="w-4 h-4 text-mint-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <span className="font-semibold text-gray-200 block mb-0.5">
-                Quality &amp; Price Transparency:
-              </span>
-              <p>
-                {siteConfig.disclaimers.qualityNote} {siteConfig.disclaimers.banner} All trademarks,
-                brand names, and retailer logos (Amazon India, Flipkart, Myntra, AJIO, etc.) belong to
-                their respective corporate owners.
-              </p>
-            </div>
+        {/* Bottom Copyright & Discreet Compliance Note */}
+        <div className="mt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-gray-500 gap-3 text-center md:text-left leading-relaxed">
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5">
+            <p>© {new Date().getFullYear()} FYNDORA. Quality • Reviews • Value.</p>
+            <span className="hidden sm:inline text-gray-700">•</span>
+            <p className="text-gray-500">
+              FYNDORA independently curates products; outbound retailer links may earn a commission at no extra cost to you.
+            </p>
           </div>
-        </div>
-
-        {/* Bottom Copyright & Location */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
-          <p>© {new Date().getFullYear()} FYNDORA. Quality • Reviews • Value. Pan-India Curations.</p>
-          <p className="flex items-center gap-1">
+          <p className="flex items-center gap-1 text-gray-500 flex-shrink-0">
             <span>Researched with</span>
             <Heart className="w-3.5 h-3.5 text-coral-500 fill-current" />
             <span>for Indian Shoppers</span>
