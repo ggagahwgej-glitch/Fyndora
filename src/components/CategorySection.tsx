@@ -72,7 +72,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
   };
 
   return (
-    <section className="w-full py-8 sm:py-12 bg-white/60 border-y border-brand-border/60">
+    <section className="w-full py-8 sm:py-12 bg-white/60 border-y border-brand-border/60 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-6 sm:mb-8">
           <div>
@@ -101,7 +101,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
               <div
                 key={cat.id}
                 onClick={() => handleCategoryClick(cat.name)}
-                className="group relative p-4 sm:p-5 rounded-3xl bg-white border border-brand-border/80 shadow-soft-sm hover:shadow-soft-md hover:border-lavender-300 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden"
+                className="group relative p-4 sm:p-5 rounded-3xl bg-white border border-brand-border/80 shadow-soft-sm hover:border-lavender-300 transition-colors duration-150 cursor-pointer flex flex-col justify-between overflow-hidden"
               >
                 {/* Background soft color splash on hover */}
                 <div

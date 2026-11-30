@@ -14,7 +14,7 @@ import {
 
 export const TrustBadges: React.FC = () => {
   return (
-    <section className="w-full py-12 sm:py-16 bg-white border-t border-brand-border/60">
+    <section className="w-full py-12 sm:py-16 bg-white border-t border-brand-border/60 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <span className="text-xs font-bold text-lavender-600 uppercase tracking-wider block mb-1">

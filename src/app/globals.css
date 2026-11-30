@@ -19,11 +19,14 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    text-rendering: optimizeLegibility;
   }
 
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   /* Focus styling for accessibility */
@@ -36,10 +39,16 @@
   }
 }
 
+/* Off-screen performance optimizations */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 400px;
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -64,21 +73,15 @@
   scrollbar-width: none;
 }
 
+/* GPU Accelerated Animation Layer */
+.gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
 /* Image gallery transitions */
 .gallery-slide {
-  transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
-}
-
-/* Pill badge pulse */
-@keyframes subtleGlow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.12);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(14, 165, 233, 0.22);
-  }
-}
-
-.glow-card {
-  animation: subtleGlow 4s infinite ease-in-out;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  will-change: opacity, transform;
 }

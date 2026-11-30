@@ -5,13 +5,10 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  TrendingUp,
   Tag,
   ShoppingBag,
-  Flame,
   Award,
   Star,
-  CheckCircle2,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -22,16 +19,15 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick }) => {
   return (
     <section className="relative w-full pt-8 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      {/* Background Subtle Gradient Blobs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none -z-10">
-        <div className="absolute top-4 left-4 sm:left-12 w-72 h-72 rounded-full bg-lavender-200/40 blur-3xl" />
-        <div className="absolute top-12 right-4 sm:right-16 w-80 h-80 rounded-full bg-skyAccent-200/40 blur-3xl" />
-        <div className="absolute bottom-4 left-1/3 w-64 h-64 rounded-full bg-coral-100/40 blur-3xl" />
-      </div>
+      {/* Background Smooth Gradient (Hardware Friendly, No Blur Filters) */}
+      <div 
+        aria-hidden="true" 
+        className="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-lavender-50/60 via-brand-bg to-brand-bg" 
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         {/* Curated Quality Status Pill Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white border border-brand-border/80 shadow-soft-sm text-xs sm:text-sm font-semibold text-brand-dark mb-6 animate-fade-in">
+        <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white border border-brand-border/80 shadow-soft-sm text-xs sm:text-sm font-semibold text-brand-dark mb-6">
           <span className="flex h-2 w-2 rounded-full bg-mint-500 animate-pulse" />
           <span className="text-lavender-700 font-bold">QUALITY • REVIEWS • VALUE</span>
           <span className="text-gray-300">•</span>
@@ -61,7 +57,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
                 onExploreClick();
               }
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-soft-md hover:shadow-glow-lavender"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-sm sm:text-base transition-colors duration-200 shadow-soft-md"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Explore Vetted Finds</span>
@@ -70,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
 
           <a
             href="#collections"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-brand-muted text-brand-dark font-semibold text-sm sm:text-base border border-brand-border/80 transition-all duration-200 shadow-soft-sm"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-brand-muted text-brand-dark font-semibold text-sm sm:text-base border border-brand-border transition-colors duration-200 shadow-soft-sm"
           >
             <Sparkles className="w-4 h-4 text-lavender-600" />
             <span>Browse Curated Collections</span>
@@ -79,7 +75,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
 
         {/* Trust & Quality Badges Strip */}
         <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl">
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-border/60 shadow-soft-sm flex items-center gap-2.5">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-lavender-100 flex items-center justify-center text-lavender-600 flex-shrink-0">
               <Award className="w-4 h-4" />
             </div>
@@ -89,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-border/60 shadow-soft-sm flex items-center gap-2.5">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-mint-100 flex items-center justify-center text-mint-600 flex-shrink-0">
               <Star className="w-4 h-4 fill-current" />
             </div>
@@ -99,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-border/60 shadow-soft-sm flex items-center gap-2.5">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-skyAccent-100 flex items-center justify-center text-skyAccent-600 flex-shrink-0">
               <Tag className="w-4 h-4" />
             </div>
@@ -109,7 +105,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-border/60 shadow-soft-sm flex items-center gap-2.5">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-coral-100 flex items-center justify-center text-coral-600 flex-shrink-0">
               <ShieldCheck className="w-4 h-4" />
             </div>

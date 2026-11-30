@@ -66,7 +66,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article
       onClick={handleCardClick}
-      className="group relative flex flex-col justify-between bg-white rounded-3xl p-3 sm:p-4 border border-brand-border/70 shadow-soft-sm hover:shadow-soft-xl hover:border-lavender-200 transition-all duration-300 cursor-pointer"
+      className="group relative flex flex-col justify-between bg-white rounded-3xl p-3 sm:p-4 border border-brand-border/70 shadow-soft-sm hover:shadow-soft-md hover:border-lavender-200 transition-colors duration-150 cursor-pointer"
       aria-label={product.name}
     >
       {/* Top Media & Badges */}
@@ -80,7 +80,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Floating Category, Rating & Highlight Badges */}
         <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 z-10 pointer-events-none">
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-brand-dark backdrop-blur-md shadow-soft-sm border border-black/5">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-brand-dark shadow-soft-sm border border-black/5">
             {product.category}
           </span>
           {product.rating && (
@@ -107,10 +107,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 onToggleWishlist(product);
               }}
               aria-label={isWishlisted ? 'Remove from saved' : 'Save to wishlist'}
-              className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 shadow-soft-md backdrop-blur-md ${
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 shadow-soft-sm border border-black/5 ${
                 isWishlisted
-                  ? 'bg-coral-500 text-white scale-110'
-                  : 'bg-white/90 text-brand-subtext hover:text-coral-500 hover:bg-white'
+                  ? 'bg-coral-500 text-white'
+                  : 'bg-white text-brand-subtext hover:text-coral-500'
               }`}
             >
               <Heart
@@ -123,7 +123,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             type="button"
             onClick={handleShare}
             aria-label="Share product"
-            className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-brand-subtext hover:text-lavender-600 flex items-center justify-center transition-all duration-200 shadow-soft-md backdrop-blur-md opacity-80 group-hover:opacity-100"
+            className="w-8 h-8 rounded-full bg-white text-brand-subtext hover:text-lavender-600 flex items-center justify-center transition-colors duration-150 shadow-soft-sm border border-black/5"
           >
             {copied ? (
               <Check className="w-4 h-4 text-mint-600" />
@@ -198,7 +198,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           target="_blank"
           rel="nofollow noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center justify-center gap-1 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-soft-sm hover:shadow-glow-lavender"
+          className="inline-flex items-center justify-center gap-1 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white text-xs sm:text-sm font-semibold transition-colors duration-150 shadow-soft-sm"
           aria-label={`View & Buy ${product.name} on ${storeName}`}
         >
           <span className="hidden sm:inline">View &amp; Buy on {storeName}</span>

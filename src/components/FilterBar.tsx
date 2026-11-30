@@ -121,7 +121,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <button
             type="button"
             onClick={() => onChangeFilters({ selectedCategory: '', selectedCollection: undefined })}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
               !filters.selectedCategory
                 ? 'bg-brand-dark text-white shadow-soft-sm'
                 : 'bg-brand-bg text-brand-subtext hover:text-brand-dark hover:bg-gray-200'
@@ -142,7 +142,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     selectedCollection: undefined,
                   })
                 }
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                   isSelected
                     ? 'bg-lavender-600 text-white shadow-soft-sm'
                     : 'bg-brand-bg text-brand-subtext hover:text-brand-dark hover:bg-gray-200'
@@ -172,7 +172,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     key={preset.label}
                     type="button"
                     onClick={() => onChangeFilters({ priceRange: [preset.min, preset.max] })}
-                    className={`px-3 py-1 rounded-xl text-xs font-medium transition-all ${
+                    className={`px-3 py-1 rounded-xl text-xs font-medium transition-colors ${
                       isActive
                         ? 'bg-mint-600 text-white font-semibold'
                         : 'bg-brand-bg text-brand-charcoal hover:bg-gray-200'
@@ -194,7 +194,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <button
                 type="button"
                 onClick={() => onChangeFilters({ selectedRetailer: '' })}
-                className={`px-3 py-1 rounded-xl text-xs font-medium transition-all ${
+                className={`px-3 py-1 rounded-xl text-xs font-medium transition-colors ${
                   !filters.selectedRetailer
                     ? 'bg-skyAccent-600 text-white font-semibold'
                     : 'bg-brand-bg text-brand-charcoal hover:bg-gray-200'
@@ -209,7 +209,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     key={ret}
                     type="button"
                     onClick={() => onChangeFilters({ selectedRetailer: isSelected ? '' : ret })}
-                    className={`px-3 py-1 rounded-xl text-xs font-medium transition-all ${
+                    className={`px-3 py-1 rounded-xl text-xs font-medium transition-colors ${
                       isSelected
                         ? 'bg-skyAccent-600 text-white font-semibold'
                         : 'bg-brand-bg text-brand-charcoal hover:bg-gray-200'
@@ -231,7 +231,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <button
                 type="button"
                 onClick={() => onChangeFilters({ onlyFeatured: !filters.onlyFeatured })}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
                   filters.onlyFeatured
                     ? 'bg-coral-500 text-white font-semibold'
                     : 'bg-brand-bg text-brand-charcoal hover:bg-gray-200'
