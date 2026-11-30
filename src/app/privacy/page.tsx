@@ -4,9 +4,20 @@ import { ShieldCheck } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
+import { siteConfig } from '@/config/siteConfig';
+
 export const metadata = {
   title: 'Privacy Policy | FYNDORA',
   description: 'FYNDORA’s privacy policy regarding data protection, affiliate links disclosure, and consumer safety.',
+  alternates: {
+    canonical: `${siteConfig.url}/privacy`,
+  },
+  openGraph: {
+    title: 'Privacy Policy | FYNDORA',
+    description: 'FYNDORA’s privacy policy regarding data protection, affiliate links disclosure, and consumer safety.',
+    url: `${siteConfig.url}/privacy`,
+    siteName: siteConfig.name,
+  },
 };
 
 export default function PrivacyPage() {

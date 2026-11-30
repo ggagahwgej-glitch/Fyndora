@@ -4,9 +4,20 @@ import { ShieldCheck } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
+import { siteConfig } from '@/config/siteConfig';
+
 export const metadata = {
   title: 'Terms and Conditions | FYNDORA',
   description: 'FYNDORA’s terms and conditions of use, affiliate disclosure, and consumer agreements.',
+  alternates: {
+    canonical: `${siteConfig.url}/terms`,
+  },
+  openGraph: {
+    title: 'Terms and Conditions | FYNDORA',
+    description: 'FYNDORA’s terms and conditions of use, affiliate disclosure, and consumer agreements.',
+    url: `${siteConfig.url}/terms`,
+    siteName: siteConfig.name,
+  },
 };
 
 export default function TermsPage() {

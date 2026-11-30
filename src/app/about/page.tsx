@@ -6,9 +6,19 @@ import { Footer } from '@/components/Footer';
 import { siteConfig } from '@/config/siteConfig';
 
 export const metadata = {
-  title: 'About FYNDORA | Quality • Reviews • Value',
+  title: 'About FYNDORA | Quality • Reviews • Value Standards',
   description:
     'Learn how FYNDORA researches, evaluates, and selects only the highest-rated fashion, electronics, home decor, and lifestyle products across India’s leading shopping platforms.',
+  alternates: {
+    canonical: `${siteConfig.url}/about`,
+  },
+  openGraph: {
+    title: 'About FYNDORA | Quality • Reviews • Value Standards',
+    description:
+      'Learn how FYNDORA researches, evaluates, and selects only the highest-rated products across India’s shopping platforms.',
+    url: `${siteConfig.url}/about`,
+    siteName: siteConfig.name,
+  },
 };
 
 export default function AboutPage() {
