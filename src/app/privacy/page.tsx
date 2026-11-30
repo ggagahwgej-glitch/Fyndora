@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 
 export const metadata = {
   title: 'Privacy Policy | FYNDORA',
-  description: 'FYNDORA’s privacy policy regarding data protection, cookies, and consumer safety.',
+  description: 'FYNDORA’s privacy policy regarding data protection, affiliate links disclosure, and consumer safety.',
 };
 
 export default function PrivacyPage() {
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <article className="p-6 sm:p-10 rounded-4xl bg-white border border-brand-border/80 shadow-soft-sm text-sm text-brand-charcoal space-y-6 leading-relaxed">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mint-100 text-mint-700 mb-2">
               <ShieldCheck className="w-4 h-4" />
-              <span>Consumer Data Protection</span>
+              <span>Consumer Data Protection &amp; Transparency</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
@@ -38,34 +38,51 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-base font-bold text-brand-dark mb-1.5">1. Information We Do NOT Collect</h2>
               <p>
-                FYNDORA does not require user accounts or passwords. We do not store or process your
-                credit card, debit card, UPI, or banking information. All payment processing takes place
-                securely on the respective retailer&apos;s checkout system.
+                FYNDORA operates as a 100% online product curation and discovery platform. We do not require
+                user account registration, logins, or passwords. We never store, process, or have access
+                to your credit cards, debit cards, UPI IDs, net banking details, or financial data. All
+                payments and checkout operations take place securely on the destination official brand store
+                or authorized marketplace.
               </p>
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-brand-dark mb-1.5">2. Local Storage</h2>
+              <h2 className="text-base font-bold text-brand-dark mb-1.5">2. Affiliate Links &amp; Commission Disclosure</h2>
               <p>
-                Your bookmarked wishlist items are saved locally on your device&apos;s browser using HTML5
-                LocalStorage. This data stays entirely on your device and is not shared with external
-                servers.
+                FYNDORA participates in affiliate partner programs. The outbound product links available on our
+                platform are affiliate links. When you click on these links and purchase a product on the destination
+                merchant or official store, FYNDORA may earn an affiliate commission at absolutely no additional cost
+                to you. You pay the standard, official price offered directly by the seller.
               </p>
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-brand-dark mb-1.5">3. External Retailer Redirection</h2>
+              <h2 className="text-base font-bold text-brand-dark mb-1.5">3. External Store Transactions, Shipping &amp; Returns</h2>
               <p>
-                When you click a &quot;Buy Now&quot; button to view an item on Amazon India, Flipkart, Myntra,
-                or AJIO, you are seamlessly transferred to the official retailer website where their
-                standard privacy policy and terms apply.
+                When you click a &quot;View &amp; Buy&quot; button, you are redirected to the respective official brand
+                store or marketplace. All order placements, payments, invoices, shipping costs, delivery timelines,
+                pincode availability, customer support, and return/refund guarantees are executed and governed
+                exclusively by the destination merchant in accordance with their independent privacy policies and terms.
               </p>
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-brand-dark mb-1.5">4. Contacting Us</h2>
+              <h2 className="text-base font-bold text-brand-dark mb-1.5">4. Local Browser Storage</h2>
               <p>
-                If you have questions regarding this Privacy Policy, please email us at hello@fyndora.in.
+                Your saved wishlist items are stored locally on your device&apos;s web browser using HTML5
+                LocalStorage. This information remains completely on your device and is not transmitted to or stored
+                on our servers.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-base font-bold text-brand-dark mb-1.5">5. Contact Us</h2>
+              <p>
+                If you have questions, feedback, or inquiries regarding this Privacy Policy or our curation
+                practices, please contact us directly at{' '}
+                <a href="mailto:fyndora.in@gmail.com" className="font-semibold text-lavender-700 hover:underline">
+                  fyndora.in@gmail.com
+                </a>.
               </p>
             </section>
           </article>

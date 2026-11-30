@@ -15,10 +15,9 @@ export const siteConfig = {
 
   // Contact Information
   contact: {
-    email: 'hello@fyndora.in',
-    supportEmail: 'editorial@fyndora.in',
-    phone: '+91 98765 43210',
-    address: 'Pan-India Curations, Guwahati, Assam, India',
+    email: 'fyndora.in@gmail.com',
+    supportEmail: 'fyndora.in@gmail.com',
+    platformType: '100% Online Consumer Discovery Platform',
     workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM IST',
   },
 
