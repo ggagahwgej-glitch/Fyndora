@@ -105,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
                 href="/about"
                 className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
               >
-                About Standards
+                About FYNDORA
               </Link>
               <Link
                 href="/contact"
@@ -125,13 +125,13 @@ export const Header: React.FC<HeaderProps> = ({
               <Search className="w-4 h-4" />
             </button>
 
-            {/* Refresh Sheet Data Button (Subtle sync) */}
+            {/* Refresh Sheet Data Button */}
             {onRefreshData && (
               <button
                 type="button"
                 onClick={onRefreshData}
                 disabled={isRefreshing}
-                aria-label="Refresh latest verified prices"
+                aria-label="Refresh latest picks"
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm transition-colors"
                 title="Sync latest verified picks and prices"
               >
@@ -178,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
-              <span>Explore Verified Discoveries</span>
+              <span>Explore Curated Finds</span>
               <ShoppingBag className="w-4 h-4 text-lavender-600" />
             </Link>
 
@@ -187,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
-              <span>Best Value Collections</span>
+              <span>Curated Collections</span>
               <Sparkles className="w-4 h-4 text-coral-500" />
             </Link>
 
@@ -196,7 +196,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
-              <span>About Our Quality Standards</span>
+              <span>About FYNDORA</span>
               <Award className="w-4 h-4 text-mint-600" />
             </Link>
 

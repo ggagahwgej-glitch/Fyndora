@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: 'Discover Products Worth Your Money',
   badgeTagline: 'QUALITY • REVIEWS • VALUE',
   shortDescription:
-    'India’s trusted consumer curation platform. We evaluate, test, and select only the highest-rated products across Amazon India, Flipkart, Myntra, and AJIO based on verified customer reviews and honest value-for-money.',
+    'FYNDORA is an independent product discovery platform. We handpick and curate carefully selected fashion, gadgets, home decor, and wellness finds across Amazon India, Flipkart, Myntra, and AJIO.',
   url: 'https://fyndora-alpha.vercel.app',
   ogImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
   
@@ -40,7 +40,7 @@ export const siteConfig = {
     accentAmber: '#F59E0B',
   },
 
-  // Standard Categories
+  // Standard Categories (All 8 intact)
   defaultCategories: [
     {
       id: 'wellness-recovery',
@@ -50,7 +50,7 @@ export const siteConfig = {
       color: '#0D9488',
       accentBg: '#F0FDFA',
       accentBorder: '#99F6E4',
-      description: 'Tested deep percussion massagers, therapeutic recovery tools & body care.',
+      description: 'Compact massage guns, recovery tools, and personal body care essentials.',
     },
     {
       id: 'electronics',
@@ -60,7 +60,7 @@ export const siteConfig = {
       color: '#8B5CF6',
       accentBg: '#F5F3FF',
       accentBorder: '#DDD6FE',
-      description: 'Top-rated ANC audio, fast power banks, and desk tech accessories.',
+      description: 'Top-rated audio, fast power banks, and practical desk tech accessories.',
     },
     {
       id: 'mens-fashion',
@@ -70,7 +70,7 @@ export const siteConfig = {
       color: '#0EA5E9',
       accentBg: '#F0F9FF',
       accentBorder: '#BAE6FD',
-      description: 'Tested linen shirts, durable cotton tees, and premium smart casuals.',
+      description: 'Breathable linen shirts, versatile cotton tees, and smart casuals.',
     },
     {
       id: 'womens-fashion',
@@ -90,7 +90,7 @@ export const siteConfig = {
       color: '#10B981',
       accentBg: '#ECFDF5',
       accentBorder: '#A7F3D0',
-      description: 'Aesthetic room decor, organizers, ceramic dinnerware, and smart lamps.',
+      description: 'Aesthetic room decor, organizers, ceramic dinnerware, and ambient lamps.',
     },
     {
       id: 'beauty',
@@ -130,32 +130,32 @@ export const siteConfig = {
       id: 'wellness-recovery',
       title: 'Wellness & Body Recovery',
       slug: 'wellness-recovery',
-      description: 'Tested deep percussion massagers, therapeutic recovery tools & body care.',
-      badge: 'Editor Favorite',
+      description: 'Compact massage guns, recovery tools, and personal body care essentials.',
+      badge: 'Popular Pick',
       gradient: 'from-mint-50 to-emerald-100',
     },
     {
       id: 'everyday-essentials',
       title: 'Everyday Essentials',
       slug: 'everyday-essentials',
-      description: 'Reliable, highly rated upgrades designed for effortless daily routines.',
-      badge: 'Editor Tested',
+      description: 'Practical, highly rated upgrades designed for effortless daily routines.',
+      badge: 'Curator Pick',
       gradient: 'from-skyAccent-50 to-blue-100',
     },
     {
       id: 'smart-gadgets',
       title: 'Smart Gadgets & Tech',
       slug: 'smart-gadgets',
-      description: 'Innovative audio, desk setups, and portable charging powerhouses.',
-      badge: 'Editor Vetted',
+      description: 'Useful audio gear, desk setups, and portable charging accessories.',
+      badge: 'Tech Pick',
       gradient: 'from-lavender-50 to-purple-100',
     },
     {
       id: 'fashion-picks',
       title: 'Trending Fashion Picks',
       slug: 'fashion-picks',
-      description: 'Premium organic fabrics, contemporary cuts, and comfortable daily wear.',
-      badge: 'Top Fabric & Fit',
+      description: 'Comfortable fabrics, contemporary cuts, and versatile daily wear.',
+      badge: 'Style Pick',
       gradient: 'from-coral-50 to-rose-100',
     },
     {
@@ -163,14 +163,14 @@ export const siteConfig = {
       title: 'Home Upgrade Ideas',
       slug: 'home-upgrade',
       description: 'Minimalist aesthetics, ambient lighting, and artisan-crafted homeware.',
-      badge: 'Aesthetic Living',
+      badge: 'Home Pick',
       gradient: 'from-amberAccent-50 to-amber-100',
     },
     {
       id: 'gift-ideas',
       title: 'Thoughtful Gift Ideas',
       slug: 'gift-ideas',
-      description: 'Memorable, well-crafted products with top-tier buyer satisfaction.',
+      description: 'Memorable, well-crafted products with positive buyer feedback.',
       badge: 'Gifting Ready',
       gradient: 'from-fuchsia-50 to-pink-100',
     },
@@ -181,6 +181,6 @@ export const siteConfig = {
     banner:
       'Live offers, stock, and final checkout price are updated directly on the official store page.',
     qualityNote:
-      'Every product on FYNDORA is independently vetted for build quality, verified customer reviews, and unmatched value for money.',
+      'Products on FYNDORA are curated for utility, positive customer ratings, and honest value for money.',
   },
 };

@@ -68,7 +68,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
               Trending Finds of the Week
             </h2>
             <p className="mt-1 text-sm text-brand-subtext">
-              Handpicked standout products vetted for quality, reviews, and high value.
+              Handpicked standout products chosen for utility, positive reviews, and honest value.
             </p>
           </div>
 

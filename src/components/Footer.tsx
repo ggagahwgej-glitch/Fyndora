@@ -19,9 +19,7 @@ export const Footer: React.FC = () => {
               </div>
 
               <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
-                India&apos;s trusted consumer curation platform. We evaluate customer reviews, build
-                materials, and honest value-for-money across top Indian shopping platforms to showcase only
-                genuinely worthwhile products.
+                India&apos;s independent product curation platform. We handpick and share interesting, well-reviewed finds across popular Indian shopping platforms to save your shopping time.
               </p>
             </div>
 
@@ -142,7 +140,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-gray-400">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About FYNDORA Standards
+                  About FYNDORA
                 </Link>
               </li>
               <li>
@@ -164,17 +162,17 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright & Discreet Compliance Note */}
+        {/* Bottom Copyright & Clear Affiliate Disclosure */}
         <div className="mt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-gray-500 gap-3 text-center md:text-left leading-relaxed">
           <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5">
             <p>© {new Date().getFullYear()} FYNDORA. Quality • Reviews • Value.</p>
             <span className="hidden sm:inline text-gray-700">•</span>
-            <p className="text-gray-500">
-              FYNDORA independently curates products; outbound retailer links may earn a commission at no extra cost to you.
+            <p className="text-gray-400">
+              <strong className="text-gray-300">Affiliate Disclosure:</strong> When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.
             </p>
           </div>
           <p className="flex items-center gap-1 text-gray-500 flex-shrink-0">
-            <span>Researched with</span>
+            <span>Curated with</span>
             <Heart className="w-3.5 h-3.5 text-coral-500 fill-current" />
             <span>for Indian Shoppers</span>
           </p>
