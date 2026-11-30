@@ -4,11 +4,16 @@ import { siteConfig } from '@/config/siteConfig';
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    default: `${siteConfig.name} | ${siteConfig.tagline} - Curated Discoveries India`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.shortDescription,
+  applicationName: siteConfig.name,
   keywords: [
+    'FYNDORA',
+    'Fyndora India',
+    'FYNDORA curated products',
+    'FYNDORA discoveries',
     'Top rated products India',
     'Best reviewed products India',
     'Verified quality finds',
@@ -23,7 +28,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'FYNDORA Editorial Research Team', url: siteConfig.url }],
   creator: siteConfig.name,
+  publisher: siteConfig.name,
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: siteConfig.url,
+  },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
@@ -46,6 +55,7 @@ export const metadata: Metadata = {
     description: siteConfig.shortDescription,
     images: [siteConfig.ogImage],
     creator: '@fyndora_in',
+    site: '@fyndora_in',
   },
   icons: {
     icon: [
@@ -80,7 +90,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const websiteJsonLd = {
+  const jsonLdData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -88,7 +98,12 @@ export default function RootLayout({
         '@id': `${siteConfig.url}/#website`,
         url: siteConfig.url,
         name: siteConfig.name,
+        alternateName: ['Fyndora', 'FYNDORA India', 'Fyndora Discovery'],
         description: siteConfig.shortDescription,
+        inLanguage: 'en-IN',
+        publisher: {
+          '@id': `${siteConfig.url}/#organization`,
+        },
         potentialAction: {
           '@type': 'SearchAction',
           target: `${siteConfig.url}/#catalog?q={search_term_string}`,
@@ -99,12 +114,22 @@ export default function RootLayout({
         '@type': 'Organization',
         '@id': `${siteConfig.url}/#organization`,
         name: siteConfig.name,
+        alternateName: ['Fyndora', 'FYNDORA Curations'],
         url: siteConfig.url,
-        logo: `${siteConfig.url}/logo.svg`,
+        logo: `${siteConfig.url}/logo-icon.svg`,
+        email: siteConfig.contact.email,
+        description:
+          'FYNDORA is an independent product discovery and quality evaluation platform researching best-value finds in India.',
         sameAs: [
           siteConfig.social.instagram,
           siteConfig.social.website,
         ],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'Customer Editorial & Inquiry Support',
+          email: siteConfig.contact.email,
+          availableLanguage: ['English', 'Hindi'],
+        },
       },
     ],
   };
@@ -114,7 +139,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
         />
       </head>
       <body className="min-h-screen bg-brand-bg text-brand-dark flex flex-col font-sans">

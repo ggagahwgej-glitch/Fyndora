@@ -4,7 +4,7 @@ export const siteConfig = {
   badgeTagline: 'QUALITY • REVIEWS • VALUE',
   shortDescription:
     'India’s trusted consumer curation platform. We evaluate, test, and select only the highest-rated products across Amazon India, Flipkart, Myntra, and AJIO based on verified customer reviews and honest value-for-money.',
-  url: 'https://fyndora.vercel.app',
+  url: 'https://fyndora-alpha.vercel.app',
   ogImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
   
   // Google Sheets Published CSV Endpoint Configuration (Private backend sync)
