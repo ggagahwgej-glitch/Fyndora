@@ -123,9 +123,21 @@ export default function AboutPage() {
                 </div>
               </section>
 
-              <section className="pt-4 border-t border-brand-border flex items-center justify-between text-xs text-gray-500">
+              <section className="p-4 sm:p-5 rounded-3xl bg-lavender-50/60 border border-lavender-100">
+                <h3 className="font-bold text-brand-dark text-sm mb-1.5 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-lavender-600" />
+                  <span>Affiliate Disclosure &amp; Store Fulfilment</span>
+                </h3>
+                <p className="text-xs text-brand-charcoal leading-relaxed">
+                  FYNDORA is an independent curation platform that features selected products from verified brand stores and marketplaces. Our outbound links are affiliate links, meaning we may earn an affiliate commission when you complete a purchase, at no additional cost to you. All product transactions, live pricing, payment methods, shipping, delivery timelines, pincode serviceability, and returns/replacements are handled directly by the destination official merchant or brand store as per their official policies.
+                </p>
+              </section>
+
+              <section className="pt-4 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
                 <p>FYNDORA • Independent Consumer Research &amp; Curation</p>
-                <p>Pan-India Coverage</p>
+                <a href="mailto:fyndora.in@gmail.com" className="hover:underline text-lavender-600">
+                  fyndora.in@gmail.com
+                </a>
               </section>
             </div>
           </article>

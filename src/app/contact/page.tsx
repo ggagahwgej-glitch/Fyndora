@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Clock, Send, Check, MessageSquare } from 'lucide-react';
+import { Mail, Globe, Clock, Send, Check, MessageSquare } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { siteConfig } from '@/config/siteConfig';
@@ -55,7 +55,7 @@ export default function ContactPage() {
                   Contact FYNDORA
                 </h1>
                 <p className="mt-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
-                  Have a product recommendation, quality review inquiry, or consumer feedback? We&apos;d love
+                  Have a product recommendation, quality review suggestion, or curator feedback? We&apos;d love
                   to hear from you.
                 </p>
 
@@ -63,8 +63,8 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Mail className="w-4 h-4 text-lavender-400 flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-semibold block text-white">General Inquiries</span>
-                      <a href={`mailto:${siteConfig.contact.email}`} className="hover:underline">
+                      <span className="font-semibold block text-white">Direct Email</span>
+                      <a href={`mailto:${siteConfig.contact.email}`} className="hover:underline text-gray-300">
                         {siteConfig.contact.email}
                       </a>
                     </div>
@@ -74,33 +74,32 @@ export default function ContactPage() {
                     <MessageSquare className="w-4 h-4 text-mint-400 flex-shrink-0 mt-0.5" />
                     <div>
                       <span className="font-semibold block text-white">Curator Suggestions</span>
-                      <a href={`mailto:${siteConfig.contact.supportEmail}`} className="hover:underline">
+                      <a href={`mailto:${siteConfig.contact.supportEmail}`} className="hover:underline text-gray-300">
                         {siteConfig.contact.supportEmail}
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-coral-400 flex-shrink-0 mt-0.5" />
+                    <Globe className="w-4 h-4 text-coral-400 flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-semibold block text-white">Location</span>
-                      <p>{siteConfig.contact.address}</p>
+                      <span className="font-semibold block text-white">Platform Model</span>
+                      <p className="text-gray-400">{siteConfig.contact.platformType}</p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-skyAccent-400 flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-semibold block text-white">Working Hours</span>
-                      <p>{siteConfig.contact.workingHours}</p>
+                      <span className="font-semibold block text-white">Editorial Hours</span>
+                      <p className="text-gray-400">{siteConfig.contact.workingHours}</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-gray-800 text-[11px] text-gray-400">
-                Note: For orders, tracking, and returns, please contact the retailer (Amazon,
-                Flipkart, Myntra, etc.) directly.
+              <div className="mt-8 pt-4 border-t border-gray-800 text-[11px] text-gray-400 leading-relaxed">
+                <strong>Notice:</strong> FYNDORA does not stock, warehouse, or directly ship products. Shipping costs, delivery timelines, pincode availability, payment methods, and return/refund requests are managed directly by the destination official merchant or brand store.
               </div>
             </div>
 
@@ -108,7 +107,7 @@ export default function ContactPage() {
             <div className="md:col-span-2 p-6 sm:p-8 rounded-4xl bg-white border border-brand-border/80 shadow-soft-sm">
               <h2 className="text-xl font-bold text-brand-dark mb-1">Send a Message</h2>
               <p className="text-xs text-brand-subtext mb-6">
-                Fill in the details below and our editorial team will get back to you within 24 hours.
+                Fill in the details below and our curation team will review your message promptly.
               </p>
 
               {submitted ? (
@@ -118,75 +117,79 @@ export default function ContactPage() {
                   </div>
                   <h3 className="font-bold text-mint-900 text-base">Message Sent Successfully!</h3>
                   <p className="mt-1 text-xs text-mint-700">
-                    Thank you for reaching out. We have received your inquiry and will respond shortly.
+                    Thank you for reaching out. We will respond to your email at {siteConfig.contact.email} if necessary.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-brand-dark mb-1">
-                        Your Name *
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        required
-                        placeholder="e.g. Rahul Sharma"
-                        className="w-full px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border text-xs sm:text-sm text-brand-dark focus:bg-white focus:border-lavender-500"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-brand-dark mb-1">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        required
-                        placeholder="e.g. rahul@example.com"
-                        className="w-full px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border text-xs sm:text-sm text-brand-dark focus:bg-white focus:border-lavender-500"
-                      />
-                    </div>
+                  <div>
+                    <label htmlFor="name" className="block text-xs font-bold text-brand-dark mb-1.5 uppercase tracking-wider">
+                      Your Name *
+                    </label>
+                    <input
+                      id="name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Rahul Sharma"
+                      className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-border text-sm text-brand-dark placeholder-gray-400 focus:outline-none focus:border-lavender-500"
+                    />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-brand-dark mb-1">Subject</label>
+                    <label htmlFor="email" className="block text-xs font-bold text-brand-dark mb-1.5 uppercase tracking-wider">
+                      Email Address *
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="e.g. rahul@example.com"
+                      className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-border text-sm text-brand-dark placeholder-gray-400 focus:outline-none focus:border-lavender-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="subject" className="block text-xs font-bold text-brand-dark mb-1.5 uppercase tracking-wider">
+                      Subject
+                    </label>
                     <select
+                      id="subject"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border text-xs sm:text-sm text-brand-dark focus:bg-white focus:border-lavender-500"
+                      className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-border text-sm font-medium text-brand-dark focus:outline-none focus:border-lavender-500"
                     >
-                      <option value="Product Suggestion">Suggest a Curated Product</option>
-                      <option value="Brand Partnership">Brand / Merchant Partnership</option>
-                      <option value="Broken Link Report">Report an Inaccurate Link or Price</option>
-                      <option value="General Feedback">General Feedback</option>
+                      <option value="Product Suggestion">Recommend a Top-Rated Product</option>
+                      <option value="Review Feedback">Product Quality / Review Feedback</option>
+                      <option value="Correction">Listing or Pricing Correction</option>
+                      <option value="General">General Inquiry</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-brand-dark mb-1">
-                      Your Message *
+                    <label htmlFor="message" className="block text-xs font-bold text-brand-dark mb-1.5 uppercase tracking-wider">
+                      Message *
                     </label>
                     <textarea
+                      id="message"
+                      rows={4}
+                      required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      required
-                      rows={5}
-                      placeholder="Share your thoughts, suggestions, or product link..."
-                      className="w-full px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border text-xs sm:text-sm text-brand-dark focus:bg-white focus:border-lavender-500"
+                      placeholder="Tell us about the product or inquiry you would like our editorial curators to look into..."
+                      className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-border text-sm text-brand-dark placeholder-gray-400 focus:outline-none focus:border-lavender-500"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-xs sm:text-sm transition-all shadow-soft-sm flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-sm transition-all duration-200 shadow-soft-sm"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Send Message</span>
+                    <span>Submit Inquiry</span>
                   </button>
                 </form>
               )}
