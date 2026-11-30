@@ -25,35 +25,27 @@ export const Footer: React.FC = () => {
               </p>
             </div>
 
-            {/* Social Channels */}
+            {/* Social & Official Links */}
             <div>
               <span className="block text-[11px] font-semibold text-gray-400 mb-2 uppercase tracking-wider">
-                Follow Verified Updates
+                Follow &amp; Connect
               </span>
               <div className="flex items-center gap-2 flex-wrap text-xs text-gray-300">
-                <a
-                  href={siteConfig.social.telegram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-xl bg-gray-900 hover:bg-gray-800 text-skyAccent-400 font-medium transition-colors"
-                >
-                  Telegram
-                </a>
                 <a
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-xl bg-gray-900 hover:bg-gray-800 text-coral-400 font-medium transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-coral-400 hover:text-coral-300 font-semibold transition-colors flex items-center gap-1.5 border border-gray-800 hover:border-gray-700"
                 >
-                  Instagram
+                  <span>Instagram</span>
                 </a>
                 <a
-                  href={siteConfig.social.whatsapp}
+                  href={siteConfig.social.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-xl bg-gray-900 hover:bg-gray-800 text-mint-400 font-medium transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-skyAccent-400 hover:text-skyAccent-300 font-semibold transition-colors flex items-center gap-1.5 border border-gray-800 hover:border-gray-700"
                 >
-                  WhatsApp
+                  <span>Website</span>
                 </a>
               </div>
             </div>
@@ -111,7 +103,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-gray-400">
               <li>
                 <Link href="/#collections" className="hover:text-white transition-colors">
-                  Top Value Under ₹499
+                  Wellness &amp; Body Recovery
                 </Link>
               </li>
               <li>

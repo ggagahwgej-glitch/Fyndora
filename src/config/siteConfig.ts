@@ -22,14 +22,10 @@ export const siteConfig = {
     workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM IST',
   },
 
-  // Social Links
+  // Social & Official Links
   social: {
-    telegram: 'https://t.me/fyndora_deals',
-    instagram: 'https://instagram.com/fyndora.in',
-    whatsapp: 'https://whatsapp.com/channel/fyndora',
-    twitter: 'https://x.com/fyndora_in',
-    youtube: 'https://youtube.com/@fyndora',
-    pinterest: 'https://pinterest.com/fyndora',
+    instagram: 'https://www.instagram.com/vantera_911/',
+    website: 'https://ventera-nu.vercel.app/',
   },
 
   // Brand Palette & Accents
@@ -132,11 +128,11 @@ export const siteConfig = {
   // Curated Discovery Collections
   collections: [
     {
-      id: 'under-499',
-      title: 'Top Value Under ₹499',
-      slug: 'under-499',
-      description: 'High-utility, durable finds tested for outstanding build and low price.',
-      badge: 'Maximum Value',
+      id: 'wellness-recovery',
+      title: 'Wellness & Body Recovery',
+      slug: 'wellness-recovery',
+      description: 'Tested deep percussion massagers, therapeutic recovery tools & body care.',
+      badge: 'Editor Favorite',
       gradient: 'from-mint-50 to-emerald-100',
     },
     {

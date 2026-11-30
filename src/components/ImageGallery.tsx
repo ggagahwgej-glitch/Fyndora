@@ -103,7 +103,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
           alt={`${productName} - View ${currentIndex + 1} of ${validImages.length}`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          loading="lazy"
+          priority={currentIndex === 0}
           className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
           onError={() => handleImageError(currentIndex)}
         />

@@ -12,6 +12,7 @@ import {
   Home,
   Gift,
   Coffee,
+  Activity,
 } from 'lucide-react';
 
 interface CollectionsSectionProps {
@@ -25,8 +26,8 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
 }) => {
   const getCollectionIcon = (slug: string) => {
     switch (slug) {
-      case 'under-499':
-        return <Tag className="w-5 h-5 text-mint-600" />;
+      case 'wellness-recovery':
+        return <Activity className="w-5 h-5 text-mint-600" />;
       case 'everyday-essentials':
         return <Coffee className="w-5 h-5 text-skyAccent-600" />;
       case 'smart-gadgets':
@@ -42,10 +43,12 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
   };
 
   const getCollectionCount = (slug: string) => {
-    if (slug === 'under-499') {
-      return products.filter((p) => p.active && p.numericPrice <= 499).length;
-    }
-    return products.filter((p) => p.active && p.collection === slug).length;
+    return products.filter(
+      (p) =>
+        p.active &&
+        (p.collection === slug ||
+          (slug === 'wellness-recovery' && p.category.toLowerCase().includes('wellness')))
+    ).length;
   };
 
   const handleCollectionClick = (slug: string) => {

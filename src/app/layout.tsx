@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'Myntra fashion recommendations',
     'Flipkart best deals',
     'AJIO styles',
-    'Best finds under 499',
+    'Curated wellness and lifestyle',
     'Smart gadgets India',
     'Minimalist home decor',
     'Pan-India shopping discovery',
@@ -103,8 +103,7 @@ export default function RootLayout({
         logo: `${siteConfig.url}/logo.svg`,
         sameAs: [
           siteConfig.social.instagram,
-          siteConfig.social.telegram,
-          siteConfig.social.whatsapp,
+          siteConfig.social.website,
         ],
       },
     ],

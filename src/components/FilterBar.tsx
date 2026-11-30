@@ -36,10 +36,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
   const pricePresets = [
     { label: 'All Prices', min: 0, max: 100000 },
-    { label: 'Under ₹499', min: 0, max: 499 },
-    { label: '₹500 - ₹999', min: 500, max: 999 },
+    { label: 'Under ₹1,000', min: 0, max: 999 },
     { label: '₹1,000 - ₹2,499', min: 1000, max: 2499 },
-    { label: '₹2,500+', min: 2500, max: 100000 },
+    { label: '₹2,500 - ₹4,999', min: 2500, max: 4999 },
+    { label: '₹5,000+', min: 5000, max: 100000 },
   ];
 
   const hasActiveFilters =
