@@ -5,7 +5,7 @@ import { Product, FilterState, SortOption } from '@/types';
 import { ProductCard } from './ProductCard';
 import { FilterBar } from './FilterBar';
 import { ProductDetailModal } from './ProductDetailModal';
-import { Sparkles, SearchX, RotateCcw, ShieldCheck } from 'lucide-react';
+import { Sparkles, SearchX, RotateCcw, Award } from 'lucide-react';
 
 interface ProductCatalogProps {
   initialProducts: Product[];
@@ -27,7 +27,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   initialCategoryFilter = '',
   initialCollectionFilter = '',
   sectionTitle = 'All Curated Discoveries',
-  sectionSubtitle = 'Browse our complete library of verified fashion, tech, home, and lifestyle finds.',
+  sectionSubtitle = 'Browse our complete library of handpicked fashion, tech, home, and lifestyle finds.',
   wishlistIds,
   onToggleWishlist,
   onQuickView,
@@ -118,46 +118,50 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         return false;
       }
 
-      // Retailer filter
+      // Retailer / Store filter
       if (
         filters.selectedRetailer &&
-        (p.retailer || '').trim().toLowerCase() !== filters.selectedRetailer.trim().toLowerCase()
+        (p.retailer || '').trim().toLowerCase() !== filters.selectedRetailer.trim().toLowerCase() &&
+        (p.store || '').trim().toLowerCase() !== filters.selectedRetailer.trim().toLowerCase()
       ) {
         return false;
       }
 
       // Collection filter
       if (filters.selectedCollection) {
-        const targetCol = filters.selectedCollection.toLowerCase();
-        const matchesCollection = p.collection && p.collection.toLowerCase() === targetCol;
-        const matchesWellnessCategory =
-          targetCol === 'wellness-recovery' && p.category.toLowerCase().includes('wellness');
-
-        if (!matchesCollection && !matchesWellnessCategory) {
-          return false;
-        }
-      }
-
-      // Featured filter
-      if (filters.onlyFeatured && !p.featured) {
-        return false;
+        const matchesCollection =
+          p.collection === filters.selectedCollection ||
+          (filters.selectedCollection === 'wellness-recovery' &&
+            p.category.toLowerCase().includes('wellness'));
+        if (!matchesCollection) return false;
       }
 
       // Price range filter
       if (p.numericPrice > 0) {
-        if (p.numericPrice < filters.priceRange[0] || p.numericPrice > filters.priceRange[1]) {
+        if (
+          p.numericPrice < filters.priceRange[0] ||
+          p.numericPrice > filters.priceRange[1]
+        ) {
           return false;
         }
       }
 
-      // Search query filter (name, category, details)
+      // Only featured
+      if (filters.onlyFeatured && !p.featured) {
+        return false;
+      }
+
+      // Search keyword filter
       if (filters.searchQuery) {
         const query = filters.searchQuery.toLowerCase().trim();
         const inName = p.name.toLowerCase().includes(query);
-        const inCat = p.category.toLowerCase().includes(query);
-        const inDesc = p.details.toLowerCase().includes(query);
-        const inRetailer = (p.store || p.retailer || '').toLowerCase().includes(query);
-        if (!inName && !inCat && !inDesc && !inRetailer) {
+        const inCategory = p.category.toLowerCase().includes(query);
+        const inDetails = p.details.toLowerCase().includes(query);
+        const inRetailer = (p.retailer || '').toLowerCase().includes(query);
+        const inStore = (p.store || '').toLowerCase().includes(query);
+        const inBadge = (p.badge || '').toLowerCase().includes(query);
+
+        if (!inName && !inCategory && !inDetails && !inRetailer && !inStore && !inBadge) {
           return false;
         }
       }
@@ -166,7 +170,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
     });
   }, [products, filters]);
 
-  // Sort filtered list
+  // Sort products
   const sortedProducts = useMemo(() => {
     const list = [...filteredProducts];
     switch (filters.sortBy) {
@@ -190,7 +194,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700 mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Verified Pan-India Curations</span>
+              <span>Handpicked Shopping Curations</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight">
               {sectionTitle}
@@ -199,8 +203,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           </div>
 
           <div className="hidden sm:flex items-center gap-2 text-xs text-brand-subtext font-medium bg-brand-muted/70 px-3.5 py-2 rounded-2xl border border-brand-border">
-            <ShieldCheck className="w-4 h-4 text-mint-600" />
-            <span>Carefully selected &amp; value-checked finds</span>
+            <Award className="w-4 h-4 text-mint-600" />
+            <span>Handpicked &amp; Curated Shopping Picks</span>
           </div>
         </div>
 

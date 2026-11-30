@@ -2,14 +2,13 @@
 
 import React from 'react';
 import {
-  ShieldCheck,
+  Tag,
   Star,
   Sparkles,
   CreditCard,
-  CheckCircle,
   Award,
-  Layers,
   SearchCheck,
+  ExternalLink,
 } from 'lucide-react';
 
 export const TrustBadges: React.FC = () => {
@@ -21,11 +20,10 @@ export const TrustBadges: React.FC = () => {
             Our Quality Standards
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight">
-            How FYNDORA Selects &amp; Verifies
+            How FYNDORA Curates Products
           </h2>
           <p className="mt-2 text-sm text-brand-subtext">
-            We are an independent consumer discovery and review brand. We filter out the noise so you
-            only spend on products that deliver verified quality and true value for money.
+            We are an independent consumer discovery platform. We handpick standout products that offer solid utility, honest value, and positive buyer reviews.
           </p>
         </div>
 
@@ -36,10 +34,10 @@ export const TrustBadges: React.FC = () => {
               <SearchCheck className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-brand-dark text-base mb-1.5">
-              1. Deep Review Research
+              1. Curated Shopping Picks
             </h3>
             <p className="text-xs text-brand-subtext leading-relaxed">
-              We analyze verified buyer feedback, eliminating fake ratings to ensure honest satisfaction and lasting durability.
+              We look through customer reviews and ratings to highlight products with genuine positive experiences.
             </p>
           </div>
 
@@ -49,11 +47,10 @@ export const TrustBadges: React.FC = () => {
               <Award className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-brand-dark text-base mb-1.5">
-              2. Build &amp; Material Quality
+              2. Build &amp; Utility Focus
             </h3>
             <p className="text-xs text-brand-subtext leading-relaxed">
-              We prioritize organic fabrics, ergonomic construction, robust battery lifespans, and
-              reliable warranties.
+              We focus on practical design, durable construction, and everyday usability for Indian consumers.
             </p>
           </div>
 
@@ -63,25 +60,23 @@ export const TrustBadges: React.FC = () => {
               <CreditCard className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-brand-dark text-base mb-1.5">
-              3. Honest Value-for-Money
+              3. Honest Value
             </h3>
             <p className="text-xs text-brand-subtext leading-relaxed">
-              You get direct links to official retailers at standard prices with zero markups or middleman
-              fees.
+              Direct links to official stores at regular retailer prices with zero extra fees or markups.
             </p>
           </div>
 
           {/* Card 4 */}
           <div className="p-6 rounded-3xl bg-brand-bg border border-brand-border/80 flex flex-col items-start">
             <div className="w-12 h-12 rounded-2xl bg-coral-100 text-coral-600 flex items-center justify-center mb-4">
-              <ShieldCheck className="w-6 h-6" />
+              <ExternalLink className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-brand-dark text-base mb-1.5">
-              4. 100% Retailer Protection
+              4. Official Store Links
             </h3>
             <p className="text-xs text-brand-subtext leading-relaxed">
-              All transactions, delivery, and returns are backed directly by official Amazon, Flipkart, or
-              Myntra guarantees.
+              All purchases, shipping, and customer support are handled directly by the respective official stores.
             </p>
           </div>
         </div>

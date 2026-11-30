@@ -72,7 +72,7 @@ export default function PrivacyPage() {
               <p>
                 When you click a &quot;View &amp; Buy&quot; button, you are redirected to the respective official brand
                 store or marketplace. All order placements, payments, invoices, shipping costs, delivery timelines,
-                pincode availability, customer support, and return/refund guarantees are executed and governed
+                pincode availability, customer support, and return/refund policies are executed and governed
                 exclusively by the destination merchant in accordance with their independent privacy policies and terms.
               </p>
             </section>

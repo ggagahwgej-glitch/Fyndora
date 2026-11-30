@@ -4,11 +4,11 @@ import React from 'react';
 import {
   Sparkles,
   ArrowRight,
-  ShieldCheck,
   Tag,
   ShoppingBag,
   Award,
   Star,
+  ExternalLink,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
 
         {/* Supporting Subtitle */}
         <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-brand-subtext max-w-2xl leading-relaxed">
-          We research, test, and filter products to showcase only <strong>carefully selected &amp; value-checked finds</strong>, durable build quality, and unmatched utility across India&apos;s leading shopping platforms.
+          Discover handpicked finds, curated shopping picks, and carefully selected products across India&apos;s leading shopping platforms.
         </p>
 
         {/* CTA Buttons */}
@@ -60,7 +60,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-sm sm:text-base transition-colors duration-200 shadow-soft-md"
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Explore Vetted Finds</span>
+            <span>Explore Handpicked Finds</span>
             <ArrowRight className="w-4 h-4" />
           </a>
 
@@ -80,8 +80,8 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
               <Award className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Top 1% Curated</span>
-              <span className="text-[11px] text-brand-subtext">Strict quality criteria</span>
+              <span className="block text-xs font-bold text-brand-dark">Handpicked Finds</span>
+              <span className="text-[11px] text-brand-subtext">Curated shopping picks</span>
             </div>
           </div>
 
@@ -107,11 +107,11 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
 
           <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-coral-100 flex items-center justify-center text-coral-600 flex-shrink-0">
-              <ShieldCheck className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4" />
             </div>
             <div className="text-left">
               <span className="block text-xs font-bold text-brand-dark">Official Stores</span>
-              <span className="text-[11px] text-brand-subtext">100% genuine buyer safety</span>
+              <span className="text-[11px] text-brand-subtext">Direct retailer links</span>
             </div>
           </div>
         </div>

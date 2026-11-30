@@ -3,9 +3,6 @@
 import React from 'react';
 import {
   RefreshCw,
-  CheckCircle2,
-  Sparkles,
-  ShieldCheck,
 } from 'lucide-react';
 import { SheetFetchResult } from '@/types';
 
@@ -32,11 +29,11 @@ export const SheetStatusBanner: React.FC<SheetStatusBannerProps> = ({
         <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
           <span className="flex h-2 w-2 rounded-full bg-mint-500 animate-pulse" />
           <span className="font-bold text-brand-dark">
-            FYNDORA Verified Daily Catalog
+            FYNDORA Curated Catalog
           </span>
           <span className="text-gray-300">•</span>
           <span className="text-brand-subtext font-medium">
-            {sheetStatus.totalActive} editor-vetted finds
+            {sheetStatus.totalActive} handpicked finds
           </span>
           <span className="text-gray-300">•</span>
           <span className="text-brand-subtext">Live Store Offers Checked</span>
@@ -49,7 +46,7 @@ export const SheetStatusBanner: React.FC<SheetStatusBannerProps> = ({
             onClick={onRefresh}
             disabled={isRefreshing}
             className="inline-flex items-center gap-1 text-lavender-700 hover:text-lavender-900 font-semibold transition-colors"
-            title="Refresh latest verified prices"
+            title="Refresh latest prices"
           >
             <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isRefreshing ? 'Checking...' : 'Check Latest Prices'}</span>
