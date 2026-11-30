@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
                 href="/#catalog"
                 className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
               >
-                Top Rated Catalog
+                Catalog
               </Link>
               <Link
                 href="/#collections"
@@ -92,7 +92,13 @@ export const Header: React.FC<HeaderProps> = ({
                 href="/about"
                 className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
               >
-                About Our Standards
+                About Standards
+              </Link>
+              <Link
+                href="/contact"
+                className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
+              >
+                Contact
               </Link>
             </nav>
 
