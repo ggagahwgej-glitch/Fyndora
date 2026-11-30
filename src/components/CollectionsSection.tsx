@@ -62,7 +62,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
   };
 
   return (
-    <section id="collections" className="w-full py-8 sm:py-12 bg-brand-bg">
+    <section id="collections" className="w-full py-8 sm:py-12 bg-brand-bg cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="text-xs font-bold text-lavender-600 uppercase tracking-wider block mb-1">
@@ -84,7 +84,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
               <div
                 key={col.id}
                 onClick={() => handleCollectionClick(col.slug)}
-                className="group relative p-5 sm:p-6 rounded-3xl bg-white border border-brand-border/80 shadow-soft-sm hover:shadow-soft-lg hover:border-lavender-300 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                className="group relative p-5 sm:p-6 rounded-3xl bg-white border border-brand-border/80 shadow-soft-sm hover:border-lavender-300 transition-colors duration-150 cursor-pointer flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

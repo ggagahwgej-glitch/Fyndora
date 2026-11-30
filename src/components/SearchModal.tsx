@@ -70,7 +70,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 animate-fade-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -123,7 +123,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   onSelectProduct(product);
                   onClose();
                 }}
-                className="group flex items-center gap-3 p-2.5 sm:p-3 rounded-2xl hover:bg-brand-bg border border-transparent hover:border-brand-border/80 transition-all cursor-pointer"
+                className="group flex items-center gap-3 p-2.5 sm:p-3 rounded-2xl hover:bg-brand-bg border border-transparent hover:border-brand-border/80 transition-colors duration-150 cursor-pointer"
               >
                 {/* Thumbnail */}
                 <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-brand-muted flex-shrink-0">

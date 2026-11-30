@@ -36,7 +36,7 @@ export default function NotFound() {
           <div className="mt-8 flex flex-col gap-3">
             <Link
               href="/"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-sm transition-all shadow-soft-sm"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-sm transition-colors duration-150 shadow-soft-sm"
             >
               <Home className="w-4 h-4" />
               <span>Back to Homepage</span>

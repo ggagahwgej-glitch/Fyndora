@@ -186,7 +186,7 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-sm transition-all duration-200 shadow-soft-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-sm transition-colors duration-150 shadow-soft-sm"
                   >
                     <Send className="w-4 h-4" />
                     <span>Submit Inquiry</span>

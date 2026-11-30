@@ -43,7 +43,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex justify-end bg-black/50 animate-fade-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -85,7 +85,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                   onSelectProduct(product);
                   onClose();
                 }}
-                className="group flex gap-3 p-3 rounded-2xl bg-brand-bg border border-brand-border/80 hover:border-lavender-300 transition-all cursor-pointer"
+                className="group flex gap-3 p-3 rounded-2xl bg-brand-bg border border-brand-border/80 hover:border-lavender-300 transition-colors duration-150 cursor-pointer"
               >
                 {/* Product Image */}
                 <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-white flex-shrink-0">

@@ -264,7 +264,7 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                     href={product.link}
                     target="_blank"
                     rel="nofollow noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-base transition-all duration-200 shadow-soft-md hover:shadow-glow-lavender"
+                    className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-base transition-colors duration-150 shadow-soft-md"
                   >
                     <span>View &amp; Buy on {storeName}</span>
                     <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />

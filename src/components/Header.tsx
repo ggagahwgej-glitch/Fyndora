@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
   Search,
@@ -31,21 +31,34 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const isScrolled = window.scrollY > 20;
+          if (isScrolled !== scrolledRef.current) {
+            scrolledRef.current = isScrolled;
+            setScrolled(isScrolled);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-soft-sm border-b border-brand-border/70'
-          : 'bg-brand-bg/90 backdrop-blur-sm border-b border-brand-border/40'
+          ? 'bg-white shadow-soft-sm border-b border-brand-border/90'
+          : 'bg-[#FAFAF8] border-b border-brand-border/60'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenSearch}
-              className="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-white border border-brand-border/80 text-brand-subtext hover:border-lavender-400 hover:text-brand-dark transition-all shadow-soft-sm group"
+              className="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-white border border-brand-border text-brand-subtext hover:border-lavender-400 hover:text-brand-dark transition-colors shadow-soft-sm group"
             >
               <div className="flex items-center gap-2.5 text-xs sm:text-sm">
                 <Search className="w-4 h-4 text-brand-subtext group-hover:text-lavender-600 transition-colors" />
@@ -107,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenSearch}
               aria-label="Open search modal"
-              className="md:hidden w-9 h-9 rounded-2xl bg-white border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm hover:bg-gray-100"
+              className="md:hidden w-9 h-9 rounded-2xl bg-white border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm active:bg-gray-100"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -119,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={onRefreshData}
                 disabled={isRefreshing}
                 aria-label="Refresh latest verified prices"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm transition-all"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm transition-colors"
                 title="Sync latest verified picks and prices"
               >
                 <RefreshCw
@@ -133,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenWishlist}
               aria-label={`Wishlist with ${wishlistCount} items`}
-              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm transition-all"
+              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm transition-colors"
             >
               <Heart className="w-4 h-4 text-coral-500" />
               {wishlistCount > 0 && (
