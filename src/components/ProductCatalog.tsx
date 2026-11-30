@@ -128,14 +128,12 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
 
       // Collection filter
       if (filters.selectedCollection) {
-        if (filters.selectedCollection === 'under-499' && p.numericPrice > 499) {
-          return false;
-        }
-        if (
-          filters.selectedCollection !== 'under-499' &&
-          p.collection &&
-          p.collection.toLowerCase() !== filters.selectedCollection.toLowerCase()
-        ) {
+        const targetCol = filters.selectedCollection.toLowerCase();
+        const matchesCollection = p.collection && p.collection.toLowerCase() === targetCol;
+        const matchesWellnessCategory =
+          targetCol === 'wellness-recovery' && p.category.toLowerCase().includes('wellness');
+
+        if (!matchesCollection && !matchesWellnessCategory) {
           return false;
         }
       }

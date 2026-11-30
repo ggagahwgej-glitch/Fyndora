@@ -128,11 +128,11 @@ export const siteConfig = {
   // Curated Discovery Collections
   collections: [
     {
-      id: 'under-499',
-      title: 'Top Value Under ₹499',
-      slug: 'under-499',
-      description: 'High-utility, durable finds tested for outstanding build and low price.',
-      badge: 'Maximum Value',
+      id: 'wellness-recovery',
+      title: 'Wellness & Body Recovery',
+      slug: 'wellness-recovery',
+      description: 'Tested deep percussion massagers, therapeutic recovery tools & body care.',
+      badge: 'Editor Favorite',
       gradient: 'from-mint-50 to-emerald-100',
     },
     {

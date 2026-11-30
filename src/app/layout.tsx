@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'Myntra fashion recommendations',
     'Flipkart best deals',
     'AJIO styles',
-    'Best finds under 499',
+    'Curated wellness and lifestyle',
     'Smart gadgets India',
     'Minimalist home decor',
     'Pan-India shopping discovery',

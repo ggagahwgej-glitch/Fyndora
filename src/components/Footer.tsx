@@ -103,7 +103,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-gray-400">
               <li>
                 <Link href="/#collections" className="hover:text-white transition-colors">
-                  Top Value Under ₹499
+                  Wellness &amp; Body Recovery
                 </Link>
               </li>
               <li>

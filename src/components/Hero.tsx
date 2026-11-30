@@ -72,8 +72,8 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
             href="#collections"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-brand-muted text-brand-dark font-semibold text-sm sm:text-base border border-brand-border/80 transition-all duration-200 shadow-soft-sm"
           >
-            <Flame className="w-4 h-4 text-coral-500" />
-            <span>Top Value Under ₹499</span>
+            <Sparkles className="w-4 h-4 text-lavender-600" />
+            <span>Browse Curated Collections</span>
           </a>
         </div>
 
