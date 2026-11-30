@@ -1,7 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ExternalLink, Heart, Share2, Sparkles, Check, ArrowUpRight } from 'lucide-react';
+import {
+  Heart,
+  Share2,
+  Sparkles,
+  Check,
+  ArrowUpRight,
+  Star,
+  Truck,
+  CreditCard,
+  Store,
+} from 'lucide-react';
 import { Product } from '@/types';
 import { ImageGallery } from './ImageGallery';
 import { formatPriceDisplay } from '@/lib/utils';
@@ -20,6 +30,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onToggleWishlist,
 }) => {
   const [copied, setCopied] = useState(false);
+  const storeName = product.store || product.retailer || 'Official Store';
 
   const handleShare = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -67,11 +78,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           onClickImage={handleCardClick}
         />
 
-        {/* Floating Category & Retailer Tag */}
+        {/* Floating Category, Rating & Highlight Badges */}
         <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 z-10 pointer-events-none">
           <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-brand-dark backdrop-blur-md shadow-soft-sm border border-black/5">
             {product.category}
           </span>
+          {product.rating && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amberAccent-500 text-brand-dark shadow-soft-sm">
+              <Star className="w-3 h-3 fill-current" />
+              <span>{product.rating}</span>
+            </span>
+          )}
           {product.badge && (
             <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-lavender-500 text-white shadow-soft-sm">
               <Sparkles className="w-3 h-3" />
@@ -119,9 +136,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
       {/* Product Content */}
       <div className="flex flex-col flex-grow pt-3.5 pb-2 px-1">
-        {/* Retailer Info */}
+        {/* Store Info */}
         <div className="flex items-center justify-between text-[12px] text-brand-subtext mb-1 font-medium">
-          <span className="text-lavender-600 font-semibold">{product.retailer || 'Verified Store'}</span>
+          <span className="text-lavender-600 font-semibold flex items-center gap-1">
+            <Store className="w-3 h-3" />
+            <span>{storeName}</span>
+          </span>
           <span className="text-gray-400 text-[11px]">Updated {product.updated_at}</span>
         </div>
 
@@ -134,10 +154,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <p className="mt-1.5 text-xs text-brand-subtext line-clamp-2 leading-relaxed">
           {product.details}
         </p>
+
+        {/* Feature Badges: Delivery & Payment */}
+        {(product.delivery || product.payment) && (
+          <div className="mt-3 flex flex-wrap gap-1.5 pt-1">
+            {product.delivery && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-mint-50 text-mint-800 border border-mint-200/70">
+                <Truck className="w-3 h-3 text-mint-600" />
+                <span>{product.delivery}</span>
+              </span>
+            )}
+            {product.payment && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-skyAccent-50 text-skyAccent-800 border border-skyAccent-200/70">
+                <CreditCard className="w-3 h-3 text-skyAccent-600" />
+                <span>{product.payment}</span>
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Price & Buy Now CTA Bar */}
-      <div className="pt-2 border-t border-brand-border/50 flex items-center justify-between gap-2 mt-auto">
+      {/* Price & Buy CTA Bar */}
+      <div className="pt-2.5 border-t border-brand-border/50 flex items-center justify-between gap-2 mt-auto">
         <div className="flex flex-col">
           <span className="text-[11px] font-medium text-brand-subtext uppercase tracking-wider">
             Price
@@ -154,16 +192,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         </div>
 
-        {/* Buy Now Button - Direct external store redirection in new tab */}
+        {/* View & Buy Button - Direct official store redirection */}
         <a
           href={product.link}
           target="_blank"
           rel="nofollow noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-soft-sm hover:shadow-glow-lavender"
-          aria-label={`Buy ${product.name} on ${product.retailer || 'store'}`}
+          className="inline-flex items-center justify-center gap-1 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-soft-sm hover:shadow-glow-lavender"
+          aria-label={`View & Buy ${product.name} on ${storeName}`}
         >
-          <span>Buy Now</span>
+          <span className="hidden sm:inline">View &amp; Buy on {storeName}</span>
+          <span className="sm:hidden">View &amp; Buy</span>
           <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
         </a>
       </div>

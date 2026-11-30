@@ -39,8 +39,7 @@ export const TrustBadges: React.FC = () => {
               1. Deep Review Research
             </h3>
             <p className="text-xs text-brand-subtext leading-relaxed">
-              We analyze verified buyer feedback, eliminating fake ratings to ensure sustained 4.5★+
-              satisfaction.
+              We analyze verified buyer feedback, eliminating fake ratings to ensure honest satisfaction and lasting durability.
             </p>
           </div>
 

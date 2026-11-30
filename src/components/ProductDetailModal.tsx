@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   X,
-  ExternalLink,
   Heart,
   Share2,
   Check,
@@ -14,6 +13,9 @@ import {
   Store,
   Tag,
   ArrowUpRight,
+  Star,
+  Truck,
+  CreditCard,
 } from 'lucide-react';
 import { Product } from '@/types';
 import { ImageGallery } from './ImageGallery';
@@ -61,6 +63,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   }, [isOpen]);
 
   if (!isOpen || !product) return null;
+
+  const storeName = product.store || product.retailer || 'Official Store';
 
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}/product/${product.id}`;
@@ -122,7 +126,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <div className="mt-4 p-3.5 rounded-2xl bg-brand-bg border border-brand-border/60 flex items-center justify-between text-xs text-brand-subtext">
               <div className="flex items-center gap-1.5 font-medium text-brand-dark">
                 <ShieldCheck className="w-4 h-4 text-mint-600" />
-                <span>Verified Retailer Link</span>
+                <span>Direct Official Store Redirection</span>
               </div>
               <div className="flex items-center gap-1 text-gray-500">
                 <Calendar className="w-3.5 h-3.5" />
@@ -134,15 +138,24 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           {/* Right Column: Info & Action */}
           <div className="flex flex-col justify-between">
             <div>
-              {/* Category & Badge */}
+              {/* Category, Rating & Store Badges */}
               <div className="flex items-center gap-2 mb-2.5 flex-wrap">
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700">
                   {product.category}
                 </span>
+
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-skyAccent-100 text-skyAccent-700 flex items-center gap-1">
                   <Store className="w-3 h-3" />
-                  {product.retailer || 'Retailer Store'}
+                  {storeName}
                 </span>
+
+                {product.rating && (
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-amberAccent-500 text-brand-dark flex items-center gap-1">
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                    <span>{product.rating} Rating</span>
+                  </span>
+                )}
+
                 {product.badge && (
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-coral-100 text-coral-600 flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
@@ -158,6 +171,24 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               >
                 {product.name}
               </h2>
+
+              {/* Delivery & Payment Badges Strip */}
+              {(product.delivery || product.payment) && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {product.delivery && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-mint-50 text-mint-800 border border-mint-200">
+                      <Truck className="w-3.5 h-3.5 text-mint-600" />
+                      <span>{product.delivery}</span>
+                    </span>
+                  )}
+                  {product.payment && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-skyAccent-50 text-skyAccent-800 border border-skyAccent-200">
+                      <CreditCard className="w-3.5 h-3.5 text-skyAccent-600" />
+                      <span>{product.payment}</span>
+                    </span>
+                  )}
+                </div>
+              )}
 
               {/* Price Banner */}
               <div className="mt-4 p-4 rounded-2xl bg-lavender-50/70 border border-lavender-100 flex items-baseline justify-between">
@@ -179,7 +210,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                 <div className="text-right text-[11px] text-brand-subtext font-medium">
                   <span>Indian Rupee (INR)</span>
-                  <p className="text-gray-400">Direct Retailer Price</p>
+                  <p className="text-gray-400">Direct Store Price</p>
                 </div>
               </div>
 
@@ -194,10 +225,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
               </div>
 
-              {/* Disclaimer Notice */}
-              <div className="mt-4 flex items-start gap-2 p-3 rounded-2xl bg-amberAccent-50/80 border border-amberAccent-100 text-amber-900 text-xs leading-relaxed">
-                <Info className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                <p>{siteConfig.disclaimers.banner}</p>
+              {/* Friendly Store & Stock Notice */}
+              <div className="mt-4 flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg/90 border border-brand-border/80 text-brand-subtext text-xs leading-relaxed">
+                <Info className="w-4 h-4 text-lavender-600 flex-shrink-0 mt-0.5" />
+                <p>Live offers, stock, and final checkout price are updated directly on the official store page.</p>
               </div>
             </div>
 
@@ -210,7 +241,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 rel="nofollow noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-base transition-all duration-200 shadow-soft-md hover:shadow-glow-lavender"
               >
-                <span>Buy on {product.retailer || 'Store'}</span>
+                <span>View &amp; Buy on {storeName}</span>
                 <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
               </a>
 
@@ -249,11 +280,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   )}
                 </button>
               </div>
-
-              {/* Quality & Value Notice */}
-              <p className="text-[11px] text-center text-gray-400">
-                {siteConfig.disclaimers.qualityNote}
-              </p>
             </div>
           </div>
         </div>

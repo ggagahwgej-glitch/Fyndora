@@ -92,8 +92,8 @@ export default function AboutPage() {
                   <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg border border-brand-border/60">
                     <CheckCircle2 className="w-4 h-4 text-mint-600 flex-shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-brand-dark block text-xs">1. Minimum 4.2★+ Verified Buyer Threshold:</strong>
-                      <span className="text-xs text-brand-subtext">Every item must have a proven track record of genuine buyer approval over time.</span>
+                      <strong className="text-brand-dark block text-xs">1. Verified Customer Feedback &amp; Approval Threshold:</strong>
+                      <span className="text-xs text-brand-subtext">Every item must have a proven track record of genuine buyer satisfaction and real-world durability.</span>
                     </div>
                   </div>
 

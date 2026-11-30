@@ -40,7 +40,10 @@ function normalizeHeaderKey(key: string): string {
   if (['featured', 'isfeatured', 'trending', 'spotlight', 'popular'].includes(clean)) return 'featured';
   if (['originalprice', 'original_price', 'mrp_price', 'strikeprice'].includes(clean)) return 'original_price';
   if (['collection', 'tag', 'curation'].includes(clean)) return 'collection';
-  if (['retailer', 'store', 'platform', 'merchant'].includes(clean)) return 'retailer';
+  if (['store', 'retailer', 'platform', 'merchant', 'brandstore', 'storename'].includes(clean)) return 'store';
+  if (['rating', 'ratings', 'stars', 'score', 'userrating', 'starrating'].includes(clean)) return 'rating';
+  if (['delivery', 'shipping', 'freedelivery', 'deliveryinfo', 'shippinginfo'].includes(clean)) return 'delivery';
+  if (['payment', 'cod', 'paymentmethods', 'paymentoptions', 'payments'].includes(clean)) return 'payment';
   if (['badge', 'label', 'highlight'].includes(clean)) return 'badge';
   return clean;
 }
@@ -115,7 +118,11 @@ export function parseGoogleSheetsCsv(csvText: string): ParseResult {
       const updated_at = (row.updated_at || new Date().toISOString().split('T')[0]).trim();
       const featured = parseBooleanField(row.featured, false);
       const collection = (row.collection || '').trim();
-      const retailer = (row.retailer || '').trim() || detectRetailer(link);
+      const store = (row.store || row.retailer || '').trim() || detectRetailer(link) || 'Official Store';
+      const retailer = store;
+      const rating = (row.rating || '').trim() || undefined;
+      const delivery = (row.delivery || '').trim() || undefined;
+      const payment = (row.payment || '').trim() || undefined;
       const badge = (row.badge || '').trim();
 
       if (!active) {
@@ -140,12 +147,16 @@ export function parseGoogleSheetsCsv(csvText: string): ParseResult {
         featured,
         collection: collection || undefined,
         retailer,
+        store,
+        rating,
+        delivery,
+        payment,
         badge: badge || undefined,
       };
 
       products.push(product);
       if (category) categoriesSet.add(category);
-      if (retailer) retailersSet.add(retailer);
+      if (store) retailersSet.add(store);
     } catch (rowError) {
       parseErrors.push(`Error parsing row ${index + 1}: ${rowError instanceof Error ? rowError.message : String(rowError)}`);
     }

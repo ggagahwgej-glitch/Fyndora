@@ -48,9 +48,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
 
         {/* Supporting Subtitle */}
         <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-brand-subtext max-w-2xl leading-relaxed">
-          We research, test, and filter thousands of products to showcase only the top-tier finds
-          vetted for <strong>verified 4.5★+ reviews</strong>, durable build quality, and unmatched
-          value across India&apos;s leading shopping platforms.
+          We research, test, and filter products to showcase only <strong>carefully selected &amp; value-checked finds</strong>, durable build quality, and unmatched utility across India&apos;s leading shopping platforms.
         </p>
 
         {/* CTA Buttons */}
@@ -96,8 +94,8 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
               <Star className="w-4 h-4 fill-current" />
             </div>
             <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">4.5★+ Ratings</span>
-              <span className="text-[11px] text-brand-subtext">Verified buyer reviews</span>
+              <span className="block text-xs font-bold text-brand-dark">Carefully Selected</span>
+              <span className="text-[11px] text-brand-subtext">Value-checked finds</span>
             </div>
           </div>
 
@@ -107,7 +105,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
             </div>
             <div className="text-left">
               <span className="block text-xs font-bold text-brand-dark">Honest Value</span>
-              <span className="text-[11px] text-brand-subtext">Direct retailer price</span>
+              <span className="text-[11px] text-brand-subtext">Direct store price</span>
             </div>
           </div>
 

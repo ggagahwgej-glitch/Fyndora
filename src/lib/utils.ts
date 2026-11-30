@@ -133,7 +133,7 @@ export function detectRetailer(link: string): string {
   if (lower.includes('urbanic')) return 'Urbanic';
   if (lower.includes('bewakoof')) return 'Bewakoof';
   
-  return 'Verified Retailer';
+  return 'Official Store';
 }
 
 /**

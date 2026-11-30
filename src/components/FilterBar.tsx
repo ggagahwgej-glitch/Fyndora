@@ -185,10 +185,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             </div>
           </div>
 
-          {/* Retailer Filter Chips */}
+          {/* Store / Platform Filter Chips */}
           <div>
             <label className="block text-xs font-bold text-brand-subtext uppercase tracking-wider mb-2">
-              Retailer Platform
+              Official Store / Platform
             </label>
             <div className="flex flex-wrap gap-1.5">
               <button
@@ -200,7 +200,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     : 'bg-brand-bg text-brand-charcoal hover:bg-gray-200'
                 }`}
               >
-                All Retailers
+                All Stores
               </button>
               {retailers.map((ret) => {
                 const isSelected = filters.selectedRetailer.toLowerCase() === ret.toLowerCase();
