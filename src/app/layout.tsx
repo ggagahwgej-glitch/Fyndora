@@ -103,8 +103,7 @@ export default function RootLayout({
         logo: `${siteConfig.url}/logo.svg`,
         sameAs: [
           siteConfig.social.instagram,
-          siteConfig.social.telegram,
-          siteConfig.social.whatsapp,
+          siteConfig.social.website,
         ],
       },
     ],

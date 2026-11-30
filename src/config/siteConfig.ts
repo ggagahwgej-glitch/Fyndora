@@ -22,14 +22,10 @@ export const siteConfig = {
     workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM IST',
   },
 
-  // Social Links
+  // Social & Official Links
   social: {
-    telegram: 'https://t.me/fyndora_deals',
-    instagram: 'https://instagram.com/fyndora.in',
-    whatsapp: 'https://whatsapp.com/channel/fyndora',
-    twitter: 'https://x.com/fyndora_in',
-    youtube: 'https://youtube.com/@fyndora',
-    pinterest: 'https://pinterest.com/fyndora',
+    instagram: 'https://www.instagram.com/vantera_911/',
+    website: 'https://ventera-nu.vercel.app/',
   },
 
   // Brand Palette & Accents
