@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
-  ExternalLink,
   ShieldCheck,
   Calendar,
   Store,
@@ -12,6 +11,9 @@ import {
   Sparkles,
   Info,
   ArrowUpRight,
+  Star,
+  Truck,
+  CreditCard,
 } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -38,13 +40,14 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
+  const storeName = product.store || product.retailer || 'Official Store';
   const ogImageUrl = product.images[0]?.startsWith('http')
     ? product.images[0]
     : `${siteConfig.url}${product.images[0] || '/logo-icon.svg'}`;
 
   return {
     title: `${product.name} - ${product.price} | Fyndora`,
-    description: `${product.details} Available on ${product.retailer || 'Retailer'} at ${product.price}.`,
+    description: `${product.details} Available on ${storeName} at ${product.price}.`,
     alternates: {
       canonical: `${siteConfig.url}/product/${product.id}`,
     },
@@ -79,6 +82,7 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
     notFound();
   }
 
+  const storeName = product.store || product.retailer || 'Official Store';
   const related = data.products
     .filter((p) => p.id !== product.id && p.active && p.category === product.category)
     .slice(0, 4);
@@ -99,14 +103,18 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
       url: product.link,
       seller: {
         '@type': 'Organization',
-        name: product.retailer || 'Verified Store',
+        name: storeName,
       },
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.7',
-      reviewCount: '128',
-    },
+    ...(product.rating
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: String(product.rating),
+            reviewCount: '128',
+          },
+        }
+      : {}),
   };
 
   return (
@@ -149,7 +157,7 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                 <div className="mt-4 p-3.5 rounded-2xl bg-brand-bg border border-brand-border/60 flex items-center justify-between text-xs text-brand-subtext">
                   <div className="flex items-center gap-1.5 font-medium text-brand-dark">
                     <ShieldCheck className="w-4 h-4 text-mint-600" />
-                    <span>Verified Retailer Redirection</span>
+                    <span>Direct Official Store Redirection</span>
                   </div>
                   <div className="flex items-center gap-1 text-gray-500">
                     <Calendar className="w-3.5 h-3.5" />
@@ -161,14 +169,24 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
               {/* Right: Product Specs & Direct CTA */}
               <div className="flex flex-col justify-between">
                 <div>
+                  {/* Category, Rating & Store Badges */}
                   <div className="flex items-center gap-2 mb-3 flex-wrap">
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700">
                       {product.category}
                     </span>
+
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-skyAccent-100 text-skyAccent-700 flex items-center gap-1">
                       <Store className="w-3 h-3" />
-                      {product.retailer || 'Retailer Store'}
+                      {storeName}
                     </span>
+
+                    {product.rating && (
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-amberAccent-500 text-brand-dark flex items-center gap-1">
+                        <Star className="w-3.5 h-3.5 fill-current" />
+                        <span>{product.rating} Rating</span>
+                      </span>
+                    )}
+
                     {product.badge && (
                       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-coral-100 text-coral-600 flex items-center gap-1">
                         <Sparkles className="w-3 h-3" />
@@ -180,6 +198,24 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                   <h1 className="text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight leading-snug">
                     {product.name}
                   </h1>
+
+                  {/* Delivery & Payment Badges */}
+                  {(product.delivery || product.payment) && (
+                    <div className="mt-3.5 flex flex-wrap gap-2">
+                      {product.delivery && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-mint-50 text-mint-800 border border-mint-200">
+                          <Truck className="w-3.5 h-3.5 text-mint-600" />
+                          <span>{product.delivery}</span>
+                        </span>
+                      )}
+                      {product.payment && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-skyAccent-50 text-skyAccent-800 border border-skyAccent-200">
+                          <CreditCard className="w-3.5 h-3.5 text-skyAccent-600" />
+                          <span>{product.payment}</span>
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   {/* Price Box */}
                   <div className="mt-5 p-4 rounded-2xl bg-lavender-50/70 border border-lavender-100 flex items-baseline justify-between">
@@ -199,8 +235,8 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                       </div>
                     </div>
                     <div className="text-right text-xs text-brand-subtext">
-                      <span className="font-semibold text-brand-dark">Indian Rupee</span>
-                      <p className="text-gray-400 text-[11px]">Direct Retailer Price</p>
+                      <span className="font-semibold text-brand-dark">Indian Rupee (INR)</span>
+                      <p className="text-gray-400 text-[11px]">Direct Store Price</p>
                     </div>
                   </div>
 
@@ -215,10 +251,10 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                     </div>
                   </div>
 
-                  {/* Notice */}
-                  <div className="mt-4 flex items-start gap-2 p-3 rounded-2xl bg-amberAccent-50/80 border border-amberAccent-100 text-amber-900 text-xs leading-relaxed">
-                    <Info className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <p>{siteConfig.disclaimers.banner}</p>
+                  {/* Friendly Store Notice */}
+                  <div className="mt-4 flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg/90 border border-brand-border/80 text-brand-subtext text-xs leading-relaxed">
+                    <Info className="w-4 h-4 text-lavender-600 flex-shrink-0 mt-0.5" />
+                    <p>Live offers, stock, and final checkout price are updated directly on the official store page.</p>
                   </div>
                 </div>
 
@@ -230,7 +266,7 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                     rel="nofollow noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white font-bold text-base transition-all duration-200 shadow-soft-md hover:shadow-glow-lavender"
                   >
-                    <span>Buy on {product.retailer || 'Store'}</span>
+                    <span>View &amp; Buy on {storeName}</span>
                     <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
                   </a>
 

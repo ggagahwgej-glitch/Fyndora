@@ -158,7 +158,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         const inName = p.name.toLowerCase().includes(query);
         const inCat = p.category.toLowerCase().includes(query);
         const inDesc = p.details.toLowerCase().includes(query);
-        const inRetailer = (p.retailer || '').toLowerCase().includes(query);
+        const inRetailer = (p.store || p.retailer || '').toLowerCase().includes(query);
         if (!inName && !inCat && !inDesc && !inRetailer) {
           return false;
         }
@@ -202,7 +202,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
 
           <div className="hidden sm:flex items-center gap-2 text-xs text-brand-subtext font-medium bg-brand-muted/70 px-3.5 py-2 rounded-2xl border border-brand-border">
             <ShieldCheck className="w-4 h-4 text-mint-600" />
-            <span>4.5★+ Rated &amp; Verified Picks</span>
+            <span>Carefully selected &amp; value-checked finds</span>
           </div>
         </div>
 

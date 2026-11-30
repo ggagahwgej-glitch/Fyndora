@@ -137,14 +137,19 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
                 {/* Details */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[11px] font-semibold text-lavender-600">
                       {product.category}
                     </span>
                     <span className="text-[11px] text-gray-400">•</span>
                     <span className="text-[11px] text-gray-500 font-medium">
-                      {product.retailer || 'Store'}
+                      {product.store || product.retailer || 'Official Store'}
                     </span>
+                    {product.rating && (
+                      <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded-md">
+                        ★ {product.rating}
+                      </span>
+                    )}
                   </div>
                   <h4 className="text-xs sm:text-sm font-semibold text-brand-dark truncate group-hover:text-lavender-700">
                     {product.name}
@@ -164,7 +169,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     onClick={(e) => e.stopPropagation()}
                     className="mt-1 text-[11px] font-semibold text-lavender-600 hover:text-lavender-800 flex items-center gap-0.5"
                   >
-                    <span>Buy</span>
+                    <span>View &amp; Buy</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </a>
                 </div>

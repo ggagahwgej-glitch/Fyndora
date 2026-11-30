@@ -13,7 +13,10 @@ export interface Product {
   featured?: boolean;
   collection?: string;
   retailer?: string;
-  rating?: number;
+  store?: string;
+  rating?: string | number;
+  delivery?: string;
+  payment?: string;
   badge?: string;
 }
 

@@ -144,7 +144,7 @@ export const siteConfig = {
       title: 'Everyday Essentials',
       slug: 'everyday-essentials',
       description: 'Reliable, highly rated upgrades designed for effortless daily routines.',
-      badge: '4.5★+ Rated',
+      badge: 'Editor Tested',
       gradient: 'from-skyAccent-50 to-blue-100',
     },
     {
@@ -184,7 +184,7 @@ export const siteConfig = {
   // Quality & Transparency notices
   disclaimers: {
     banner:
-      'Prices and availability may change. Please check the retailer website for the latest information.',
+      'Live offers, stock, and final checkout price are updated directly on the official store page.',
     qualityNote:
       'Every product on FYNDORA is independently vetted for build quality, verified customer reviews, and unmatched value for money.',
   },

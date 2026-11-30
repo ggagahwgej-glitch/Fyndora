@@ -25,7 +25,11 @@ export const SAMPLE_PRODUCTS: Product[] = [
     updated_at: '2026-11-29',
     featured: true,
     collection: 'everyday-essentials',
-    retailer: 'Verified Store',
+    store: 'AGEasy Official',
+    retailer: 'AGEasy Official',
+    rating: '4.8',
+    delivery: 'Free Pan-India Delivery',
+    payment: 'COD, UPI & Cards Available',
     badge: "Editor's Top Pick",
   },
 ];

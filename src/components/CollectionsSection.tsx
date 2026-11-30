@@ -69,7 +69,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
             Discover Curated Collections
           </h2>
           <p className="mt-2 text-sm text-brand-subtext">
-            Explore hand-assembled shopping edits organized by budget, lifestyle utility, and aesthetic.
+            Explore hand-assembled curated collections organized by budget, lifestyle utility, and aesthetic.
           </p>
         </div>
 

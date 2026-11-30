@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
                 href="/#collections"
                 className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
               >
-                Best Value Edits
+                Curated Collections
               </Link>
               <Link
                 href="/about"

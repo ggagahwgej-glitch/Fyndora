@@ -132,7 +132,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-brand-dark hover:bg-lavender-600 px-2.5 py-1 rounded-xl transition-colors"
                     >
-                      <span>Buy Now</span>
+                      <span>View &amp; Buy</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>

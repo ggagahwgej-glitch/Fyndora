@@ -39,7 +39,7 @@ export const SheetStatusBanner: React.FC<SheetStatusBannerProps> = ({
             {sheetStatus.totalActive} editor-vetted finds
           </span>
           <span className="text-gray-300">•</span>
-          <span className="text-brand-subtext">Live Retailer Prices Checked</span>
+          <span className="text-brand-subtext">Live Store Offers Checked</span>
         </div>
 
         {/* Right Actions */}
