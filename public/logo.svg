@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" width="100%" height="100%">
+  <defs>
+    <!-- Ultra HD Vibrant Gradients -->
+    <linearGradient id="fyndoraGreenOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00C853" />
+      <stop offset="60%" stop-color="#00A844" />
+      <stop offset="100%" stop-color="#00832D" />
+    </linearGradient>
+
+    <linearGradient id="fyndoraYellowInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FACC15" />
+      <stop offset="50%" stop-color="#D4E157" />
+      <stop offset="100%" stop-color="#AEEA00" />
+    </linearGradient>
+
+    <linearGradient id="fyndoraRedOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3D00" />
+      <stop offset="40%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#D50000" />
+    </linearGradient>
+
+    <linearGradient id="fyndoraOrangeInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB300" />
+      <stop offset="60%" stop-color="#FF8F00" />
+      <stop offset="100%" stop-color="#FF6D00" />
+    </linearGradient>
+
+    <linearGradient id="fyndoraPurpleOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#6A1B9A" />
+      <stop offset="100%" stop-color="#4A148C" />
+    </linearGradient>
+
+    <linearGradient id="fyndoraPinkInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081" />
+      <stop offset="50%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#C2185B" />
+    </linearGradient>
+
+    <linearGradient id="fyndoraBlueOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2979FF" />
+      <stop offset="50%" stop-color="#1E40AF" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+
+    <linearGradient id="fyndoraCyanInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+
+    <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Left: HD Geometric Bloom Icon (Scaled & Positioned) -->
+  <g transform="translate(6, 6) scale(0.1328)" filter="url(#logoShadow)">
+    <!-- Top-Left (Green & Yellow) -->
+    <path
+      d="M 84 256 C 84 160.95 160.95 84 256 84 L 256 160 C 202.98 160 160 202.98 160 256 Z"
+      fill="url(#fyndoraGreenOuter)"
+    />
+    <path
+      d="M 148 256 C 148 196.35 196.35 148 256 148 L 256 216 C 233.91 216 216 233.91 216 256 Z"
+      fill="url(#fyndoraYellowInner)"
+    />
+
+    <!-- Top-Right (Red & Orange) -->
+    <path
+      d="M 256 84 C 351.05 84 428 160.95 428 256 L 352 256 C 352 202.98 309.02 160 256 160 Z"
+      fill="url(#fyndoraRedOuter)"
+    />
+    <path
+      d="M 256 148 C 315.65 148 364 196.35 364 256 L 296 256 C 296 233.91 278.09 216 256 216 Z"
+      fill="url(#fyndoraOrangeInner)"
+    />
+
+    <!-- Bottom-Right (Purple & Magenta) -->
+    <path
+      d="M 428 256 C 428 351.05 351.05 428 256 428 L 256 352 C 309.02 352 352 309.02 352 256 Z"
+      fill="url(#fyndoraPurpleOuter)"
+    />
+    <path
+      d="M 364 256 C 364 315.65 315.65 364 256 364 L 256 296 C 278.09 296 296 278.09 296 256 Z"
+      fill="url(#fyndoraPinkInner)"
+    />
+
+    <!-- Bottom-Left (Dark Blue & Cyan) -->
+    <path
+      d="M 256 428 C 160.95 428 84 351.05 84 256 L 160 256 C 160 309.02 202.98 352 256 352 Z"
+      fill="url(#fyndoraBlueOuter)"
+    />
+    <path
+      d="M 256 364 C 196.35 364 148 315.65 148 256 L 216 256 C 216 278.09 233.91 296 256 296 Z"
+      fill="url(#fyndoraCyanInner)"
+    />
+
+    <!-- Central Square Aperture -->
+    <rect x="204" y="204" width="104" height="104" rx="4" fill="#FFFFFF" />
+  </g>
+
+  <!-- Right: FYNDORA Bold Brand Typography -->
+  <text
+    x="84"
+    y="48"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="34"
+    font-weight="900"
+    fill="#121214"
+    letter-spacing="-0.8px"
+  >FYNDORA</text>
+
+  <!-- Dot Accent -->
+  <circle cx="282" cy="30" r="4.5" fill="#00C853" />
+
+  <!-- Subtitle Tagline: QUALITY • REVIEWS • VALUE -->
+  <text
+    x="85"
+    y="66"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="10.5"
+    font-weight="800"
+    fill="#4B5563"
+    letter-spacing="1.5px"
+  >QUALITY • REVIEWS • VALUE</text>
+</svg>
