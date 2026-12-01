@@ -8,7 +8,6 @@ import { Hero } from './Hero';
 import { CategorySection } from './CategorySection';
 import { FeaturedSection } from './FeaturedSection';
 import { ProductCatalog } from './ProductCatalog';
-import { TrustBadges } from './TrustBadges';
 import { Footer } from './Footer';
 import { SearchModal } from './SearchModal';
 import { WishlistDrawer } from './WishlistDrawer';
@@ -185,9 +184,6 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
           onToggleWishlist={handleToggleWishlist}
           onQuickView={(p) => setSelectedProduct(p)}
         />
-
-        {/* Trust & Quality Evaluation Section */}
-        <TrustBadges />
       </main>
 
       {/* Footer */}
