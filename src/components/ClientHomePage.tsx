@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { Product, SheetFetchResult } from '@/types';
 import { Header } from './Header';
-import { SheetStatusBanner } from './SheetStatusBanner';
 import { Hero } from './Hero';
 import { CategorySection } from './CategorySection';
 import { FeaturedSection } from './FeaturedSection';
@@ -17,20 +16,17 @@ interface ClientHomePageProps {
   initialProducts: Product[];
   initialCategories: string[];
   initialRetailers: string[];
-  initialSheetStatus: SheetFetchResult;
+  initialSheetStatus?: SheetFetchResult;
 }
 
 export const ClientHomePage: React.FC<ClientHomePageProps> = ({
   initialProducts,
   initialCategories,
   initialRetailers,
-  initialSheetStatus,
 }) => {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [categories, setCategories] = useState<string[]>(initialCategories);
-  const [retailers, setRetailers] = useState<string[]>(initialRetailers);
-  const [sheetStatus, setSheetStatus] = useState<SheetFetchResult>(initialSheetStatus);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [products] = useState<Product[]>(initialProducts);
+  const [categories] = useState<string[]>(initialCategories);
+  const [retailers] = useState<string[]>(initialRetailers);
 
   // Modals and Drawers
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -104,27 +100,6 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
     }
   };
 
-  const handleRefreshSheetData = async () => {
-    setIsRefreshing(true);
-    try {
-      const res = await fetch('/api/products?refresh=true');
-      if (res.ok) {
-        const data: SheetFetchResult = await res.json();
-        if (data && data.products && data.products.length > 0) {
-          setProducts(data.products);
-          setCategories(data.categories);
-          setRetailers(data.retailers);
-          setSheetStatus(data);
-          setCatalogKey((prev) => prev + 1);
-        }
-      }
-    } catch (err) {
-      console.warn('Failed to refresh data from Google Sheets', err);
-    } finally {
-      setIsRefreshing(false);
-    }
-  };
-
   const handleCategorySelect = (categoryName: string) => {
     setSelectedCategoryFilter(categoryName);
     setCatalogKey((prev) => prev + 1);
@@ -137,15 +112,6 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenWishlist={() => setIsWishlistOpen(true)}
         wishlistCount={wishlistIds.length}
-        onRefreshData={() => handleRefreshSheetData()}
-        isRefreshing={isRefreshing}
-      />
-
-      {/* Verification Status Banner */}
-      <SheetStatusBanner
-        sheetStatus={sheetStatus}
-        onRefresh={() => handleRefreshSheetData()}
-        isRefreshing={isRefreshing}
       />
 
       {/* Main Content */}

@@ -7,7 +7,6 @@ import {
   Heart,
   Menu,
   X,
-  RefreshCw,
   ShoppingBag,
   Award,
 } from 'lucide-react';
@@ -17,16 +16,12 @@ interface HeaderProps {
   onOpenSearch?: () => void;
   onOpenWishlist?: () => void;
   wishlistCount?: number;
-  onRefreshData?: () => void;
-  isRefreshing?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onOpenSearch,
   onOpenWishlist,
   wishlistCount = 0,
-  onRefreshData,
-  isRefreshing = false,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -117,22 +112,6 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Search className="w-4 h-4" />
             </button>
-
-            {/* Refresh Sheet Data Button */}
-            {onRefreshData && (
-              <button
-                type="button"
-                onClick={onRefreshData}
-                disabled={isRefreshing}
-                aria-label="Refresh latest picks"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white hover:bg-brand-muted border border-brand-border text-brand-dark flex items-center justify-center shadow-soft-sm transition-colors"
-                title="Sync latest verified picks and prices"
-              >
-                <RefreshCw
-                  className={`w-4 h-4 text-lavender-600 ${isRefreshing ? 'animate-spin' : ''}`}
-                />
-              </button>
-            )}
 
             {/* Wishlist Button */}
             <button
