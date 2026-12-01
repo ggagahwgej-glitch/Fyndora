@@ -54,7 +54,7 @@ export default function AboutPage() {
               <section>
                 <h2 className="text-lg font-bold text-brand-dark mb-2">Our Focus: Quality • Reviews • Value</h2>
                 <p>
-                  We handpick and organize products across India&apos;s leading shopping platforms (Amazon India, Flipkart, Myntra, AJIO, etc.). We feature carefully selected items that offer solid utility, honest value, and positive buyer reviews.
+                  We handpick and organize products across India&apos;s verified brand stores and online shopping platforms. We feature carefully selected items that offer solid utility, honest value, and positive buyer reviews.
                 </p>
               </section>
 

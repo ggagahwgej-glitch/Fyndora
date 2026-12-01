@@ -59,8 +59,7 @@ export default function TermsPage() {
               <h2 className="text-base font-bold text-brand-dark mb-1.5">2. Affiliate Relationships &amp; Commission Disclosure</h2>
               <p>
                 FYNDORA contains affiliate links. When you click on an outbound product link to visit an official
-                store, brand website, or e-commerce marketplace (such as Amazon India, Flipkart, Myntra, AJIO, or
-                brand direct stores) and make a purchase, FYNDORA may receive an affiliate referral commission from
+                store, brand website, or verified e-commerce marketplace and make a purchase, FYNDORA may receive an affiliate referral commission from
                 the retailer. This occurs at zero additional cost to you. The price you pay is solely determined by
                 the seller.
               </p>
