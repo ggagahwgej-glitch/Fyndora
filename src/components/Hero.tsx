@@ -2,9 +2,7 @@
 
 import React from 'react';
 import {
-  ArrowRight,
   Tag,
-  ShoppingBag,
   Award,
   Star,
   ExternalLink,
@@ -15,9 +13,9 @@ interface HeroProps {
   onExploreClick?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick }) => {
+export const Hero: React.FC<HeroProps> = () => {
   return (
-    <section className="relative w-full pt-8 sm:pt-14 pb-10 sm:pb-14 overflow-hidden">
+    <section className="relative w-full pt-8 sm:pt-12 pb-8 sm:pb-12 overflow-hidden">
       {/* Lightweight, Pure CSS & SVG Stylish Backdrop (Zero Lag, Zero Layout Shift) */}
       <div 
         aria-hidden="true" 
@@ -54,14 +52,6 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-        {/* Curated Quality Status Pill Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white border border-brand-border/80 shadow-soft-sm text-xs sm:text-sm font-semibold text-brand-dark mb-6">
-          <span className="flex h-2 w-2 rounded-full bg-mint-500 animate-pulse" />
-          <span className="text-lavender-700 font-bold">QUALITY • REVIEWS • VALUE</span>
-          <span className="text-gray-300">•</span>
-          <span className="text-brand-subtext font-normal">Official Brand Stores &amp; Marketplaces</span>
-        </div>
-
         {/* Hero Headline */}
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-brand-dark tracking-tight leading-[1.12] max-w-4xl">
           Discover Products <br className="hidden sm:inline" />
@@ -71,30 +61,12 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
         </h1>
 
         {/* Supporting Subtitle */}
-        <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-brand-subtext max-w-2xl leading-relaxed">
+        <p className="mt-3 sm:mt-5 text-sm sm:text-lg text-brand-subtext max-w-2xl leading-relaxed">
           Discover handpicked finds, curated shopping picks, and carefully selected products across India&apos;s leading shopping platforms.
         </p>
 
-        {/* Primary CTA Button */}
-        <div className="mt-8 flex items-center justify-center w-full sm:w-auto">
-          <a
-            href="#catalog"
-            onClick={(e) => {
-              if (onExploreClick) {
-                e.preventDefault();
-                onExploreClick();
-              }
-            }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-sm sm:text-base transition-colors duration-200 shadow-soft-md"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Explore Handpicked Finds</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-
         {/* 4 Stylish Visual Highlight Cards */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl">
+        <div className="mt-7 sm:mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl">
           {/* Card 1: Handpicked Finds */}
           <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-purple-50/90 via-lavender-50/40 to-white border border-purple-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
             <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-purple-200/30 pointer-events-none" />
