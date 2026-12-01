@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: 'Discover Products Worth Your Money',
   badgeTagline: 'QUALITY • REVIEWS • VALUE',
   shortDescription:
-    'FYNDORA is an independent product discovery platform. We handpick and curate carefully selected fashion, gadgets, home decor, and wellness finds across Amazon India, Flipkart, Myntra, and AJIO.',
+    'FYNDORA is an independent product discovery platform. We handpick and curate carefully selected fashion, gadgets, home decor, and wellness finds across verified official brand stores and online shopping platforms.',
   url: 'https://fyndora-alpha.vercel.app',
   ogImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
   

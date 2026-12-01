@@ -8,6 +8,7 @@ import {
   Award,
   Star,
   ExternalLink,
+  Sparkles,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -30,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
           <span className="flex h-2 w-2 rounded-full bg-mint-500 animate-pulse" />
           <span className="text-lavender-700 font-bold">QUALITY • REVIEWS • VALUE</span>
           <span className="text-gray-300">•</span>
-          <span className="text-brand-subtext font-normal">Amazon, Flipkart, Myntra, AJIO</span>
+          <span className="text-brand-subtext font-normal">Official Brand Stores &amp; Marketplaces</span>
         </div>
 
         {/* Hero Headline */}
@@ -64,45 +65,61 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
           </a>
         </div>
 
-        {/* Trust & Quality Badges Strip */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl">
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-lavender-100 flex items-center justify-center text-lavender-600 flex-shrink-0">
-              <Award className="w-4 h-4" />
+        {/* 4 Stylish Visual Highlight Cards */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl">
+          {/* Card 1: Handpicked Finds */}
+          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-purple-50/90 via-lavender-50/40 to-white border border-purple-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
+            {/* Visual background banner accent */}
+            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-purple-200/30 pointer-events-none" />
+            
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Award className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Handpicked Finds</span>
-              <span className="text-[11px] text-brand-subtext">Curated shopping picks</span>
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-mint-100 flex items-center justify-center text-mint-600 flex-shrink-0">
-              <Star className="w-4 h-4 fill-current" />
-            </div>
-            <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Carefully Selected</span>
-              <span className="text-[11px] text-brand-subtext">Value-checked finds</span>
+            <div className="relative z-10 min-w-0">
+              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Handpicked Finds</span>
+              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Curated shopping picks</span>
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-skyAccent-100 flex items-center justify-center text-skyAccent-600 flex-shrink-0">
-              <Tag className="w-4 h-4" />
+          {/* Card 2: Carefully Selected */}
+          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-emerald-50/90 via-mint-50/40 to-white border border-emerald-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
+            {/* Visual background banner accent */}
+            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-emerald-200/30 pointer-events-none" />
+            
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
             </div>
-            <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Honest Value</span>
-              <span className="text-[11px] text-brand-subtext">Direct store price</span>
+            <div className="relative z-10 min-w-0">
+              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Carefully Selected</span>
+              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Value-checked quality</span>
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-brand-border/80 shadow-soft-sm flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-coral-100 flex items-center justify-center text-coral-600 flex-shrink-0">
-              <ExternalLink className="w-4 h-4" />
+          {/* Card 3: Honest Value */}
+          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-sky-50/90 via-skyAccent-50/40 to-white border border-sky-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
+            {/* Visual background banner accent */}
+            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-sky-200/30 pointer-events-none" />
+            
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-600 to-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Tag className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="text-left">
-              <span className="block text-xs font-bold text-brand-dark">Official Stores</span>
-              <span className="text-[11px] text-brand-subtext">Direct retailer links</span>
+            <div className="relative z-10 min-w-0">
+              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Honest Value</span>
+              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Direct store prices</span>
+            </div>
+          </div>
+
+          {/* Card 4: Official Stores */}
+          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-rose-50/90 via-coral-50/40 to-white border border-rose-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
+            {/* Visual background banner accent */}
+            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-rose-200/30 pointer-events-none" />
+            
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-rose-600 to-coral-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
+            </div>
+            <div className="relative z-10 min-w-0">
+              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Official Stores</span>
+              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Direct retailer links</span>
             </div>
           </div>
         </div>
