@@ -2,7 +2,6 @@
 
 import React from 'react';
 import {
-  Sparkles,
   ArrowRight,
   Tag,
   ShoppingBag,
@@ -18,7 +17,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick }) => {
   return (
-    <section className="relative w-full pt-8 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
+    <section className="relative w-full pt-8 sm:pt-14 pb-10 sm:pb-14 overflow-hidden">
       {/* Background Smooth Gradient (Hardware Friendly, No Blur Filters) */}
       <div 
         aria-hidden="true" 
@@ -47,8 +46,8 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
           Discover handpicked finds, curated shopping picks, and carefully selected products across India&apos;s leading shopping platforms.
         </p>
 
-        {/* CTA Buttons */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+        {/* Primary CTA Button */}
+        <div className="mt-8 flex items-center justify-center w-full sm:w-auto">
           <a
             href="#catalog"
             onClick={(e) => {
@@ -57,19 +56,11 @@ export const Hero: React.FC<HeroProps> = ({ totalProducts = 1, onExploreClick })
                 onExploreClick();
               }
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-sm sm:text-base transition-colors duration-200 shadow-soft-md"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 active:scale-95 text-white font-bold text-sm sm:text-base transition-colors duration-200 shadow-soft-md"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Explore Handpicked Finds</span>
             <ArrowRight className="w-4 h-4" />
-          </a>
-
-          <a
-            href="#collections"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-brand-muted text-brand-dark font-semibold text-sm sm:text-base border border-brand-border transition-colors duration-200 shadow-soft-sm"
-          >
-            <Sparkles className="w-4 h-4 text-lavender-600" />
-            <span>Browse Curated Collections</span>
           </a>
         </div>
 

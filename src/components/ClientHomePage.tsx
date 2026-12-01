@@ -7,7 +7,6 @@ import { SheetStatusBanner } from './SheetStatusBanner';
 import { Hero } from './Hero';
 import { CategorySection } from './CategorySection';
 import { FeaturedSection } from './FeaturedSection';
-import { CollectionsSection } from './CollectionsSection';
 import { ProductCatalog } from './ProductCatalog';
 import { TrustBadges } from './TrustBadges';
 import { Footer } from './Footer';
@@ -42,11 +41,10 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
   // Wishlist IDs from localStorage
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
-  // Selected filters from Categories/Collections
+  // Selected filters from Categories
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('');
-  const [selectedCollectionFilter, setSelectedCollectionFilter] = useState<string>('');
 
-  // Key to force Catalog reset on collection/category click
+  // Key to force Catalog reset on category click
   const [catalogKey, setCatalogKey] = useState(0);
 
   // Load wishlist on mount
@@ -130,13 +128,6 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
 
   const handleCategorySelect = (categoryName: string) => {
     setSelectedCategoryFilter(categoryName);
-    setSelectedCollectionFilter('');
-    setCatalogKey((prev) => prev + 1);
-  };
-
-  const handleCollectionSelect = (collectionSlug: string) => {
-    setSelectedCollectionFilter(collectionSlug);
-    setSelectedCategoryFilter('');
     setCatalogKey((prev) => prev + 1);
   };
 
@@ -183,20 +174,13 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
           onQuickView={(p) => setSelectedProduct(p)}
         />
 
-        {/* Curated Discovery Collections */}
-        <CollectionsSection
-          products={products}
-          onSelectCollection={handleCollectionSelect}
-        />
-
-        {/* Main Interactive Product Catalog with Search, Filters & Sort */}
+        {/* Main Product Catalog with Clean Direct Cards */}
         <ProductCatalog
           key={catalogKey}
           initialProducts={products}
           initialCategories={categories}
           initialRetailers={retailers}
           initialCategoryFilter={selectedCategoryFilter}
-          initialCollectionFilter={selectedCollectionFilter}
           wishlistIds={wishlistIds}
           onToggleWishlist={handleToggleWishlist}
           onQuickView={(p) => setSelectedProduct(p)}

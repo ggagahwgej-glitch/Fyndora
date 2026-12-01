@@ -7,7 +7,6 @@ import {
   Heart,
   Menu,
   X,
-  Sparkles,
   RefreshCw,
   ShoppingBag,
   Award,
@@ -96,12 +95,6 @@ export const Header: React.FC<HeaderProps> = ({
                 Catalog
               </Link>
               <Link
-                href="/#collections"
-                className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
-              >
-                Curated Collections
-              </Link>
-              <Link
                 href="/about"
                 className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
               >
@@ -174,21 +167,12 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="md:hidden bg-white border-b border-brand-border p-4 animate-slide-up shadow-lg">
           <nav className="flex flex-col gap-2">
             <Link
-              href="/"
+              href="/#catalog"
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
               <span>Explore Curated Finds</span>
               <ShoppingBag className="w-4 h-4 text-lavender-600" />
-            </Link>
-
-            <Link
-              href="/#collections"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
-            >
-              <span>Curated Collections</span>
-              <Sparkles className="w-4 h-4 text-coral-500" />
             </Link>
 
             <Link

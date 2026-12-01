@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="w-full bg-[#121214] text-white pt-12 sm:pt-16 pb-12 border-t border-brand-charcoal">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pb-12 border-b border-gray-800">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 pb-12 border-b border-gray-800">
           {/* Col 1: Brand Story & Socials */}
           <div className="flex flex-col justify-between space-y-5">
             <div>
@@ -52,9 +52,9 @@ export const Footer: React.FC = () => {
           {/* Col 2: Popular Categories */}
           <div>
             <h4 className="text-xs font-bold text-gray-200 uppercase tracking-wider mb-4">
-              Categories
+              Curated Departments
             </h4>
-            <ul className="space-y-2.5 text-xs text-gray-400">
+            <ul className="grid grid-cols-2 gap-2 text-xs text-gray-400">
               <li>
                 <Link href="/#catalog" className="hover:text-white transition-colors">
                   Wellness &amp; Recovery
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/#catalog" className="hover:text-white transition-colors">
-                  Smart Electronics &amp; Audio
+                  Electronics &amp; Tech
                 </Link>
               </li>
               <li>
@@ -77,7 +77,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/#catalog" className="hover:text-white transition-colors">
-                  Home &amp; Aesthetic Living
+                  Home &amp; Living
                 </Link>
               </li>
               <li>
@@ -87,55 +87,21 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/#catalog" className="hover:text-white transition-colors">
-                  Everyday Accessories
+                  Footwear
+                </Link>
+              </li>
+              <li>
+                <Link href="/#catalog" className="hover:text-white transition-colors">
+                  Accessories
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Curated Collections */}
+          {/* Col 3: Trust & Brand */}
           <div>
             <h4 className="text-xs font-bold text-gray-200 uppercase tracking-wider mb-4">
-              Curated Collections
-            </h4>
-            <ul className="space-y-2.5 text-xs text-gray-400">
-              <li>
-                <Link href="/#collections" className="hover:text-white transition-colors">
-                  Wellness &amp; Body Recovery
-                </Link>
-              </li>
-              <li>
-                <Link href="/#collections" className="hover:text-white transition-colors">
-                  Everyday Tech &amp; Gadgets
-                </Link>
-              </li>
-              <li>
-                <Link href="/#collections" className="hover:text-white transition-colors">
-                  Daily Lifestyle Essentials
-                </Link>
-              </li>
-              <li>
-                <Link href="/#collections" className="hover:text-white transition-colors">
-                  Minimalist Home Upgrades
-                </Link>
-              </li>
-              <li>
-                <Link href="/#collections" className="hover:text-white transition-colors">
-                  Thoughtful Gift Ideas
-                </Link>
-              </li>
-              <li>
-                <Link href="/#collections" className="hover:text-white transition-colors">
-                  Trending Fashion Picks
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Trust & Brand */}
-          <div>
-            <h4 className="text-xs font-bold text-gray-200 uppercase tracking-wider mb-4">
-              Trust &amp; Brand
+              About &amp; Information
             </h4>
             <ul className="space-y-2.5 text-xs text-gray-400">
               <li>
