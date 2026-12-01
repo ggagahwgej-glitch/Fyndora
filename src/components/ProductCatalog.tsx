@@ -1,18 +1,16 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { Product, FilterState, SortOption } from '@/types';
+import { Product } from '@/types';
 import { ProductCard } from './ProductCard';
-import { FilterBar } from './FilterBar';
 import { ProductDetailModal } from './ProductDetailModal';
 import { Sparkles, SearchX, RotateCcw, Award } from 'lucide-react';
 
 interface ProductCatalogProps {
   initialProducts: Product[];
-  initialCategories: string[];
-  initialRetailers: string[];
+  initialCategories?: string[];
+  initialRetailers?: string[];
   initialCategoryFilter?: string;
-  initialCollectionFilter?: string;
   sectionTitle?: string;
   sectionSubtitle?: string;
   wishlistIds?: string[];
@@ -22,30 +20,22 @@ interface ProductCatalogProps {
 
 export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   initialProducts,
-  initialCategories,
-  initialRetailers,
   initialCategoryFilter = '',
-  initialCollectionFilter = '',
   sectionTitle = 'All Curated Discoveries',
   sectionSubtitle = 'Browse our complete library of handpicked fashion, tech, home, and lifestyle finds.',
   wishlistIds,
   onToggleWishlist,
   onQuickView,
 }) => {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [products] = useState<Product[]>(initialProducts);
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategoryFilter);
   const [internalSelectedProduct, setInternalSelectedProduct] = useState<Product | null>(null);
   const [internalWishlist, setInternalWishlist] = useState<string[]>([]);
 
-  // Filter state
-  const [filters, setFilters] = useState<FilterState>({
-    searchQuery: '',
-    selectedCategory: initialCategoryFilter,
-    selectedRetailer: '',
-    priceRange: [0, 100000],
-    sortBy: 'latest',
-    onlyFeatured: false,
-    selectedCollection: initialCollectionFilter || undefined,
-  });
+  // Keep internal selected category synced if prop changes
+  useEffect(() => {
+    setSelectedCategory(initialCategoryFilter);
+  }, [initialCategoryFilter]);
 
   // Load wishlist from localStorage on mount if not controlled
   useEffect(() => {
@@ -88,141 +78,65 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
     }
   };
 
-  const handleUpdateFilters = (updated: Partial<FilterState>) => {
-    setFilters((prev) => ({ ...prev, ...updated }));
+  const handleResetFilter = () => {
+    setSelectedCategory('');
   };
 
-  const handleResetFilters = () => {
-    setFilters({
-      searchQuery: '',
-      selectedCategory: '',
-      selectedRetailer: '',
-      priceRange: [0, 100000],
-      sortBy: 'latest',
-      onlyFeatured: false,
-      selectedCollection: undefined,
-    });
-  };
-
-  // Filter and sort products client-side
+  // Filter products client-side by active state and category
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
-      // Must be active
       if (!p.active) return false;
 
-      // Category filter (trimmed and case-insensitive)
       if (
-        filters.selectedCategory &&
-        p.category.trim().toLowerCase() !== filters.selectedCategory.trim().toLowerCase()
+        selectedCategory &&
+        p.category.trim().toLowerCase() !== selectedCategory.trim().toLowerCase()
       ) {
         return false;
-      }
-
-      // Retailer / Store filter
-      if (
-        filters.selectedRetailer &&
-        (p.retailer || '').trim().toLowerCase() !== filters.selectedRetailer.trim().toLowerCase() &&
-        (p.store || '').trim().toLowerCase() !== filters.selectedRetailer.trim().toLowerCase()
-      ) {
-        return false;
-      }
-
-      // Collection filter
-      if (filters.selectedCollection) {
-        const matchesCollection =
-          p.collection === filters.selectedCollection ||
-          (filters.selectedCollection === 'wellness-recovery' &&
-            p.category.toLowerCase().includes('wellness'));
-        if (!matchesCollection) return false;
-      }
-
-      // Price range filter
-      if (p.numericPrice > 0) {
-        if (
-          p.numericPrice < filters.priceRange[0] ||
-          p.numericPrice > filters.priceRange[1]
-        ) {
-          return false;
-        }
-      }
-
-      // Only featured
-      if (filters.onlyFeatured && !p.featured) {
-        return false;
-      }
-
-      // Search keyword filter
-      if (filters.searchQuery) {
-        const query = filters.searchQuery.toLowerCase().trim();
-        const inName = p.name.toLowerCase().includes(query);
-        const inCategory = p.category.toLowerCase().includes(query);
-        const inDetails = p.details.toLowerCase().includes(query);
-        const inRetailer = (p.retailer || '').toLowerCase().includes(query);
-        const inStore = (p.store || '').toLowerCase().includes(query);
-        const inBadge = (p.badge || '').toLowerCase().includes(query);
-
-        if (!inName && !inCategory && !inDetails && !inRetailer && !inStore && !inBadge) {
-          return false;
-        }
       }
 
       return true;
     });
-  }, [products, filters]);
-
-  // Sort products
-  const sortedProducts = useMemo(() => {
-    const list = [...filteredProducts];
-    switch (filters.sortBy) {
-      case 'price-low':
-        return list.sort((a, b) => a.numericPrice - b.numericPrice);
-      case 'price-high':
-        return list.sort((a, b) => b.numericPrice - a.numericPrice);
-      case 'name-asc':
-        return list.sort((a, b) => a.name.localeCompare(b.name));
-      case 'latest':
-      default:
-        return list.sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
-    }
-  }, [filteredProducts, filters.sortBy]);
+  }, [products, selectedCategory]);
 
   return (
     <section id="catalog" className="w-full py-8 sm:py-12 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700 mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Handpicked Shopping Curations</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight">
-              {sectionTitle}
+              {selectedCategory ? `${selectedCategory} Finds` : sectionTitle}
             </h2>
             <p className="mt-1 text-sm text-brand-subtext max-w-2xl">{sectionSubtitle}</p>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 text-xs text-brand-subtext font-medium bg-brand-muted/70 px-3.5 py-2 rounded-2xl border border-brand-border">
-            <Award className="w-4 h-4 text-mint-600" />
-            <span>Handpicked &amp; Curated Shopping Picks</span>
+          <div className="flex items-center gap-2 flex-wrap">
+            {selectedCategory && (
+              <button
+                type="button"
+                onClick={handleResetFilter}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-muted text-brand-dark hover:bg-gray-200 transition-colors"
+              >
+                <span>Department: {selectedCategory}</span>
+                <span className="text-coral-500 font-bold ml-1">× Show All</span>
+              </button>
+            )}
+
+            <div className="hidden sm:flex items-center gap-2 text-xs text-brand-subtext font-medium bg-brand-muted/70 px-3.5 py-2 rounded-2xl border border-brand-border">
+              <Award className="w-4 h-4 text-mint-600" />
+              <span>{filteredProducts.length} {filteredProducts.length === 1 ? 'Curated Find' : 'Curated Finds'}</span>
+            </div>
           </div>
         </div>
 
-        {/* Filter & Search Bar */}
-        <FilterBar
-          filters={filters}
-          onChangeFilters={handleUpdateFilters}
-          onResetFilters={handleResetFilters}
-          categories={initialCategories}
-          retailers={initialRetailers}
-          totalResults={sortedProducts.length}
-          totalProducts={products.length}
-        />
-
-        {/* Products Grid */}
-        {sortedProducts.length > 0 ? (
+        {/* Direct Product Cards Grid */}
+        {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-            {sortedProducts.map((product) => (
+            {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -238,19 +152,20 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
             <div className="w-16 h-16 rounded-full bg-lavender-50 flex items-center justify-center text-lavender-600 mb-4">
               <SearchX className="w-8 h-8" />
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-brand-dark">No matching finds found</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-brand-dark">No products in this department yet</h3>
             <p className="mt-1.5 text-xs sm:text-sm text-brand-subtext max-w-md">
-              We couldn&apos;t find any active curated products matching your current search or filter
-              criteria. Try broadening your keywords or resetting filters.
+              We haven&apos;t added active curated picks to this category yet. Check back soon for new additions.
             </p>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-soft-sm"
-            >
-              <RotateCcw className="w-4 h-4" />
-              <span>Reset All Filters</span>
-            </button>
+            {selectedCategory && (
+              <button
+                type="button"
+                onClick={handleResetFilter}
+                className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-brand-dark hover:bg-lavender-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-soft-sm"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Show All Products</span>
+              </button>
+            )}
           </div>
         )}
       </div>
