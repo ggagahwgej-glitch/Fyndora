@@ -62,7 +62,7 @@ export const Hero: React.FC<HeroProps> = () => {
 
         {/* Supporting Subtitle */}
         <p className="mt-3 sm:mt-5 text-sm sm:text-lg text-brand-subtext max-w-2xl leading-relaxed">
-          Discover handpicked finds, curated shopping picks, and carefully selected products across India&apos;s leading shopping platforms.
+          Handpicked finds with solid ratings—worth a closer look before you buy.
         </p>
 
         {/* 4 Stylish Visual Highlight Cards */}
