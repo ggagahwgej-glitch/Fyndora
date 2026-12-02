@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import {
   Shirt,
   Sparkles,
@@ -12,12 +11,10 @@ import {
   Watch,
   Compass,
   ArrowRight,
-  Layers,
   Activity,
 } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
 import { Product } from '@/types';
-import { slugify } from '@/lib/utils';
 
 interface CategorySectionProps {
   products: Product[];
@@ -40,24 +37,24 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case 'Shirt':
-        return <Shirt className="w-5 h-5" />;
+        return <Shirt className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'Sparkles':
-        return <Sparkles className="w-5 h-5" />;
+        return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'Headphones':
-        return <Headphones className="w-5 h-5" />;
+        return <Headphones className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'Home':
-        return <Home className="w-5 h-5" />;
+        return <Home className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'HeartHandshake':
-        return <HeartHandshake className="w-5 h-5" />;
+        return <HeartHandshake className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'Footprints':
-        return <Footprints className="w-5 h-5" />;
+        return <Footprints className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'Watch':
-        return <Watch className="w-5 h-5" />;
+        return <Watch className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'Activity':
-        return <Activity className="w-5 h-5" />;
+        return <Activity className="w-6 h-6 sm:w-7 sm:h-7" />;
       case 'Compass':
       default:
-        return <Compass className="w-5 h-5" />;
+        return <Compass className="w-6 h-6 sm:w-7 sm:h-7" />;
     }
   };
 
@@ -72,64 +69,51 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
   };
 
   return (
-    <section className="w-full py-8 sm:py-12 bg-white/60 border-y border-brand-border/60 cv-auto">
+    <section className="w-full py-4 sm:py-6 bg-white/70 border-y border-brand-border/60 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-6 sm:mb-8">
-          <div>
-            <span className="text-xs font-bold text-lavender-600 uppercase tracking-wider block mb-1">
-              Shop by Department
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight">
+        {/* Compact Header */}
+        <div className="flex items-center justify-between mb-3 sm:mb-4">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-lavender-500" />
+            <h2 className="text-sm sm:text-base font-extrabold text-brand-dark tracking-tight">
               Curated Categories
             </h2>
           </div>
 
           <a
             href="#catalog"
-            className="text-xs sm:text-sm font-semibold text-brand-dark hover:text-lavender-600 inline-flex items-center gap-1 transition-colors"
+            className="text-[11px] sm:text-xs font-semibold text-brand-subtext hover:text-lavender-600 inline-flex items-center gap-1 transition-colors"
           >
-            <span>View All Finds</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>View All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Categories Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        {/* Compact Horizontal Scrollable Icon Row */}
+        <div className="flex items-start gap-3 sm:gap-6 overflow-x-auto no-scrollbar scroll-smooth py-1 -mx-4 px-4 sm:mx-0 sm:px-0">
           {siteConfig.defaultCategories.map((cat) => {
             const count = categoryCounts[cat.name] || 0;
             return (
-              <div
+              <button
                 key={cat.id}
+                type="button"
                 onClick={() => handleCategoryClick(cat.name)}
-                className="group relative p-4 sm:p-5 rounded-3xl bg-white border border-brand-border/80 shadow-soft-sm hover:border-lavender-300 transition-colors duration-150 cursor-pointer flex flex-col justify-between overflow-hidden"
+                className="group flex flex-col items-center flex-shrink-0 w-[74px] sm:w-[92px] text-center cursor-pointer focus:outline-none rounded-2xl p-1 transition-transform active:scale-95"
+                aria-label={`Browse ${cat.name} (${count} picks)`}
               >
-                {/* Background soft color splash on hover */}
+                {/* Round/Squircle Icon Badge */}
                 <div
-                  className="absolute -right-6 -bottom-6 w-24 h-24 rounded-full opacity-20 group-hover:scale-150 transition-transform duration-500 pointer-events-none"
-                  style={{ backgroundColor: cat.color }}
-                />
-
-                <div className="flex items-center justify-between mb-3">
-                  <div
-                    className="w-10 h-10 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110"
-                    style={{ backgroundColor: cat.accentBg, color: cat.color }}
-                  >
-                    {getIcon(cat.iconName)}
-                  </div>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-bg text-brand-subtext">
-                    {count === 1 ? '1 find' : `${count} finds`}
-                  </span>
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl flex items-center justify-center shadow-soft-sm border border-brand-border/80 group-hover:border-lavender-300 group-hover:scale-105 transition-transform duration-150 p-3"
+                  style={{ backgroundColor: cat.accentBg, color: cat.color }}
+                >
+                  {getIcon(cat.iconName)}
                 </div>
 
-                <div>
-                  <h3 className="font-bold text-brand-dark text-sm sm:text-base group-hover:text-lavender-700 transition-colors">
-                    {cat.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-brand-subtext line-clamp-1">
-                    {cat.description}
-                  </p>
-                </div>
-              </div>
+                {/* Short 1-2 Line Title */}
+                <span className="mt-1.5 text-[11px] sm:text-xs font-bold text-brand-dark group-hover:text-lavender-700 leading-tight text-center line-clamp-2 transition-colors">
+                  {cat.name}
+                </span>
+              </button>
             );
           })}
         </div>
