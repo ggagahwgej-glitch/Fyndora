@@ -15,7 +15,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = () => {
   return (
-    <section className="relative w-full pt-8 sm:pt-12 pb-8 sm:pb-12 overflow-hidden">
+    <section className="relative w-full pt-8 sm:pt-12 pb-6 sm:pb-8 overflow-hidden">
       {/* Lightweight, Pure CSS & SVG Stylish Backdrop (Zero Lag, Zero Layout Shift) */}
       <div 
         aria-hidden="true" 
@@ -65,57 +65,49 @@ export const Hero: React.FC<HeroProps> = () => {
           Handpicked finds with solid ratings—worth a closer look before you buy.
         </p>
 
-        {/* 4 Stylish Visual Highlight Cards */}
-        <div className="mt-7 sm:mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl">
-          {/* Card 1: Handpicked Finds */}
-          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-purple-50/90 via-lavender-50/40 to-white border border-purple-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
-            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-purple-200/30 pointer-events-none" />
-            
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <Award className="w-4 h-4 sm:w-5 sm:h-5" />
+        {/* 4 Compact Visual Highlight Badges (Single Row, No Truncation/Ellipsis) */}
+        <div className="mt-6 sm:mt-7 flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3.5 overflow-x-auto no-scrollbar scroll-smooth w-full max-w-4xl py-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+          {/* Badge 1: Handpicked Finds */}
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-gradient-to-r from-purple-50/90 via-lavender-50/60 to-white border border-purple-200/80 shadow-soft-sm text-left">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
-            <div className="relative z-10 min-w-0">
-              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Handpicked Finds</span>
-              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Curated shopping picks</span>
+            <div className="min-w-0 pr-1">
+              <span className="block text-xs sm:text-xs font-bold text-brand-dark whitespace-nowrap">Handpicked Finds</span>
+              <span className="block text-[10px] sm:text-[11px] text-brand-subtext whitespace-nowrap">Curated picks</span>
             </div>
           </div>
 
-          {/* Card 2: Carefully Selected */}
-          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-emerald-50/90 via-mint-50/40 to-white border border-emerald-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
-            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-emerald-200/30 pointer-events-none" />
-            
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+          {/* Badge 2: Carefully Selected */}
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-gradient-to-r from-emerald-50/90 via-mint-50/60 to-white border border-emerald-200/80 shadow-soft-sm text-left">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
             </div>
-            <div className="relative z-10 min-w-0">
-              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Carefully Selected</span>
-              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Value-checked quality</span>
+            <div className="min-w-0 pr-1">
+              <span className="block text-xs sm:text-xs font-bold text-brand-dark whitespace-nowrap">Carefully Selected</span>
+              <span className="block text-[10px] sm:text-[11px] text-brand-subtext whitespace-nowrap">Value-checked</span>
             </div>
           </div>
 
-          {/* Card 3: Honest Value */}
-          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-sky-50/90 via-skyAccent-50/40 to-white border border-sky-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
-            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-sky-200/30 pointer-events-none" />
-            
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-600 to-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <Tag className="w-4 h-4 sm:w-5 sm:h-5" />
+          {/* Badge 3: Honest Value */}
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-gradient-to-r from-sky-50/90 via-skyAccent-50/60 to-white border border-sky-200/80 shadow-soft-sm text-left">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-sky-600 to-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
-            <div className="relative z-10 min-w-0">
-              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Honest Value</span>
-              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Direct store prices</span>
+            <div className="min-w-0 pr-1">
+              <span className="block text-xs sm:text-xs font-bold text-brand-dark whitespace-nowrap">Honest Value</span>
+              <span className="block text-[10px] sm:text-[11px] text-brand-subtext whitespace-nowrap">Direct store price</span>
             </div>
           </div>
 
-          {/* Card 4: Official Stores */}
-          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-rose-50/90 via-coral-50/40 to-white border border-rose-100/90 shadow-soft-sm hover:-translate-y-0.5 transition-transform duration-200 flex items-center gap-3 text-left">
-            <div className="absolute -right-3 -top-3 w-16 h-16 rounded-full bg-rose-200/30 pointer-events-none" />
-            
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-rose-600 to-coral-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
+          {/* Badge 4: Official Stores */}
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-gradient-to-r from-rose-50/90 via-coral-50/60 to-white border border-rose-200/80 shadow-soft-sm text-left">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-rose-600 to-coral-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
-            <div className="relative z-10 min-w-0">
-              <span className="block text-xs sm:text-sm font-bold text-brand-dark truncate">Official Stores</span>
-              <span className="text-[11px] sm:text-xs text-brand-subtext truncate block">Direct retailer links</span>
+            <div className="min-w-0 pr-1">
+              <span className="block text-xs sm:text-xs font-bold text-brand-dark whitespace-nowrap">Official Stores</span>
+              <span className="block text-[10px] sm:text-[11px] text-brand-subtext whitespace-nowrap">Direct links</span>
             </div>
           </div>
         </div>
