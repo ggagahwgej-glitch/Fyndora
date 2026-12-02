@@ -56,11 +56,11 @@ export const siteConfig = {
       id: 'electronics',
       name: 'Electronics & Tech',
       slug: 'electronics',
-      iconName: 'Smartphone',
+      iconName: 'Headphones',
       color: '#8B5CF6',
       accentBg: '#F5F3FF',
       accentBorder: '#DDD6FE',
-      description: 'Top-rated audio, fast power banks, and practical desk tech accessories.',
+      description: 'Top-rated audio, smart ambient lights, and home appliances.',
     },
     {
       id: 'mens-fashion',

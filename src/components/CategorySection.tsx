@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   Shirt,
   Sparkles,
-  Smartphone,
+  Headphones,
   Home,
   HeartHandshake,
   Footprints,
@@ -43,8 +43,8 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
         return <Shirt className="w-5 h-5" />;
       case 'Sparkles':
         return <Sparkles className="w-5 h-5" />;
-      case 'Smartphone':
-        return <Smartphone className="w-5 h-5" />;
+      case 'Headphones':
+        return <Headphones className="w-5 h-5" />;
       case 'Home':
         return <Home className="w-5 h-5" />;
       case 'HeartHandshake':
