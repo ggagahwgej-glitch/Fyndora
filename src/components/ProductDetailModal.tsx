@@ -6,7 +6,6 @@ import {
   Heart,
   Share2,
   Check,
-  ShieldCheck,
   Sparkles,
   Info,
   Calendar,
@@ -16,11 +15,12 @@ import {
   Star,
   Truck,
   CreditCard,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { Product } from '@/types';
 import { ImageGallery } from './ImageGallery';
 import { formatPriceDisplay } from '@/lib/utils';
-import { siteConfig } from '@/config/siteConfig';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -38,6 +38,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onToggleWishlist,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  // Reset expanded state on product/open change
+  useEffect(() => {
+    setIsExpanded(false);
+  }, [product?.id, isOpen]);
 
   // Close on Escape key
   useEffect(() => {
@@ -121,43 +127,38 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               aspectRatio="square"
               showThumbnails={true}
             />
-
-            {/* Quick Specs / Trust badges under image */}
-            <div className="mt-4 p-3.5 rounded-2xl bg-brand-bg border border-brand-border/60 flex items-center justify-between text-xs text-brand-subtext">
-              <div className="flex items-center gap-1.5 font-medium text-brand-dark">
-                <ShieldCheck className="w-4 h-4 text-mint-600" />
-                <span>Direct Official Store Redirection</span>
-              </div>
-              <div className="flex items-center gap-1 text-gray-500">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Checked {product.updated_at}</span>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Info & Action */}
           <div className="flex flex-col justify-between">
             <div>
-              {/* Category, Rating & Store Badges */}
-              <div className="flex items-center gap-2 mb-2.5 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700">
+              {/* Category, Store, Rating & Updated Date Badges Row */}
+              <div className="flex items-center gap-1.5 sm:gap-2 mb-2.5 flex-wrap">
+                <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700">
                   {product.category}
                 </span>
 
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-skyAccent-100 text-skyAccent-700 flex items-center gap-1">
+                <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-semibold bg-skyAccent-100 text-skyAccent-700 flex items-center gap-1">
                   <Store className="w-3 h-3" />
                   {storeName}
                 </span>
 
                 {product.rating && (
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-amberAccent-500 text-brand-dark flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-bold bg-amberAccent-500 text-brand-dark flex items-center gap-1">
                     <Star className="w-3.5 h-3.5 fill-current" />
-                    <span>{product.rating} Rating</span>
+                    <span>{product.rating}</span>
+                  </span>
+                )}
+
+                {product.updated_at && (
+                  <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-medium bg-gray-100 text-gray-600 flex items-center gap-1">
+                    <Calendar className="w-3 h-3 text-gray-400" />
+                    <span>Checked {product.updated_at}</span>
                   </span>
                 )}
 
                 {product.badge && (
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-coral-100 text-coral-600 flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-semibold bg-coral-100 text-coral-600 flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
                     {product.badge}
                   </span>
@@ -171,6 +172,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               >
                 {product.name}
               </h2>
+
+              {/* Compact & Eye-Catching Price Display */}
+              <div className="mt-3 flex items-baseline gap-2.5">
+                <span className="text-2xl sm:text-3xl font-black text-brand-dark tracking-tight">
+                  {formatPriceDisplay(product.price)}
+                </span>
+                {product.originalPrice && (
+                  <span className="text-sm sm:text-base text-gray-400 line-through font-medium">
+                    {product.originalPrice}
+                  </span>
+                )}
+              </div>
 
               {/* Delivery & Payment Badges Strip */}
               {(product.delivery || product.payment) && (
@@ -190,43 +203,44 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
               )}
 
-              {/* Price Banner */}
-              <div className="mt-4 p-4 rounded-2xl bg-lavender-50/70 border border-lavender-100 flex items-baseline justify-between">
-                <div>
-                  <span className="text-xs font-medium text-lavender-700 uppercase tracking-wider block">
-                    Curated Price
-                  </span>
-                  <div className="flex items-baseline gap-2 mt-0.5">
-                    <span className="text-2xl sm:text-3xl font-extrabold text-brand-dark">
-                      {formatPriceDisplay(product.price)}
-                    </span>
-                    {product.originalPrice && (
-                      <span className="text-sm text-gray-400 line-through font-medium">
-                        {product.originalPrice}
-                      </span>
-                    )}
+              {/* Product Details / Features with Collapsible 'Read more' */}
+              {product.details && (
+                <div className="mt-4">
+                  <h3 className="text-xs font-bold text-brand-subtext uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                    <Tag className="w-3.5 h-3.5 text-lavender-500" />
+                    <span>Curator&apos;s Highlights &amp; Details</span>
+                  </h3>
+                  <div className="p-3.5 sm:p-4 rounded-2xl bg-brand-bg border border-brand-border/60">
+                    <p
+                      className={`text-sm text-brand-charcoal leading-relaxed whitespace-pre-line ${
+                        !isExpanded ? 'line-clamp-2' : ''
+                      }`}
+                    >
+                      {product.details}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setIsExpanded(!isExpanded)}
+                      className="mt-1.5 text-xs font-bold text-lavender-600 hover:text-lavender-800 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      {isExpanded ? (
+                        <>
+                          <span>Show less</span>
+                          <ChevronUp className="w-3.5 h-3.5" />
+                        </>
+                      ) : (
+                        <>
+                          <span>Read more</span>
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
-
-                <div className="text-right text-[11px] text-brand-subtext font-medium">
-                  <span>Indian Rupee (INR)</span>
-                  <p className="text-gray-400">Direct Store Price</p>
-                </div>
-              </div>
-
-              {/* Product Details / Features */}
-              <div className="mt-5">
-                <h3 className="text-xs font-bold text-brand-subtext uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-lavender-500" />
-                  <span>Curator&apos;s Highlights &amp; Details</span>
-                </h3>
-                <div className="p-4 rounded-2xl bg-brand-bg border border-brand-border/60 text-sm text-brand-charcoal leading-relaxed whitespace-pre-line">
-                  {product.details}
-                </div>
-              </div>
+              )}
 
               {/* Friendly Store & Stock Notice */}
-              <div className="mt-4 flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg/90 border border-brand-border/80 text-brand-subtext text-xs leading-relaxed">
+              <div className="mt-3.5 flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg/90 border border-brand-border/80 text-brand-subtext text-xs leading-relaxed">
                 <Info className="w-4 h-4 text-lavender-600 flex-shrink-0 mt-0.5" />
                 <p>Live offers, stock, and final checkout price are updated directly on the official store page.</p>
               </div>

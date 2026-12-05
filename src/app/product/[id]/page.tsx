@@ -19,6 +19,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ImageGallery } from '@/components/ImageGallery';
 import { ProductCard } from '@/components/ProductCard';
+import { CollapsibleDetails } from '@/components/CollapsibleDetails';
 import { fetchProductsData } from '@/lib/sheetFetcher';
 import { formatPriceDisplay } from '@/lib/utils';
 import { siteConfig } from '@/config/siteConfig';
@@ -153,42 +154,38 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                   aspectRatio="square"
                   showThumbnails={true}
                 />
-
-                <div className="mt-4 p-3.5 rounded-2xl bg-brand-bg border border-brand-border/60 flex items-center justify-between text-xs text-brand-subtext">
-                  <div className="flex items-center gap-1.5 font-medium text-brand-dark">
-                    <ShieldCheck className="w-4 h-4 text-mint-600" />
-                    <span>Direct Official Store Redirection</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-gray-500">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Checked {product.updated_at}</span>
-                  </div>
-                </div>
               </div>
 
               {/* Right: Product Specs & Direct CTA */}
               <div className="flex flex-col justify-between">
                 <div>
-                  {/* Category, Rating & Store Badges */}
-                  <div className="flex items-center gap-2 mb-3 flex-wrap">
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700">
+                  {/* Category, Store, Rating & Updated Date Badges */}
+                  <div className="flex items-center gap-1.5 sm:gap-2 mb-3 flex-wrap">
+                    <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-700">
                       {product.category}
                     </span>
 
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-skyAccent-100 text-skyAccent-700 flex items-center gap-1">
+                    <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-semibold bg-skyAccent-100 text-skyAccent-700 flex items-center gap-1">
                       <Store className="w-3 h-3" />
                       {storeName}
                     </span>
 
                     {product.rating && (
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-amberAccent-500 text-brand-dark flex items-center gap-1">
+                      <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-bold bg-amberAccent-500 text-brand-dark flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 fill-current" />
-                        <span>{product.rating} Rating</span>
+                        <span>{product.rating}</span>
+                      </span>
+                    )}
+
+                    {product.updated_at && (
+                      <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-medium bg-gray-100 text-gray-600 flex items-center gap-1">
+                        <Calendar className="w-3 h-3 text-gray-400" />
+                        <span>Checked {product.updated_at}</span>
                       </span>
                     )}
 
                     {product.badge && (
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-coral-100 text-coral-600 flex items-center gap-1">
+                      <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-semibold bg-coral-100 text-coral-600 flex items-center gap-1">
                         <Sparkles className="w-3 h-3" />
                         {product.badge}
                       </span>
@@ -198,6 +195,18 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                   <h1 className="text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight leading-snug">
                     {product.name}
                   </h1>
+
+                  {/* Compact & Eye-Catching Price */}
+                  <div className="mt-3.5 flex items-baseline gap-2.5">
+                    <span className="text-3xl font-black text-brand-dark tracking-tight">
+                      {formatPriceDisplay(product.price)}
+                    </span>
+                    {product.originalPrice && (
+                      <span className="text-sm sm:text-base text-gray-400 line-through font-medium">
+                        {product.originalPrice}
+                      </span>
+                    )}
+                  </div>
 
                   {/* Delivery & Payment Badges */}
                   {(product.delivery || product.payment) && (
@@ -217,39 +226,8 @@ export default async function DedicatedProductPage({ params }: ProductPageProps)
                     </div>
                   )}
 
-                  {/* Price Box */}
-                  <div className="mt-5 p-4 rounded-2xl bg-lavender-50/70 border border-lavender-100 flex items-baseline justify-between">
-                    <div>
-                      <span className="text-xs font-medium text-lavender-700 uppercase tracking-wider block">
-                        Curated Price
-                      </span>
-                      <div className="flex items-baseline gap-2 mt-0.5">
-                        <span className="text-3xl font-extrabold text-brand-dark">
-                          {formatPriceDisplay(product.price)}
-                        </span>
-                        {product.originalPrice && (
-                          <span className="text-sm text-gray-400 line-through font-medium">
-                            {product.originalPrice}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="text-right text-xs text-brand-subtext">
-                      <span className="font-semibold text-brand-dark">Indian Rupee (INR)</span>
-                      <p className="text-gray-400 text-[11px]">Direct Store Price</p>
-                    </div>
-                  </div>
-
-                  {/* Details */}
-                  <div className="mt-6">
-                    <h2 className="text-xs font-bold text-brand-subtext uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                      <Tag className="w-3.5 h-3.5 text-lavender-500" />
-                      <span>Product Highlights &amp; Curator Note</span>
-                    </h2>
-                    <div className="p-4 rounded-2xl bg-brand-bg border border-brand-border/60 text-sm text-brand-charcoal leading-relaxed whitespace-pre-line">
-                      {product.details}
-                    </div>
-                  </div>
+                  {/* Collapsible Details */}
+                  {product.details && <CollapsibleDetails details={product.details} />}
 
                   {/* Friendly Store Notice */}
                   <div className="mt-4 flex items-start gap-2.5 p-3 rounded-2xl bg-brand-bg/90 border border-brand-border/80 text-brand-subtext text-xs leading-relaxed">
