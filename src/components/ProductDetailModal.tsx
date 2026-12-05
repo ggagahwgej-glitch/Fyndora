@@ -45,28 +45,25 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     setIsExpanded(false);
   }, [product?.id, isOpen]);
 
-  // Close on Escape key
+  // Close on Escape key and lock scroll when modal is open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
         onClose();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
 
-  // Prevent background scroll when modal open
-  useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen || !product) return null;
 
