@@ -25,17 +25,24 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
   onClearWishlist,
   onSelectProduct,
 }) => {
-  // Prevent background scroll when drawer is open
+  // Close on Escape key and prevent background scroll when drawer is open
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
