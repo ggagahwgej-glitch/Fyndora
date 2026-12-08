@@ -39,7 +39,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
       const exists = prev.includes(product.id);
       const updated = exists ? prev.filter((id) => id !== product.id) : [...prev, product.id];
       try {
-        localStorage.setItem('fyndora_wishlist', JSON.stringify(updated));
+        localStorage.setItem('machiavelli_wishlist', JSON.stringify(updated));
       } catch {
         // ignore
       }

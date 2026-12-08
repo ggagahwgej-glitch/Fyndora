@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   if (!product) {
     return {
-      title: 'Product Not Found | Fyndora',
+      title: 'Product Not Found | Machiavelli',
     };
   }
 
@@ -47,13 +47,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     : `${siteConfig.url}${product.images[0] || '/logo-icon.svg'}`;
 
   return {
-    title: `${product.name} - ${product.price} | Fyndora`,
+    title: `${product.name} - ${product.price} | Machiavelli`,
     description: `${product.details} Available on ${storeName} at ${product.price}.`,
     alternates: {
       canonical: `${siteConfig.url}/product/${product.id}`,
     },
     openGraph: {
-      title: `${product.name} | Curated on Fyndora`,
+      title: `${product.name} | Curated on Machiavelli`,
       description: product.details,
       url: `${siteConfig.url}/product/${product.id}`,
       images: [
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${product.name} | Curated on Fyndora`,
+      title: `${product.name} | Curated on Machiavelli`,
       description: product.details,
       images: [ogImageUrl],
     },

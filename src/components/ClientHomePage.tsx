@@ -45,7 +45,7 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
   // Load wishlist on mount
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('fyndora_wishlist');
+      const saved = localStorage.getItem('machiavelli_wishlist') || localStorage.getItem('fyndora_wishlist');
       if (saved) {
         setWishlistIds(JSON.parse(saved));
       }
@@ -71,7 +71,7 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
       const exists = prev.includes(product.id);
       const updated = exists ? prev.filter((id) => id !== product.id) : [...prev, product.id];
       try {
-        localStorage.setItem('fyndora_wishlist', JSON.stringify(updated));
+        localStorage.setItem('machiavelli_wishlist', JSON.stringify(updated));
       } catch {
         // ignore
       }
@@ -83,7 +83,7 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
     setWishlistIds((prev) => {
       const updated = prev.filter((id) => id !== productId);
       try {
-        localStorage.setItem('fyndora_wishlist', JSON.stringify(updated));
+        localStorage.setItem('machiavelli_wishlist', JSON.stringify(updated));
       } catch {
         // ignore
       }
@@ -94,6 +94,7 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
   const handleClearWishlist = () => {
     setWishlistIds([]);
     try {
+      localStorage.removeItem('machiavelli_wishlist');
       localStorage.removeItem('fyndora_wishlist');
     } catch {
       // ignore

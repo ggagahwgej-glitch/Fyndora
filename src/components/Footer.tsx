@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-gray-400">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About FYNDORA
+                  About Machiavelli
                 </Link>
               </li>
               <li>
@@ -131,7 +131,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Copyright & Clear Affiliate Disclosure */}
         <div className="mt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-gray-500 gap-3 text-center md:text-left leading-relaxed">
           <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5">
-            <p>© {new Date().getFullYear()} FYNDORA. Quality • Reviews • Value.</p>
+            <p>© {new Date().getFullYear()} Machiavelli. Quality • Reviews • Value.</p>
             <span className="hidden sm:inline text-gray-700">•</span>
             <p className="text-gray-400">
               <strong className="text-gray-300">Affiliate Disclosure:</strong> When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.

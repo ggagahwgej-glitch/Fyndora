@@ -52,7 +52,7 @@ export default function ContactPage() {
                   Get in Touch
                 </span>
                 <h1 className="text-2xl font-extrabold text-white tracking-tight">
-                  Contact FYNDORA
+                  Contact Machiavelli
                 </h1>
                 <p className="mt-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
                   Have a product recommendation, quality review suggestion, or curator feedback? We&apos;d love
@@ -99,7 +99,7 @@ export default function ContactPage() {
               </div>
 
               <div className="mt-8 pt-4 border-t border-gray-800 text-[11px] text-gray-400 leading-relaxed">
-                <strong>Notice:</strong> FYNDORA does not stock, warehouse, or directly ship products. Shipping costs, delivery timelines, pincode availability, payment methods, and return/refund requests are managed directly by the destination official merchant or brand store.
+                <strong>Notice:</strong> Machiavelli does not stock, warehouse, or directly ship products. Shipping costs, delivery timelines, pincode availability, payment methods, and return/refund requests are managed directly by the destination official merchant or brand store.
               </div>
             </div>
 

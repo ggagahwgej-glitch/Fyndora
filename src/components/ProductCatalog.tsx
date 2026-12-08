@@ -44,7 +44,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   useEffect(() => {
     if (wishlistIds === undefined) {
       try {
-        const saved = localStorage.getItem('fyndora_wishlist');
+        const saved = localStorage.getItem('machiavelli_wishlist') || localStorage.getItem('fyndora_wishlist');
         if (saved) {
           setInternalWishlist(JSON.parse(saved));
         }
@@ -65,7 +65,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
       const exists = prev.includes(product.id);
       const updated = exists ? prev.filter((id) => id !== product.id) : [...prev, product.id];
       try {
-        localStorage.setItem('fyndora_wishlist', JSON.stringify(updated));
+        localStorage.setItem('machiavelli_wishlist', JSON.stringify(updated));
       } catch {
         // ignore
       }
