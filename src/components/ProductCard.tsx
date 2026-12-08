@@ -38,7 +38,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${product.name} | Fyndora`,
+          title: `${product.name} | Machiavelli`,
           text: `Check out this curated find: ${product.name} for ${product.price}`,
           url: shareUrl,
         });

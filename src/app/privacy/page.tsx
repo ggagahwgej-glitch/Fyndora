@@ -7,14 +7,14 @@ import { Footer } from '@/components/Footer';
 import { siteConfig } from '@/config/siteConfig';
 
 export const metadata = {
-  title: 'Privacy Policy | FYNDORA',
-  description: 'FYNDORA’s privacy policy regarding data protection, affiliate links disclosure, and consumer safety.',
+  title: 'Privacy Policy | Machiavelli',
+  description: 'Machiavelli’s privacy policy regarding data protection, affiliate links disclosure, and consumer safety.',
   alternates: {
     canonical: `${siteConfig.url}/privacy`,
   },
   openGraph: {
-    title: 'Privacy Policy | FYNDORA',
-    description: 'FYNDORA’s privacy policy regarding data protection, affiliate links disclosure, and consumer safety.',
+    title: 'Privacy Policy | Machiavelli',
+    description: 'Machiavelli’s privacy policy regarding data protection, affiliate links disclosure, and consumer safety.',
     url: `${siteConfig.url}/privacy`,
     siteName: siteConfig.name,
   },
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-base font-bold text-brand-dark mb-1.5">1. Information We Do NOT Collect</h2>
               <p>
-                FYNDORA operates as a 100% online product curation and discovery platform. We do not require
+                Machiavelli operates as a 100% online product curation and discovery platform. We do not require
                 user account registration, logins, or passwords. We never store, process, or have access
                 to your credit cards, debit cards, UPI IDs, net banking details, or financial data. All
                 payments and checkout operations take place securely on the destination official brand store
@@ -60,9 +60,9 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-base font-bold text-brand-dark mb-1.5">2. Affiliate Links &amp; Commission Disclosure</h2>
               <p>
-                FYNDORA participates in affiliate partner programs. The outbound product links available on our
+                Machiavelli participates in affiliate partner programs. The outbound product links available on our
                 platform are affiliate links. When you click on these links and purchase a product on the destination
-                merchant or official store, FYNDORA may earn an affiliate commission at absolutely no additional cost
+                merchant or official store, Machiavelli may earn an affiliate commission at absolutely no additional cost
                 to you. You pay the standard, official price offered directly by the seller.
               </p>
             </section>
@@ -91,8 +91,8 @@ export default function PrivacyPage() {
               <p>
                 If you have questions, feedback, or inquiries regarding this Privacy Policy or our curation
                 practices, please contact us directly at{' '}
-                <a href="mailto:fyndora.in@gmail.com" className="font-semibold text-lavender-700 hover:underline">
-                  fyndora.in@gmail.com
+                <a href="mailto:machiavelli.in@gmail.com" className="font-semibold text-lavender-700 hover:underline">
+                  machiavelli.in@gmail.com
                 </a>.
               </p>
             </section>

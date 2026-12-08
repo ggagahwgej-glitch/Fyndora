@@ -93,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({
                 href="/about"
                 className="px-3 py-2 rounded-xl hover:bg-brand-muted hover:text-lavender-700 transition-colors"
               >
-                About FYNDORA
+                About Machiavelli
               </Link>
               <Link
                 href="/contact"
@@ -159,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className="px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-brand-dark hover:bg-brand-muted flex items-center justify-between"
             >
-              <span>About FYNDORA</span>
+              <span>About Machiavelli</span>
               <Award className="w-4 h-4 text-mint-600" />
             </Link>
 

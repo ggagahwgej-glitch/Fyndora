@@ -1,10 +1,10 @@
 export const siteConfig = {
-  name: 'FYNDORA',
+  name: 'Machiavelli',
   tagline: 'Discover Products Worth Your Money',
   badgeTagline: 'QUALITY • REVIEWS • VALUE',
   shortDescription:
-    'FYNDORA is an independent product discovery platform. We handpick and curate carefully selected fashion, gadgets, home decor, and wellness finds across verified official brand stores and online shopping platforms.',
-  url: 'https://fyndora-alpha.vercel.app',
+    'Machiavelli is an independent product discovery platform. We handpick and curate carefully selected fashion, gadgets, home decor, and wellness finds across verified official brand stores and online shopping platforms.',
+  url: 'https://machiavelli.vercel.app',
   ogImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
   
   // Google Sheets Published CSV Endpoint Configuration (Private backend sync)
@@ -15,8 +15,8 @@ export const siteConfig = {
 
   // Contact Information
   contact: {
-    email: 'fyndora.in@gmail.com',
-    supportEmail: 'fyndora.in@gmail.com',
+    email: 'machiavelli.in@gmail.com',
+    supportEmail: 'machiavelli.in@gmail.com',
     platformType: '100% Online Consumer Discovery Platform',
     workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM IST',
   },
@@ -181,6 +181,6 @@ export const siteConfig = {
     banner:
       'Live offers, stock, and final checkout price are updated directly on the official store page.',
     qualityNote:
-      'Products on FYNDORA are curated for utility, positive customer ratings, and honest value for money.',
+      'Products on Machiavelli are curated for utility, positive customer ratings, and honest value for money.',
   },
 };

@@ -22,7 +22,7 @@ export const LogoIcon: React.FC<{ size?: number; className?: string }> = ({
       width={size}
       height={size}
       className={`flex-shrink-0 transition-transform duration-300 hover:scale-105 select-none ${className}`}
-      aria-label="FYNDORA Icon"
+      aria-label="Machiavelli Icon"
     >
       <defs>
         {/* Top-Left Outer: Emerald Leaf Green */}
@@ -169,7 +169,7 @@ export const Logo: React.FC<LogoProps> = ({
             <span
               className={`font-black ${titleSizeClass} ${textColorClass} transition-colors group-hover:text-lavender-600 font-sans uppercase`}
             >
-              FYNDORA
+              MACHIAVELLI
             </span>
             <span className="w-2 h-2 rounded-full bg-mint-500 animate-pulse flex-shrink-0" />
           </div>
@@ -191,7 +191,7 @@ export const Logo: React.FC<LogoProps> = ({
       <Link
         href={href}
         className="focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-500 rounded-xl"
-        aria-label="FYNDORA Home"
+        aria-label="Machiavelli Home"
       >
         {content}
       </Link>

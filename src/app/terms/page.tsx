@@ -7,14 +7,14 @@ import { Footer } from '@/components/Footer';
 import { siteConfig } from '@/config/siteConfig';
 
 export const metadata = {
-  title: 'Terms and Conditions | FYNDORA',
-  description: 'FYNDORA’s terms and conditions of use, affiliate disclosure, and consumer agreements.',
+  title: 'Terms and Conditions | Machiavelli',
+  description: 'Machiavelli’s terms and conditions of use, affiliate disclosure, and consumer agreements.',
   alternates: {
     canonical: `${siteConfig.url}/terms`,
   },
   openGraph: {
-    title: 'Terms and Conditions | FYNDORA',
-    description: 'FYNDORA’s terms and conditions of use, affiliate disclosure, and consumer agreements.',
+    title: 'Terms and Conditions | Machiavelli',
+    description: 'Machiavelli’s terms and conditions of use, affiliate disclosure, and consumer agreements.',
     url: `${siteConfig.url}/terms`,
     siteName: siteConfig.name,
   },
@@ -49,8 +49,8 @@ export default function TermsPage() {
             <section>
               <h2 className="text-base font-bold text-brand-dark mb-1.5">1. Nature of the Service</h2>
               <p>
-                FYNDORA operates strictly as an independent consumer product discovery, evaluation, and
-                curation platform. FYNDORA is not a seller, manufacturer, warehouse facility, or direct shipping
+                Machiavelli operates strictly as an independent consumer product discovery, evaluation, and
+                curation platform. Machiavelli is not a seller, manufacturer, warehouse facility, or direct shipping
                 agent. We do not sell items directly to consumers.
               </p>
             </section>
@@ -58,8 +58,8 @@ export default function TermsPage() {
             <section>
               <h2 className="text-base font-bold text-brand-dark mb-1.5">2. Affiliate Relationships &amp; Commission Disclosure</h2>
               <p>
-                FYNDORA contains affiliate links. When you click on an outbound product link to visit an official
-                store, brand website, or verified e-commerce marketplace and make a purchase, FYNDORA may receive an affiliate referral commission from
+                Machiavelli contains affiliate links. When you click on an outbound product link to visit an official
+                store, brand website, or verified e-commerce marketplace and make a purchase, Machiavelli may receive an affiliate referral commission from
                 the retailer. This occurs at zero additional cost to you. The price you pay is solely determined by
                 the seller.
               </p>
@@ -71,7 +71,7 @@ export default function TermsPage() {
                 All sales contracts, payments, credit card processing, billing, invoicing, shipping rates, delivery
                 schedules, pincode serviceability, cash-on-delivery (COD) availability, customer service, manufacturer
                 warranties, and return/refund procedures are handled exclusively by the destination external merchant.
-                FYNDORA assumes no liability for external merchant transactions or delivery logistics.
+                Machiavelli assumes no liability for external merchant transactions or delivery logistics.
               </p>
             </section>
 
@@ -88,8 +88,8 @@ export default function TermsPage() {
               <h2 className="text-base font-bold text-brand-dark mb-1.5">5. Contact &amp; Questions</h2>
               <p>
                 For questions regarding these Terms or our curation policies, please contact us at{' '}
-                <a href="mailto:fyndora.in@gmail.com" className="font-semibold text-lavender-700 hover:underline">
-                  fyndora.in@gmail.com
+                <a href="mailto:machiavelli.in@gmail.com" className="font-semibold text-lavender-700 hover:underline">
+                  machiavelli.in@gmail.com
                 </a>.
               </p>
             </section>

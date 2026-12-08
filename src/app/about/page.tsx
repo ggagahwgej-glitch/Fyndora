@@ -6,16 +6,16 @@ import { Footer } from '@/components/Footer';
 import { siteConfig } from '@/config/siteConfig';
 
 export const metadata = {
-  title: 'About FYNDORA | Quality • Reviews • Value Standards',
+  title: 'About Machiavelli | Quality • Reviews • Value Standards',
   description:
-    'Learn how FYNDORA curates and selects carefully reviewed fashion, electronics, home decor, and lifestyle products across India’s leading shopping platforms.',
+    'Learn how Machiavelli curates and selects carefully reviewed fashion, electronics, home decor, and lifestyle products across India’s leading shopping platforms.',
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
-    title: 'About FYNDORA | Quality • Reviews • Value Standards',
+    title: 'About Machiavelli | Quality • Reviews • Value Standards',
     description:
-      'Learn how FYNDORA curates and selects carefully reviewed products across India’s shopping platforms.',
+      'Learn how Machiavelli curates and selects carefully reviewed products across India’s shopping platforms.',
     url: `${siteConfig.url}/about`,
     siteName: siteConfig.name,
   },
@@ -33,7 +33,7 @@ export default function AboutPage() {
               Home
             </Link>
             <span>/</span>
-            <span className="text-brand-dark font-semibold">About FYNDORA</span>
+            <span className="text-brand-dark font-semibold">About Machiavelli</span>
           </nav>
 
           <article className="p-6 sm:p-10 rounded-4xl bg-white border border-brand-border/80 shadow-soft-sm">
@@ -47,7 +47,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="mt-4 text-base text-brand-charcoal leading-relaxed font-medium">
-              E-commerce platforms in India offer millions of choices, making it challenging to filter through noise and find dependable, high-utility items. <strong>FYNDORA</strong> was created to make online product discovery simple, clean, and helpful.
+              E-commerce platforms in India offer millions of choices, making it challenging to filter through noise and find dependable, high-utility items. <strong>Machiavelli</strong> was created to make online product discovery simple, clean, and helpful.
             </p>
 
             <div className="mt-8 space-y-6 text-sm text-brand-charcoal leading-relaxed">
@@ -133,14 +133,14 @@ export default function AboutPage() {
                   <span>Affiliate Disclosure &amp; Store Fulfilment</span>
                 </h3>
                 <p className="text-xs text-brand-charcoal leading-relaxed">
-                  FYNDORA is an independent curation platform that features selected products from verified brand stores and marketplaces. Our outbound links are affiliate links, meaning we may earn an affiliate commission when you complete a purchase, at no additional cost to you. All product transactions, live pricing, payment methods, shipping, delivery timelines, pincode serviceability, and returns/replacements are governed directly by the destination official merchant or brand store according to their policies.
+                  Machiavelli is an independent curation platform that features selected products from verified brand stores and marketplaces. Our outbound links are affiliate links, meaning we may earn an affiliate commission when you complete a purchase, at no additional cost to you. All product transactions, live pricing, payment methods, shipping, delivery timelines, pincode serviceability, and returns/replacements are governed directly by the destination official merchant or brand store according to their policies.
                 </p>
               </section>
 
               <section className="pt-4 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
-                <p>FYNDORA • Independent Product Curation</p>
-                <a href="mailto:fyndora.in@gmail.com" className="hover:underline text-lavender-600">
-                  fyndora.in@gmail.com
+                <p>Machiavelli • Independent Product Curation</p>
+                <a href="mailto:machiavelli.in@gmail.com" className="hover:underline text-lavender-600">
+                  machiavelli.in@gmail.com
                 </a>
               </section>
             </div>

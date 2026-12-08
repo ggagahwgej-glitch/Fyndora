@@ -74,8 +74,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${product.name} | Fyndora`,
-          text: `Check out ${product.name} for ${product.price} on Fyndora:`,
+          title: `${product.name} | Machiavelli`,
+          text: `Check out ${product.name} for ${product.price} on Machiavelli:`,
           url: shareUrl,
         });
         return;

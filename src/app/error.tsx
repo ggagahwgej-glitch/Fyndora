@@ -12,7 +12,7 @@ export default function ErrorBoundary({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error('FYNDORA Runtime Error:', error);
+    console.error('Machiavelli Runtime Error:', error);
   }, [error]);
 
   return (

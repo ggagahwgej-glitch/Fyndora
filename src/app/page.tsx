@@ -11,7 +11,7 @@ export default async function HomePage() {
   const itemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'FYNDORA Curated Top Value Discoveries',
+    name: 'Machiavelli Curated Top Value Discoveries',
     description: 'Independently evaluated and value-checked products across India’s leading shopping platforms.',
     numberOfItems: initialData.products.filter((p) => p.active).length,
     itemListElement: initialData.products

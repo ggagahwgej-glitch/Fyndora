@@ -79,7 +79,7 @@ export async function fetchProductsData(
       signal: controller.signal,
       headers: {
         Accept: 'text/csv, text/plain, */*',
-        'User-Agent': 'Fyndora-Product-Fetcher/1.0',
+        'User-Agent': 'Machiavelli-Product-Fetcher/1.0',
       },
       next: { revalidate: 60 }, // Next.js ISR revalidation
     });
@@ -126,7 +126,7 @@ export async function fetchProductsData(
     return result;
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    console.warn(`[Fyndora SheetFetcher] Notice: ${errorMessage}. Serving verified backup dataset.`);
+    console.warn(`[Machiavelli SheetFetcher] Notice: ${errorMessage}. Serving verified backup dataset.`);
 
     const fallbackCategories = Array.from(new Set(SAMPLE_PRODUCTS.map((p) => p.category)));
     const fallbackRetailers = Array.from(new Set(SAMPLE_PRODUCTS.map((p) => p.retailer || 'Store')));
