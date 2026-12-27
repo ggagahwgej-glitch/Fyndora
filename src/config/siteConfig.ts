@@ -4,7 +4,7 @@ export const siteConfig = {
   badgeTagline: 'QUALITY • REVIEWS • VALUE',
   shortDescription:
     'Machiavelli is an independent product discovery platform. We handpick and curate carefully selected fashion, gadgets, home decor, and wellness finds across verified official brand stores and online shopping platforms.',
-  url: 'https://machiavelli.vercel.app',
+  url: 'https://machiavelli-in.vercel.app',
   ogImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
   
   // Google Sheets Published CSV Endpoint Configuration (Private backend sync)

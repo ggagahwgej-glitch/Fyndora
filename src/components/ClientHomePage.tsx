@@ -45,7 +45,7 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
   // Load wishlist on mount
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('machiavelli_wishlist') || localStorage.getItem('fyndora_wishlist');
+      const saved = localStorage.getItem('machiavelli_wishlist');
       if (saved) {
         setWishlistIds(JSON.parse(saved));
       }
@@ -95,7 +95,6 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
     setWishlistIds([]);
     try {
       localStorage.removeItem('machiavelli_wishlist');
-      localStorage.removeItem('fyndora_wishlist');
     } catch {
       // ignore
     }

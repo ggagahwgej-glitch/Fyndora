@@ -50,7 +50,7 @@
   <g transform="translate(170, 150)" filter="url(#phShadow)">
     <rect width="260" height="260" rx="36" fill="#FFFFFF" stroke="#E8E8E2" stroke-width="2" />
     
-    <!-- Ultra HD FYNDORA Bloom Icon (scaled) -->
+    <!-- Ultra HD MACHIAVELLI Bloom Icon (scaled) -->
     <g transform="translate(50, 50) scale(0.3125)">
       <!-- Top-Left -->
       <path d="M 84 256 C 84 160.95 160.95 84 256 84 L 256 160 C 202.98 160 160 202.98 160 256 Z" fill="url(#phGreen)" />
