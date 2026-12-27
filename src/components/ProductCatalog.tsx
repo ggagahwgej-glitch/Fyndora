@@ -44,7 +44,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   useEffect(() => {
     if (wishlistIds === undefined) {
       try {
-        const saved = localStorage.getItem('machiavelli_wishlist') || localStorage.getItem('fyndora_wishlist');
+        const saved = localStorage.getItem('machiavelli_wishlist');
         if (saved) {
           setInternalWishlist(JSON.parse(saved));
         }
